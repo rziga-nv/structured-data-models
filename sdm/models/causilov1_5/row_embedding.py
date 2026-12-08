@@ -285,5 +285,6 @@ class RowEmbedding(torch.nn.Module):
                 x = torch.cat([x[..., :K, :], cells.transpose(-2, -3)], dim=-2)
             x = row_block(x, batch_size_limit="auto", inplace=inplace)
 
-        # The final row layer returns only the readout tokens, [..., R, K, D].
-        return self.norm(x).flatten(-2)
+        # Keep float32 readout tokens in float32 for the prediction layers.
+        with torch.autocast(x.device.type, enabled=False):
+            return self.norm(x).flatten(-2)
