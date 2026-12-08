@@ -122,7 +122,11 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 
 ## 10. Default recipe (`sdm/models/causilov1_5/recipe.py`)
 > Skill: *Build the SDM path*. Compose default recipes from existing public processors. Use a fitted recipe transform only when its state can be learned from permitted data without leakage, and make sure any inverse transform works on the prediction's actual shape. Follow the `recipe-development` skill.
-- [ ] `default_recipe()` built **only from existing `sdm.processing` processors**, following `sdm/models/tabfm/recipe.py` and `sdm/models/kumo/tabular/recipe.py`. Map each upstream preprocessing step from step 2 to a processor.
+- [x] Compose the existing `sdm.processing` steps in `default_recipe()`, following `sdm/models/tabfm/recipe.py` and `sdm/models/kumo/tabular/recipe.py`.
+  - Use `AlignCategories(sort_by="value")` for label and ordinal encoding, `AddCategoryCounts(min_cardinality=50)` for observed counts, and `ToNumerical` for feature codes. Unknown and missing values and numeric category interpolation need Causilo-specific handling.
+  - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output. Content-based ordering, duplicate grouping and four-sigma arcsinh tail compression need additional processors.
+  - The robust view can also reuse `RobustScale` and `Clip(method="saturate")`. The rank view can reuse `ImputeMean`, `RankGaussian` and `Standardize`, with NaN restoration after tail compression.
+  - The seeded ensemble needs coordinated member assignments for views, feature signs, and target shifts or signs. The existing `Standardize` target route supplies regression scaling.
 - [ ] Any upstream step without an equivalent becomes a `Processor` subclass inside `sdm/models/causilov1_5/` for now (following the `processor-development` skill), never a one-off inside the wrapper. Note each one as a candidate for moving into `sdm/processing` later; this departs from the skill, which puts it in `sdm.processing`.
 - [ ] Leakage check: every fitted processor learns from context rows only.
 - [ ] Output side: estimator averaging, softmax/temperature and inverse target transforms, matching upstream's output restoration and working on the prediction's actual shape.
