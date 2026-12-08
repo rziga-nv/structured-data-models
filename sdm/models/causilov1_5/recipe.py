@@ -19,6 +19,7 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
             sp.Cast(torch.float64),
             sp.DropConstantColumns(),
             sp.Standardize(eps=1e-6),
+            sp.ClipSigma(method="asinh"),
             sp.Cast(torch.float32),
         ],
         target=sp.StypeDispatch(
