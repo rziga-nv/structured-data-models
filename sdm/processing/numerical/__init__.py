@@ -17,6 +17,7 @@ from sdm.processing.numerical.min_max_scale import MinMaxScale
 from sdm.processing.numerical.flip_sign import FlipSign
 from sdm.processing.numerical.asinh import Asinh
 from sdm.processing.numerical.constant import DropConstantColumns
+from sdm.processing.numerical.canonicalize import CanonicalizeColumns
 from sdm.processing.numerical.pca import PCA
 from sdm.processing.numerical.random_projection import RandomProjection
 from sdm.processing.numerical.detrend import Detrend
@@ -38,6 +39,7 @@ __all__ = [
     "FlipSign",
     "Asinh",
     "DropConstantColumns",
+    "CanonicalizeColumns",
     "PCA",
     "RandomProjection",
     "Detrend",

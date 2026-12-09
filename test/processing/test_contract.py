@@ -115,6 +115,7 @@ PROCESSOR_CASES = (
     ProcessorCase(sp.ToNumerical()),
     ProcessorCase(sp.ToOneHot()),
     ProcessorCase(sp.ShuffleColumns()),
+    ProcessorCase(sp.CanonicalizeColumns()),
     ProcessorCase(sp.SelectColumns(2)),
     ProcessorCase(sp.TFIDF(ngram_range=(2, 2))),
     ProcessorCase(sp.Cast(torch.float64)),
@@ -427,6 +428,8 @@ def test_batch_elements_match_unbatched_tables(
     case: ProcessorCase,
     num_tables: int,
 ) -> None:
+    if isinstance(case.processor, sp.CanonicalizeColumns):
+        pytest.skip("Fits one column layout per table")
     table = case.make_table()
     elements = (table[0], table[1])
     groups = tuple(
@@ -479,6 +482,8 @@ def test_batch_elements_match_unbatched_tables(
 def test_batch_elements_match_unbatched_tables_without_ensemble(
     case: ProcessorCase,
 ) -> None:
+    if isinstance(case.processor, sp.CanonicalizeColumns):
+        pytest.skip("Fits one column layout per table")
     if isinstance(case.processor, sp.AverageEstimators):
         pytest.skip("Reduces over a leading ensemble dimension.")
     table = case.make_table()
