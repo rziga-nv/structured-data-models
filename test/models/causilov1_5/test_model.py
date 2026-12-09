@@ -300,6 +300,7 @@ def test_forward(
         y_context=y_context,
         x_query=x_query,
         num_estimators=3,
+        generator=torch.Generator(device=device).manual_seed(0),
     )
     assert out.dtype == x_context.dtype
     assert out.device == device
@@ -320,6 +321,7 @@ def test_forward(
         x_query=x_query,
         num_estimators=3,
         estimator_batch_size=estimator_batch_size,
+        generator=torch.Generator(device=device).manual_seed(0),
     )
     assert batched.allclose(out, atol=1e-4, rtol=1e-4)
 
@@ -328,6 +330,7 @@ def test_forward(
         y=y_context,
         num_estimators=3,
         estimator_batch_size=estimator_batch_size,
+        generator=torch.Generator(device=device).manual_seed(0),
     )
     assert model._cache is not None
     assert model._cache.size() > 0

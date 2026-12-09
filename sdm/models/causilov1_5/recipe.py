@@ -47,11 +47,26 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
             ),
         ],
         target=sp.StypeDispatch(
-            categorical=sp.AlignCategories(sort_by="value"),
-            numerical=sp.Standardize(),
+            categorical=[
+                sp.AlignCategories(sort_by="value"),
+                # The first estimator defines the output class order.
+                sp.Choice(
+                    sp.Identity(),
+                    sp.ShuffleCategories(method="shift"),
+                    method=lambda count: (0,) + (1,) * (count - 1),
+                ),
+            ],
+            numerical=[
+                sp.Standardize(),
+                sp.Choice(
+                    sp.Identity(),
+                    sp.FlipSign(probability=1.0),
+                    method="round_robin",
+                ),
+            ],
         ),
-        output=[
-            sp.AverageEstimators(),
-            sp.TaskDispatch(classification=sp.Softmax()),
-        ],
+        output=sp.TaskDispatch(
+            classification=[sp.AverageEstimators(), sp.Softmax()],
+            regression=[sp.SortQuantiles(), sp.AverageEstimators()],
+        ),
     )
