@@ -125,7 +125,7 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 - [x] Compose the existing `sdm.processing` steps in `default_recipe()`, following `sdm/models/tabfm/recipe.py` and `sdm/models/kumo/tabular/recipe.py`.
   - Use `AlignCategories(sort_by="value")` for label and ordinal encoding, `AddCategoryCounts(min_cardinality=50)` for observed counts, and `ToNumerical` for feature codes.
   - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output.
-- [ ] Complete the feature views and the fixed-count ensemble. Put reusable operations in `sdm.processing` and configure Causilo's assignments in its recipe. Keep the caller's requested estimator count.
+- [x] Complete the feature views and the fixed-count ensemble. Put reusable operations in `sdm.processing` and configure Causilo's assignments in its recipe. Keep the caller's requested estimator count.
   - [x] Add shared arcsinh tail compression.
   - [x] Compose base, robust, and rank views from existing processors.
   - [x] Route views using upstream's schedule for the requested count. Four estimators use two base and two robust views. Eight use four base, two robust, and two rank views.
@@ -133,9 +133,9 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
   - [x] Apply cyclic class shifts with `ShuffleCategories`, keeping the first member unshifted. Alternate regression target signs with `Choice` and `FlipSign`. SDM aligns class logits and inverts regression target transforms using the fitted member assignments. Sort each member's quantiles before averaging.
   - **Deferred TODO.** Measure the prediction impact of categorical differences on representative tables. The current recipe puts missing and unseen categories in the same `-1` bucket. Upstream uses NaN for missing codes and counts, NaN codes and zero counts for unseen levels, and interpolates both codes and counts for unseen numeric levels between fitted levels.
   - **Deferred TODO.** Measure the prediction impact of rank-Gaussian missing-value handling. Upstream mean-fills missing context values before fitting ranks, scaling, and clipping bounds, then restores NaNs. SDM's `RankGaussian` excludes missing values during fitting and preserves NaNs during transformation.
-- [ ] Leakage check: every fitted processor learns from context rows only.
+- [x] Verify context-only fitting. The recipe test checks that adding an extreme query row leaves another query row's features identical and that a context-constant column stays dropped even when it varies in the query.
 - [x] Output side: align and average class logits before softmax. Restore regression target units and quantile order, then discard `E // 4` estimator predictions from each tail per query and quantile before averaging.
-- [ ] Test it in `test/models/causilov1_5/test_recipe.py`, like `test/models/kumo/tabular/test_recipe.py`.
+- [x] Test feature views, missing values, sign flips, outliers, the category-count boundary, and output restoration in `test/models/causilov1_5/test_recipe.py`.
 
 ## 11. Public prediction comparison with real weights
 > Skill: *Verify and review*. Compare observable SDM predictions through the public path, including checkpoint loading and output order. Quantify prediction and score differences. Test the supported boundaries and edge cases through public behavior.
