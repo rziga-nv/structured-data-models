@@ -27,7 +27,6 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
                 ],
             ),
             sp.Cast(torch.float64),
-            sp.CanonicalizeColumns(),
             sp.DropConstantColumns(),
             sp.Choice(
                 sp.Standardize(eps=1e-6),
