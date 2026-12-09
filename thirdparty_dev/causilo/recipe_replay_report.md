@@ -2,19 +2,21 @@
 
 Upstream (`9507adc`) and SDM (`d5e88bb`) ran the same fixed 70/30 splits using split seed 0, the pinned weights and ensemble seed 42.
 
-The only change from the as-is SDM benchmark is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 28 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.
+Digits uses all 1,797 rows, with 1,257 context rows, 540 query rows, and 64 input features. The split is stratified by digit. The original tables use their saved predictions. Digits CPU runs used six threads for the stock models and four for SDM with the replayed recipe. [scikit-learn Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)
+
+The only change to the SDM model call is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 32 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.
 
 Both models run in FP32 on CPU. On the NVIDIA L4, upstream Causilo hard-codes FP16 autocast with explicit FP32 paths and BF16 feed-forward output projections. For each table and estimator count, SDM runs in FP32 without autocast, FP16 autocast, and BF16 autocast against those same upstream CUDA predictions. Both CPU and CUDA test 1, 2, 4 and 8 estimators.
 
 ## What the results show
 
-Each row summarizes 7 tables at four requested estimator counts. Label changes are summed across configurations. Other columns show the largest difference in either direction. Raw max absolute uses the corresponding table's output units.
+Each row summarizes 8 tables at four requested estimator counts. Label changes are summed across configurations. Other columns show the largest difference in either direction. Raw max absolute uses the corresponding table's output units.
 
 | SDM setting | Label changes | Accuracy change (pp) | Median RMSE change | Probability shift (pp) | Raw max absolute | Raw max relative | Raw relative L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| CPU FP32 | 0 | 0 | 8.03e-05% | 0.000252 | 0.000699 | 0.0171% | 5.56e-05% |
-| CUDA FP32 | 0 | 0 | 0.177% | 0.773 | 0.772 | 35.6% | 0.127% |
-| CUDA FP16 autocast | 0 | 0 | 0.186% | 0.634 | 0.868 | 56.5% | 0.12% |
+| CPU FP32 | 0 | 0 | 8.03e-05% | 0.000417 | 0.000699 | 0.0171% | 5.56e-05% |
+| CUDA FP32 | 0 | 0 | 0.177% | 0.93 | 0.772 | 35.6% | 0.127% |
+| CUDA FP16 autocast | 0 | 0 | 0.186% | 1.27 | 0.868 | 56.5% | 0.12% |
 | CUDA BF16 autocast | 1 | 2.08 | 0.427% | 1.5 | 5.3 | 208% | 0.598% |
 
 Raw errors measure public probabilities and quantiles after the recipe's output transformation.
@@ -59,12 +61,16 @@ Classification scores are accuracy. Regression scores are RMSE of the median pre
 | Categorical missing and unseen | 2 | 89.58% → 89.58% | 0 | 1.1e-07 | 4.84e-07 | 7.75e-07 | 0.000618% | 3.46e-05% |
 | Categorical missing and unseen | 4 | 87.50% → 87.50% | 0 | 7.56e-08 | 4.84e-07 | 7.15e-07 | 0.000794% | 2.69e-05% |
 | Categorical missing and unseen | 8 | 87.50% → 87.50% | 0 | 4.96e-08 | 2.38e-07 | 5.36e-07 | 0.000482% | 1.73e-05% |
+| Digits | 1 | 99.81% → 99.81% | 0 | 6.82e-09 | 5.24e-10 | 4.17e-06 | 0.00306% | 3.88e-05% |
+| Digits | 2 | 99.81% → 99.81% | 0 | 2.07e-09 | 3.24e-10 | 1.79e-06 | 0.0021% | 1.25e-05% |
+| Digits | 4 | 99.63% → 99.63% | 0 | 2.93e-09 | 2.33e-10 | 1.85e-06 | 0.00162% | 1.65e-05% |
+| Digits | 8 | 99.81% → 99.81% | 0 | 1.22e-09 | 1.68e-10 | 8.64e-07 | 0.00111% | 6.11e-06% |
 
 ## CUDA · per-table results
 
 ### Breast cancer
 
-398 context rows and 171 query rows. Raw output is probabilities.
+398 context rows, 171 query rows, and 30 input features. Raw output is probabilities.
 
 | SDM mode | Estimators | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -85,7 +91,7 @@ Largest raw absolute difference was **0.015** at BF16 autocast with 1 requested 
 
 ### Iris
 
-105 context rows and 45 query rows. Raw output is probabilities.
+105 context rows, 45 query rows, and 4 input features. Raw output is probabilities.
 
 | SDM mode | Estimators | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -106,7 +112,7 @@ Largest raw absolute difference was **0.00982** at BF16 autocast with 1 requeste
 
 ### Diabetes
 
-309 context rows and 133 query rows. Raw output is 999 native quantiles.
+309 context rows, 133 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | SDM mode | Estimators | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -127,7 +133,7 @@ Largest raw absolute difference was **5.3** at BF16 autocast with 1 requested es
 
 ### Friedman1
 
-168 context rows and 72 query rows. Raw output is 999 native quantiles.
+168 context rows, 72 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | SDM mode | Estimators | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -148,7 +154,7 @@ Largest raw absolute difference was **0.14** at BF16 autocast with 1 requested e
 
 ### Friedman1 with NaNs
 
-168 context rows and 72 query rows. Raw output is 999 native quantiles.
+168 context rows, 72 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | SDM mode | Estimators | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -169,7 +175,7 @@ Largest raw absolute difference was **0.346** at BF16 autocast with 1 requested 
 
 ### Categorical clean
 
-112 context rows and 48 query rows. Raw output is probabilities.
+112 context rows, 48 query rows, and 5 input features. Raw output is probabilities.
 
 | SDM mode | Estimators | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -190,7 +196,7 @@ Largest raw absolute difference was **0.00454** at FP16 autocast with 1 requeste
 
 ### Categorical missing and unseen
 
-112 context rows and 48 query rows. Raw output is probabilities.
+112 context rows, 48 query rows, and 5 input features. Raw output is probabilities.
 
 | SDM mode | Estimators | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -209,6 +215,27 @@ Largest raw absolute difference was **0.00454** at FP16 autocast with 1 requeste
 
 Largest raw absolute difference was **0.0149** at BF16 autocast with 1 requested estimators, original source row 58, column `0`. Upstream 0.454 → SDM 0.469.
 
+### Digits
+
+1,257 context rows, 540 query rows, and 64 input features. Raw output is probabilities.
+
+| SDM mode | Estimators | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Max relative | Rel L2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| FP32 | 1 | 99.81% → 99.81% | 0 | 0 | 0.93 | 1.48e-05 | 2.75e-06 | 0.0093 | 8.49% | 0.0827% |
+| FP32 | 2 | 99.81% → 99.81% | 0 | 0 | 0.622 | 8.93e-06 | 2.03e-06 | 0.00622 | 6.12% | 0.0516% |
+| FP32 | 4 | 99.63% → 99.63% | 0 | 0 | 0.337 | 5.7e-06 | 1.06e-06 | 0.00337 | 2.77% | 0.0316% |
+| FP32 | 8 | 99.81% → 99.81% | 0 | 0 | 0.233 | 3.69e-06 | 9.68e-07 | 0.00233 | 2.48% | 0.0198% |
+| FP16 autocast | 1 | 99.81% → 99.81% | 0 | 0 | 1.27 | 1.69e-05 | 3.4e-06 | 0.0127 | 8.21% | 0.106% |
+| FP16 autocast | 2 | 99.81% → 99.81% | 0 | 0 | 0.568 | 9.1e-06 | 2.13e-06 | 0.00568 | 5.62% | 0.0548% |
+| FP16 autocast | 4 | 99.63% → 99.63% | 0 | 0 | 0.313 | 5.66e-06 | 1.23e-06 | 0.00313 | 2.83% | 0.0281% |
+| FP16 autocast | 8 | 99.81% → 99.81% | 0 | 0 | 0.283 | 3.64e-06 | 8.96e-07 | 0.00283 | 2.42% | 0.0219% |
+| BF16 autocast | 1 | 99.81% → 99.81% | 0 | 0 | 1.42 | 2.7e-05 | 1.04e-05 | 0.0142 | 33.3% | 0.123% |
+| BF16 autocast | 2 | 99.81% → 99.81% | 0 | 0 | 1 | 1.48e-05 | 5.34e-06 | 0.01 | 24.6% | 0.0726% |
+| BF16 autocast | 4 | 99.63% → 99.63% | 0 | 0 | 0.72 | 1.14e-05 | 3.51e-06 | 0.0072 | 10.9% | 0.0556% |
+| BF16 autocast | 8 | 99.81% → 99.81% | 0 | 0 | 0.68 | 1.25e-05 | 3.03e-06 | 0.0068 | 8.08% | 0.0644% |
+
+Largest raw absolute difference was **0.0142** at BF16 autocast with 1 requested estimators, original source row 129, column `8`. Upstream 0.879 → SDM 0.894.
+
 ## Public APIs and metric definitions
 
 - One standalone recipe composes feature encoding, column canonicalization, view normalization, sign flips, target transforms, and output reduction. The same processors fit the context of every table. Preserve the original numerical values when constructing the input `TableTensor`, since rounding before the recipe changes the input being compared. [Standalone recipe and processors](scripts/upstream_recipe.py)
@@ -225,10 +252,10 @@ Maximum absolute output difference between the two SDM public call paths, on the
 | SDM setting | Probabilities | Quantiles |
 |---|---:|---:|
 | CPU FP32 | 0 | 0 |
-| CUDA FP32 | 1.91e-06 | 0.00031 |
-| CUDA FP16 autocast | 0.0019 | 0.155 |
+| CUDA FP32 | 3.4e-06 | 0.00031 |
+| CUDA FP16 autocast | 0.002 | 0.155 |
 | CUDA BF16 autocast | 0.0152 | 2.48 |
 
-Checked all 112 configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: 0.
+Checked all 128 configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: 0.
 
-From the Causilo directory, run `python scripts/recipe_replay.py <device> <inputs> <scratch>` once for `cpu` and once for `cuda` with the script's SDM environment setup. Render with `python scripts/recipe_replay_report.py <scratch> <inputs> refs/recipe_only`, using the committed stock upstream baseline. [Frozen inputs](refs/public_comparison/inputs.npz) · [Stock upstream baseline](refs/public_as_is_comparison/)
+From the Causilo directory, run `python scripts/recipe_replay.py <device> <inputs> <scratch>` for CPU and CUDA. Render with `python scripts/recipe_replay_report.py <scratch> <inputs> refs/recipe_only --upstream-raw <stock-scratch>`, using the stock upstream archives for the same inputs. [Frozen inputs](refs/public_comparison/inputs_with_digits.npz) · [Stock runner](scripts/stock_comparison.py)

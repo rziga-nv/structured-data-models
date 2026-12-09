@@ -22,6 +22,7 @@ import torch
 from sklearn.datasets import (
     load_breast_cancer,
     load_diabetes,
+    load_digits,
     load_iris,
     make_classification,
     make_friedman1,
@@ -47,9 +48,18 @@ CASES = {
     "categorical_missing": ("classification", (4,)),
     "ecoc_12": ("classification", (1, 4)),
 }
+STOCK_CASES = {
+    **CASES,
+    "digits": ("classification", ESTIMATOR_COUNTS),
+}
 
 
-def _prepare(run_dir: Path) -> None:
+def stock_cases(data: Mapping[str, np.ndarray]) -> tuple[str, ...]:
+    """Return the stock comparison cases present in the input archive."""
+    return tuple(STOCK_CASES if "digits_x_train" in data else CASES)
+
+
+def _prepare(run_dir: Path, *, digits: bool = False) -> None:
     rng = np.random.default_rng(SEED)
     continuous = rng.normal(size=(160, 4))
     category = rng.integers(0, 5, size=160)
@@ -75,9 +85,11 @@ def _prepare(run_dir: Path) -> None:
             random_state=SEED,
         ),
     }
+    if digits:
+        datasets["digits"] = load_digits(return_X_y=True)
     data = {}
     for name, (x, y) in datasets.items():
-        classification = CASES[name][0] == "classification"
+        classification = STOCK_CASES[name][0] == "classification"
         train, query = train_test_split(
             np.arange(len(y)),
             test_size=0.3,
@@ -101,7 +113,8 @@ def _prepare(run_dir: Path) -> None:
         data[f"{name}_y_train"] = y[train].astype(dtype)
         data[f"{name}_y_query"] = y[query].astype(dtype)
         data[f"{name}_query_rows"] = query
-    np.savez(run_dir / "inputs.npz", **data)
+    save = np.savez_compressed if digits else np.savez
+    save(run_dir / "inputs.npz", **data)
 
 
 def _inputs(
@@ -361,13 +374,18 @@ if __name__ == "__main__":
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--primary-only", action="store_true")
     parser.add_argument(
+        "--digits",
+        action="store_true",
+        help="Include Digits in the prepared inputs",
+    )
+    parser.add_argument(
         "--autocast", action="store_true", help="Use SDM CUDA FP16 autocast"
     )
     options = parser.parse_args()
     options.run_dir.mkdir(parents=True, exist_ok=True)
     cases = PRIMARY_CASES if options.primary_only else CASES
     if options.command == "prepare":
-        _prepare(options.run_dir)
+        _prepare(options.run_dir, digits=options.digits)
     elif options.command == "upstream":
         _upstream(options.run_dir, cases, options.device, options.resume)
     elif options.command == "sdm":

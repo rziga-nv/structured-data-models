@@ -16,7 +16,14 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
-from public_comparison import CASES, ESTIMATOR_COUNTS, ROOT, SEED, _inputs
+from public_comparison import (
+    ESTIMATOR_COUNTS,
+    ROOT,
+    SEED,
+    STOCK_CASES,
+    _inputs,
+    stock_cases,
+)
 
 if TYPE_CHECKING:
     from sdm import Recipe
@@ -121,13 +128,24 @@ def _sdm(
     return predict
 
 
-def _run(implementation: str, device: str, inputs: Path, output: Path) -> None:
+def _run(
+    implementation: str,
+    device: str,
+    inputs: Path,
+    output: Path,
+    *,
+    recipe: Recipe | None = None,
+) -> None:
     gpu = device == "cuda"
     modes = {"default": None}
     if gpu and implementation == "sdm":
         modes.update(fp16=torch.float16, bf16=torch.bfloat16)
     with np.load(inputs) as data:
-        tables = {name: _inputs(data, name) for name in CASES}
+        tables = {
+            name: _inputs(data, name)
+            for name in stock_cases(data)
+            if recipe is None or name != "ecoc_12"
+        }
     output.mkdir(parents=True, exist_ok=True)
 
     for mode, dtype in modes.items():
@@ -140,10 +158,10 @@ def _run(implementation: str, device: str, inputs: Path, output: Path) -> None:
         predict = (
             _upstream(device)
             if implementation == "upstream"
-            else _sdm(device, dtype)
+            else _sdm(device, dtype, recipe=recipe)
         )
-        for name, (task, _) in CASES.items():
-            train, query, y = tables[name]
+        for name, (train, query, y) in tables.items():
+            task = STOCK_CASES[name][0]
             for count in ESTIMATOR_COUNTS:
                 key = f"{name}_{count}"
                 if f"{key}_values" in records:

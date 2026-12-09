@@ -22,8 +22,14 @@ from causilo.v1_5.execution.outputs import (
     regression_predictions,
     trimmed_regression_predictions,
 )
-from public_comparison import CASES, ESTIMATOR_COUNTS, SEED, _inputs
-from stock_comparison import _sdm
+from public_comparison import (
+    ESTIMATOR_COUNTS,
+    SEED,
+    STOCK_CASES,
+    _inputs,
+    stock_cases,
+)
+from stock_comparison import _run
 from upstream_recipe import upstream_recipe
 
 from sdm import TableTensor
@@ -179,9 +185,10 @@ def _verify(inputs: Path, device: str) -> None:
 
     execution = RecipeExecution(upstream_recipe())
     with np.load(inputs) as data:
-        for name, (task, _) in CASES.items():
+        for name in stock_cases(data):
             if name == "ecoc_12":
                 continue
+            task = STOCK_CASES[name][0]
             train, query, y = _inputs(data, name)
             for count in ESTIMATOR_COUNTS:
                 _verify_table(
@@ -246,31 +253,6 @@ def _verify(inputs: Path, device: str) -> None:
     print("Recipe boundaries match new narrow regression table", flush=True)
 
 
-def _run(device: str, inputs: Path, output: Path) -> None:
-    output.mkdir(parents=True, exist_ok=True)
-    modes = {"default": None}
-    if device == "cuda":
-        modes.update(fp16=torch.float16, bf16=torch.bfloat16)
-    with np.load(inputs) as data:
-        tables = {
-            name: _inputs(data, name) for name in CASES if name != "ecoc_12"
-        }
-    for mode, dtype in modes.items():
-        predict = _sdm(device, dtype, recipe=upstream_recipe())
-        records = {}
-        for name, (train, query, y) in tables.items():
-            for count in ESTIMATOR_COUNTS:
-                result = predict(CASES[name][0], train, query, y, count)
-                records.update(
-                    {
-                        f"{name}_{count}_{key}": value
-                        for key, value in result.items()
-                    }
-                )
-                print(device, mode, name, count, flush=True)
-        np.savez_compressed(output / f"sdm_{device}_{mode}.npz", **records)
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("verify", "cpu", "cuda"))
@@ -285,4 +267,10 @@ if __name__ == "__main__":
     elif args.output is None:
         parser.error("Provide an output directory for prediction results")
     else:
-        _run(args.stage, args.inputs, args.output)
+        _run(
+            "sdm",
+            args.stage,
+            args.inputs,
+            args.output,
+            recipe=upstream_recipe(),
+        )

@@ -13,7 +13,14 @@ import matplotlib
 import numpy as np
 from matplotlib import colors
 from matplotlib import pyplot as plt
-from public_comparison import CASES, ESTIMATOR_COUNTS, PRIMARY_CASES, ROOT
+from public_comparison import (
+    CASES,
+    ESTIMATOR_COUNTS,
+    PRIMARY_CASES,
+    ROOT,
+    STOCK_CASES,
+    stock_cases,
+)
 from scipy.special import softmax
 
 matplotlib.use("Agg")
@@ -27,6 +34,7 @@ NAMES = {
     "categorical_clean": "Categorical clean",
     "categorical_missing": "Categorical missing and unseen",
     "ecoc_12": "12-class ECOC",
+    "digits": "Digits",
 }
 
 SDM_PRECISION = {
@@ -111,7 +119,7 @@ def _compare(
     worst = np.unravel_index(
         np.nanargmax(np.where(mask, absolute, np.nan)), up.shape
     )
-    classification = CASES[name][0] == "classification"
+    classification = STOCK_CASES[name][0] == "classification"
     prob_max = changed = None
     prob_example = None
     if invalid:
@@ -202,7 +210,7 @@ def _estimator_counts(row: Comparison, *, show_effective: bool) -> str:
 def _score(row: Comparison) -> str:
     if not np.isfinite(row.upstream_score):
         return "unavailable"
-    if CASES[row.name][0] == "classification":
+    if STOCK_CASES[row.name][0] == "classification":
         return f"{row.upstream_score:.2f}% → {row.sdm_score:.2f}%"
     return f"{row.upstream_score:.4f} → {row.sdm_score:.4f}"
 
@@ -311,7 +319,7 @@ def _plots(
         ),
         (axes[1], "regression", "Regression RMSE increase", "percent"),
     ):
-        names = [name for name in rows if CASES[name][0] == task]
+        names = [name for name in rows if STOCK_CASES[name][0] == task]
         matrix = _matrix(rows, names, "score_loss")
         bound = max(float(np.nanmax(np.abs(matrix))), 0.01)
         image = _heatmap(
@@ -367,7 +375,7 @@ def _replay_summary(rows: dict[str, list[Comparison]]) -> list[str]:
 def _summary(
     rows: dict[str, list[Comparison]], *, stock: bool = False
 ) -> list[str]:
-    comparable = set(CASES) - {"categorical_missing", "ecoc_12"}
+    comparable = set(rows) - {"categorical_missing", "ecoc_12"}
     single_fp32 = max(
         row.relative_l2
         for name in comparable
@@ -377,18 +385,21 @@ def _summary(
     )
     baseline = "CPU" if stock else "CPU or CUDA"
     lines = [
-        f"- **Single-estimator FP32.** The highest relative L2 error across the six tables without missing-category or ECOC differences was {_fmt(single_fp32)}% on {baseline}. The missing-category and ECOC tables show {_fmt(rows['categorical_missing'][0].relative_l2)}% and {_fmt(rows['ecoc_12'][0].relative_l2)}% raw error on CPU FP32.",
+        f"- **Single-estimator FP32.** The highest relative L2 error across {len(comparable)} tables was {_fmt(single_fp32)}% on {baseline}. The missing-category and ECOC tables show {_fmt(rows['categorical_missing'][0].relative_l2)}% and {_fmt(rows['ecoc_12'][0].relative_l2)}% raw error on CPU FP32.",
     ]
+    primary = tuple(
+        name for name in rows if name in PRIMARY_CASES or name == "digits"
+    )
     groups = [
-        ("Primary CUDA tables", PRIMARY_CASES, "cuda"),
+        ("Primary CUDA tables", primary, "cuda"),
         (
             "CUDA missing-value and ECOC probes",
-            tuple(name for name in CASES if name not in PRIMARY_CASES),
+            tuple(name for name in rows if name not in primary),
             "cuda",
         ),
     ]
     if stock:
-        groups.insert(0, ("Primary CPU tables", PRIMARY_CASES, "cpu"))
+        groups.insert(0, ("Primary CPU tables", primary, "cpu"))
     for label, names, device in groups:
         outcomes = [
             row
@@ -397,10 +408,12 @@ def _summary(
             if row.device == device and (not stock or row.mode == "default")
         ]
         classification = [
-            row for row in outcomes if CASES[row.name][0] == "classification"
+            row
+            for row in outcomes
+            if STOCK_CASES[row.name][0] == "classification"
         ]
         regression = [
-            row for row in outcomes if CASES[row.name][0] == "regression"
+            row for row in outcomes if STOCK_CASES[row.name][0] == "regression"
         ]
         worst_class = max(classification, key=lambda row: row.score_loss)
         worst_reg = max(regression, key=lambda row: row.score_loss)
@@ -469,7 +482,7 @@ def _stock_notes(
                 max(
                     row.cached_max
                     for name in rows
-                    if CASES[name][0] == task
+                    if STOCK_CASES[name][0] == task
                     for row in rows[name]
                     if row.device == device
                     and row.mode == mode
@@ -491,14 +504,17 @@ def _report(
     *,
     stock: bool = False,
     replay: bool = False,
+    upstream_raw: Path | None = None,
 ) -> None:
     stock = stock or replay
     show_upstream_mean = stock and not replay
     destination.mkdir(parents=True, exist_ok=True)
     with np.load(inputs) as archive:
         data = dict(archive)
-    upstream_raw = ROOT / "refs/public_as_is_comparison" if replay else raw
-    rows = {name: [] for name in CASES if not replay or name != "ecoc_12"}
+    if upstream_raw is None:
+        upstream_raw = ROOT / "refs/public_as_is_comparison" if replay else raw
+    cases = stock_cases(data) if stock else CASES
+    rows = {name: [] for name in cases if not replay or name != "ecoc_12"}
     configs = _configurations(stock=stock)
     for device, mode, count in configs:
         sdm_mode = "default" if stock and mode == "fp32" else mode
@@ -541,7 +557,15 @@ def _report(
         "",
         "Upstream (`9507adc`) and SDM (`d5e88bb`) ran the same fixed 70/30 splits using split seed 0, the pinned weights and ensemble seed 42.",
         "",
-        "The only change from the as-is SDM benchmark is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 28 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.\n\nBoth models run in FP32 on CPU. On the NVIDIA L4, upstream Causilo hard-codes FP16 autocast with explicit FP32 paths and BF16 feed-forward output projections. For each table and estimator count, SDM runs in FP32 without autocast, FP16 autocast, and BF16 autocast against those same upstream CUDA predictions. Both CPU and CUDA test 1, 2, 4 and 8 estimators."
+        *(
+            [
+                f"Digits uses all {len(data['digits_y_train']) + len(data['digits_y_query']):,} rows, with {len(data['digits_y_train']):,} context rows, {len(data['digits_y_query']):,} query rows, and {data['digits_x_train'].shape[-1]} input features. The split is stratified by digit. The original tables use their saved predictions. Digits CPU runs used six threads for the stock models and four for SDM with the replayed recipe. [scikit-learn Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)",
+                "",
+            ]
+            if "digits" in rows
+            else []
+        ),
+        f"The only change to the SDM model call is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all {len(rows) * len(ESTIMATOR_COUNTS)} benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.\n\nBoth models run in FP32 on CPU. On the NVIDIA L4, upstream Causilo hard-codes FP16 autocast with explicit FP32 paths and BF16 feed-forward output projections. For each table and estimator count, SDM runs in FP32 without autocast, FP16 autocast, and BF16 autocast against those same upstream CUDA predictions. Both CPU and CUDA test 1, 2, 4 and 8 estimators."
         if replay
         else "The main comparison uses the stock public APIs and their default inference policies. No model code, inference kernels, checkpoint loader, or recipe was patched. Both CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. The SDM FP16 and BF16 columns are separate, opt-in PyTorch autocast runs against the same stock upstream CUDA baseline."
         if stock
@@ -602,7 +626,7 @@ def _report(
     lines.extend(["", "## CUDA · per-table results", ""])
     mode_label = "SDM mode" if replay else "Mode"
     for name, comparisons in rows.items():
-        classification = CASES[name][0] == "classification"
+        classification = STOCK_CASES[name][0] == "classification"
         unit = "accuracy" if classification else "median RMSE"
         loss_unit = "pp" if classification else "%"
         kind = (
@@ -616,7 +640,7 @@ def _report(
             [
                 f"### {NAMES[name]}",
                 "",
-                f"{len(data[f'{name}_y_train'])} context rows and {len(data[f'{name}_y_query'])} query rows. Raw output is {kind}.",
+                f"{len(data[f'{name}_y_train']):,} context rows, {len(data[f'{name}_y_query']):,} query rows, and {data[f'{name}_x_train'].shape[-1]} input features. Raw output is {kind}.",
                 "",
                 f"| {mode_label} | {estimator_columns} {unit}, upstream → SDM | Score loss ({loss_unit}) | "
                 + (
@@ -731,9 +755,12 @@ def _report(
                 lines.append(f"| {NAMES[name]} | " + " | ".join(errors) + " |")
         lines.append("")
     runner = "stock_comparison.py" if stock else "precision_comparison.py"
+    frozen_inputs = "inputs_with_digits.npz" if "digits" in rows else "inputs.npz"
     evidence = (
-        "From the Causilo directory, run `python scripts/recipe_replay.py <device> <inputs> <scratch>` once for `cpu` and once for `cuda` with the script's SDM environment setup. Render with `python scripts/recipe_replay_report.py <scratch> <inputs> refs/recipe_only`, using the committed stock upstream baseline. [Frozen inputs](refs/public_comparison/inputs.npz) · [Stock upstream baseline](refs/public_as_is_comparison/)"
+        f"From the Causilo directory, run `python scripts/recipe_replay.py <device> <inputs> <scratch>` for CPU and CUDA. Render with `python scripts/recipe_replay_report.py <scratch> <inputs> refs/recipe_only --upstream-raw <stock-scratch>`, using the stock upstream archives for the same inputs. [Frozen inputs](refs/public_comparison/{frozen_inputs}) · [Stock runner](scripts/stock_comparison.py)"
         if replay
+        else f"From the Causilo directory, run `python scripts/stock_comparison.py <implementation> <device> <inputs> <scratch>` for both implementations and devices. Render with `python scripts/precision_report.py <scratch> <inputs> refs/public_as_is_comparison --stock`. [Frozen inputs](refs/public_comparison/{frozen_inputs}) · [Archived original runs](refs/public_as_is_comparison/)"
+        if "digits" in rows
         else f"[Raw predictions for all configurations]({chart_dir}/). The common inputs are in [inputs.npz](refs/public_comparison/inputs.npz). The comparison and reporting code live in [{runner}](scripts/{runner}) and [precision_report.py](scripts/precision_report.py)."
     )
     lines.extend(

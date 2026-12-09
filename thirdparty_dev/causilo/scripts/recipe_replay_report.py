@@ -12,5 +12,12 @@ if __name__ == "__main__":
     parser.add_argument("raw", type=Path)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--upstream-raw", type=Path)
     args = parser.parse_args()
-    _report(args.raw, args.inputs, args.destination, replay=True)
+    _report(
+        args.raw,
+        args.inputs,
+        args.destination,
+        replay=True,
+        upstream_raw=args.upstream_raw,
+    )

@@ -2,11 +2,13 @@
 
 Upstream (`9507adc`) and SDM (`d5e88bb`) ran the same fixed 70/30 splits using split seed 0, the pinned weights and ensemble seed 42.
 
+Digits uses all 1,797 rows, with 1,257 context rows, 540 query rows, and 64 input features. The split is stratified by digit. The original tables use their saved predictions. Digits CPU runs used six threads for the stock models and four for SDM with the replayed recipe. [scikit-learn Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)
+
 The main comparison uses the stock public APIs and their default inference policies. No model code, inference kernels, checkpoint loader, or recipe was patched. Both CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. The SDM FP16 and BF16 columns are separate, opt-in PyTorch autocast runs against the same stock upstream CUDA baseline.
 
 ## What the results show
 
-- **Single-estimator FP32.** The highest relative L2 error across the six tables without missing-category or ECOC differences was 6.25e-05% on CPU. The missing-category and ECOC tables show 10.5% and 4.58% raw error on CPU FP32.
+- **Single-estimator FP32.** The highest relative L2 error across 7 tables was 6.25e-05% on CPU. The missing-category and ECOC tables show 10.5% and 4.58% raw error on CPU FP32.
 - **Primary CPU tables.** Largest accuracy loss 0 percentage points (Breast cancer, DEFAULT, 1 requested, 95.91% → 95.91%). Largest RMSE increase 2.57% (Friedman1, DEFAULT, 4 requested, 0.8539 → 0.8759).
 - **Primary CPU tables, numerical differences.** Largest probability shift 14.7 percentage points (Breast cancer, DEFAULT, 2 requested, source row 514, class `1`, 41.35% → 26.69%). Highest raw relative L2 error 2.3% (Breast cancer, DEFAULT, 2 requested).
 - **Primary CUDA tables.** Largest accuracy loss 0 percentage points (Breast cancer, DEFAULT, 1 requested, 95.91% → 95.91%). Largest RMSE increase 0.44% (Friedman1, DEFAULT, 4 requested, 0.8541 → 0.8579).
@@ -60,12 +62,16 @@ Classification scores are accuracy. Regression scores are RMSE of the median pre
 | 12-class ECOC | 2 | 1/2 | 72.22% → 73.61% | 3 | 0.00553 | 0.0285 | 0.124 | 6.48% | — |
 | 12-class ECOC | 4 | 1/4 | 72.22% → 73.61% | 3 | 0.00537 | 0.0282 | 0.109 | 6.06% | — |
 | 12-class ECOC | 8 | 1/8 | 72.22% → 70.83% | 1 | 0.0049 | 0.0284 | 0.0908 | 5.28% | — |
+| Digits | 1 | 1/1 | 99.81% → 99.81% | 0 | 1.15e-08 | 1.19e-07 | 3.81e-06 | 2.96e-05% | — |
+| Digits | 2 | 2/2 | 99.81% → 99.81% | 0 | 0.000176 | 4.19e-05 | 0.116 | 0.906% | — |
+| Digits | 4 | 4/4 | 99.63% → 99.63% | 0 | 0.000155 | 3.62e-05 | 0.108 | 0.903% | — |
+| Digits | 8 | 8/8 | 99.81% → 99.81% | 0 | 0.000151 | 4.47e-05 | 0.126 | 0.904% | — |
 
 ## CUDA · per-table results
 
 ### Breast cancer
 
-398 context rows and 171 query rows. Raw output is probabilities.
+398 context rows, 171 query rows, and 30 input features. Raw output is probabilities.
 
 | Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -86,7 +92,7 @@ Largest raw absolute difference was **0.251** at DEFAULT with 2 requested estima
 
 ### Iris
 
-105 context rows and 45 query rows. Raw output is probabilities.
+105 context rows, 45 query rows, and 4 input features. Raw output is probabilities.
 
 | Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -107,7 +113,7 @@ Largest raw absolute difference was **0.0608** at BF16 with 2 requested estimato
 
 ### Diabetes
 
-309 context rows and 133 query rows. Raw output is 999 native quantiles.
+309 context rows, 133 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | Mode | E requested | E up/SDM | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Rel L2 | Upstream default mean RMSE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,7 +134,7 @@ Largest raw absolute difference was **13.2** at BF16 with 2 requested estimators
 
 ### Friedman1
 
-168 context rows and 72 query rows. Raw output is 999 native quantiles.
+168 context rows, 72 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | Mode | E requested | E up/SDM | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Rel L2 | Upstream default mean RMSE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -149,7 +155,7 @@ Largest raw absolute difference was **1.44** at BF16 with 2 requested estimators
 
 ### Friedman1 with NaNs
 
-168 context rows and 72 query rows. Raw output is 999 native quantiles.
+168 context rows, 72 query rows, and 10 input features. Raw output is 999 native quantiles.
 
 | Mode | E requested | E up/SDM | median RMSE, upstream → SDM | Score loss (%) | Raw MAE | P95 abs | Max abs | Rel L2 | Upstream default mean RMSE |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -170,7 +176,7 @@ Largest raw absolute difference was **1.39** at BF16 with 4 requested estimators
 
 ### Categorical clean
 
-112 context rows and 48 query rows. Raw output is probabilities.
+112 context rows, 48 query rows, and 5 input features. Raw output is probabilities.
 
 | Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -191,7 +197,7 @@ Largest raw absolute difference was **0.0277** at BF16 with 4 requested estimato
 
 ### Categorical missing and unseen
 
-112 context rows and 48 query rows. Raw output is probabilities.
+112 context rows, 48 query rows, and 5 input features. Raw output is probabilities.
 
 | Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -212,7 +218,7 @@ Largest raw absolute difference was **0.225** at FP16 with 1 requested estimator
 
 ### 12-class ECOC
 
-168 context rows and 72 query rows. Raw output is probabilities.
+168 context rows, 72 query rows, and 12 input features. Raw output is probabilities.
 
 | Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -231,6 +237,27 @@ Largest raw absolute difference was **0.225** at FP16 with 1 requested estimator
 
 Largest raw absolute difference was **0.133** at BF16 with 4 requested estimators, original source row 209, column `7`. Upstream 0.511 → SDM 0.644.
 
+### Digits
+
+1,257 context rows, 540 query rows, and 64 input features. Raw output is probabilities.
+
+| Mode | E requested | E up/SDM | accuracy, upstream → SDM | Score loss (pp) | Changed labels | Max Δprob (pp) | Raw MAE | P95 abs | Max abs | Rel L2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DEFAULT | 1 | 1/1 | 99.81% → 99.81% | 0 | 0 | 0.93 | 1.48e-05 | 2.83e-06 | 0.0093 | 0.0827% |
+| DEFAULT | 2 | 2/2 | 99.81% → 99.81% | 0 | 0 | 21.3 | 0.000276 | 7.6e-05 | 0.213 | 1.65% |
+| DEFAULT | 4 | 4/4 | 99.63% → 99.81% | -0.185 | 1 | 13 | 0.000225 | 5.2e-05 | 0.13 | 1.14% |
+| DEFAULT | 8 | 8/8 | 99.81% → 99.81% | 0 | 0 | 3.67 | 9.96e-05 | 3.88e-05 | 0.0367 | 0.412% |
+| FP16 | 1 | 1/1 | 99.81% → 99.81% | 0 | 0 | 1.06 | 1.59e-05 | 2.68e-06 | 0.0106 | 0.0952% |
+| FP16 | 2 | 2/2 | 99.81% → 99.81% | 0 | 0 | 21.3 | 0.000277 | 7.72e-05 | 0.213 | 1.66% |
+| FP16 | 4 | 4/4 | 99.63% → 99.81% | -0.185 | 1 | 13.1 | 0.000225 | 5.09e-05 | 0.131 | 1.14% |
+| FP16 | 8 | 8/8 | 99.81% → 99.81% | 0 | 0 | 3.7 | 0.0001 | 3.84e-05 | 0.037 | 0.415% |
+| BF16 | 1 | 1/1 | 99.81% → 99.81% | 0 | 0 | 1.27 | 3.12e-05 | 9.98e-06 | 0.0127 | 0.135% |
+| BF16 | 2 | 2/2 | 99.81% → 99.81% | 0 | 0 | 22.1 | 0.000277 | 7.55e-05 | 0.221 | 1.67% |
+| BF16 | 4 | 4/4 | 99.63% → 99.81% | -0.185 | 1 | 13.7 | 0.000227 | 4.65e-05 | 0.137 | 1.16% |
+| BF16 | 8 | 8/8 | 99.81% → 99.81% | 0 | 0 | 3.75 | 0.000101 | 3.6e-05 | 0.0375 | 0.424% |
+
+Largest raw absolute difference was **0.221** at BF16 with 2 requested estimators, original source row 1038, column `9`. Upstream 0.559 → SDM 0.779.
+
 ## Public APIs and metric definitions
 
 - Upstream uses `CausiloClassifier.predict_proba()` for classification and `CausiloRegressor.predict(output_type="raw")` for quantile comparison. SDM uses `CausiloV1_5` with its default recipe. These calls return the probability and 999-quantile tensors compared here.
@@ -247,9 +274,9 @@ Maximum absolute output difference between the two SDM public call paths, on the
 |---|---:|---:|
 | CPU DEFAULT | 0 | 0 |
 | CUDA DEFAULT | 2.68e-06 | 0.000397 |
-| CUDA FP16 | 0.0018 | 0.155 |
+| CUDA FP16 | 0.00185 | 0.155 |
 | CUDA BF16 | 0.0172 | 2.48 |
 
-Checked all 128 configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: 0.
+Checked all 144 configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: 0.
 
-[Raw predictions for all configurations](refs/public_as_is_comparison/). The common inputs are in [inputs.npz](refs/public_comparison/inputs.npz). The comparison and reporting code live in [stock_comparison.py](scripts/stock_comparison.py) and [precision_report.py](scripts/precision_report.py).
+From the Causilo directory, run `python scripts/stock_comparison.py <implementation> <device> <inputs> <scratch>` for both implementations and devices. Render with `python scripts/precision_report.py <scratch> <inputs> refs/public_as_is_comparison --stock`. [Frozen inputs](refs/public_comparison/inputs_with_digits.npz) · [Archived original runs](refs/public_as_is_comparison/)
