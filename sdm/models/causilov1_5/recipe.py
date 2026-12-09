@@ -19,7 +19,16 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
             sp.Cast(torch.float64),
             sp.CanonicalizeColumns(),
             sp.DropConstantColumns(),
-            sp.Standardize(eps=1e-6),
+            sp.Choice(
+                sp.Standardize(eps=1e-6),
+                [
+                    sp.Standardize(eps=1e-6),
+                    sp.RobustScale(),
+                    sp.Clip(-3.0, 3.0, method="saturate"),
+                ],
+                [sp.RankGaussian(), sp.Standardize()],
+                method="round_robin",
+            ),
             sp.ClipSigma(method="asinh"),
             sp.Cast(torch.float32),
         ],

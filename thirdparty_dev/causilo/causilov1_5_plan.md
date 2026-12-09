@@ -125,9 +125,14 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 - [x] Compose the existing `sdm.processing` steps in `default_recipe()`, following `sdm/models/tabfm/recipe.py` and `sdm/models/kumo/tabular/recipe.py`.
   - Use `AlignCategories(sort_by="value")` for label and ordinal encoding, `AddCategoryCounts(min_cardinality=50)` for observed counts, and `ToNumerical` for feature codes. Unknown and missing values and numeric category interpolation need Causilo-specific handling.
   - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output. Content-based ordering, duplicate grouping and four-sigma arcsinh tail compression need additional processors.
-  - The robust view can also reuse `RobustScale` and `Clip(method="saturate")`. The rank view can reuse `ImputeMean`, `RankGaussian` and `Standardize`, with NaN restoration after tail compression.
-  - The seeded ensemble needs coordinated member assignments for views, feature signs, and target shifts or signs. The existing `Standardize` target route supplies regression scaling.
-- [ ] Any upstream step without an equivalent becomes a `Processor` subclass inside `sdm/models/causilov1_5/` for now (following the `processor-development` skill), never a one-off inside the wrapper. Note each one as a candidate for moving into `sdm/processing` later; this departs from the skill, which puts it in `sdm.processing`.
+- [ ] Complete the feature views and the fixed-count ensemble. Put reusable operations in `sdm.processing` and configure Causilo's assignments in its recipe. Keep the caller's requested estimator count.
+  - [x] Add shared column canonicalization and arcsinh tail compression.
+  - [x] Compose base, robust, and rank views from existing processors. The current recipe uses temporary round-robin routing.
+  - [ ] Replace round-robin routing with upstream's view schedule for the requested count. Four estimators use two base and two robust views. Eight use four base, two robust, and two rank views.
+  - [ ] Apply seeded feature signs after view preprocessing. Assign signs in canonical order and give duplicate retained columns the same sign.
+  - [ ] Apply seeded class shifts or regression target signs per member. Use the same assignments for fitting and prediction. Restore them in the output step below.
+  - **Deferred TODO.** Measure the prediction impact of categorical differences on representative tables. The current recipe puts missing and unseen categories in the same `-1` bucket. Upstream uses NaN for missing codes and counts, NaN codes and zero counts for unseen levels, and interpolates both codes and counts for unseen numeric levels between fitted levels.
+  - **Deferred TODO.** Measure the prediction impact of rank-Gaussian missing-value handling. Upstream mean-fills missing context values before fitting ranks, scaling, and clipping bounds, then restores NaNs. SDM's `RankGaussian` excludes missing values during fitting and preserves NaNs during transformation.
 - [ ] Leakage check: every fitted processor learns from context rows only.
 - [ ] Output side: estimator averaging, softmax/temperature and inverse target transforms, matching upstream's output restoration and working on the prediction's actual shape.
 - [ ] Test it in `test/models/causilov1_5/test_recipe.py`, like `test/models/kumo/tabular/test_recipe.py`.
@@ -137,7 +142,7 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 - [ ] In the upstream venv, run upstream's public predict on a few fixed raw tables with fixed estimator settings, for each task, and save predictions to `thirdparty_dev/causilo/refs/`.
 - [ ] In the SDM venv, run `CausiloV1_5` predict (one-shot, plus fit then predict) on the same tables and compare, including output column and row order.
   - This is also a local-only script in `thirdparty_dev/causilo/scripts/`.
-  - The ensemble plan is ported exactly (see "Port scope" in `CONTRACT.md`), so compare at upstream's default estimator counts as well as with one estimator, not only statistically. Exact parity covers up to 10 classes; above that, SDM's `ECOC` differs from upstream's.
+  - Compare with one estimator and at upstream's default estimator counts on tables where upstream runs all requested members. Keep the deferred missing-value cases and the documented ECOC differences above 10 classes outside the exact-parity claim.
 - [ ] Add public behavior tests in `test/models/causilov1_5/test_model.py` with random weights (`pretrained=False`) and a tiny core config, so they stay fast on CPU. Follow `test/models/tabfm/test_model.py` (which builds `_TabFM` with small `channels` and layer counts) and `test/models/kumo/tabular/test_model.py`. Cover the supported boundaries and edge cases from step 2:
   - output shape, columns and order;
   - classification probabilities sum to 1;
