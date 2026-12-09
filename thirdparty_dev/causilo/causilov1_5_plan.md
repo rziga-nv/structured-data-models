@@ -127,8 +127,8 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
   - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output. Content-based ordering, duplicate grouping and four-sigma arcsinh tail compression need additional processors.
 - [ ] Complete the feature views and the fixed-count ensemble. Put reusable operations in `sdm.processing` and configure Causilo's assignments in its recipe. Keep the caller's requested estimator count.
   - [x] Add shared column canonicalization and arcsinh tail compression.
-  - [x] Compose base, robust, and rank views from existing processors. The current recipe uses temporary round-robin routing.
-  - [ ] Replace round-robin routing with upstream's view schedule for the requested count. Four estimators use two base and two robust views. Eight use four base, two robust, and two rank views.
+  - [x] Compose base, robust, and rank views from existing processors.
+  - [x] Route views using upstream's schedule for the requested count. Four estimators use two base and two robust views. Eight use four base, two robust, and two rank views.
   - [ ] Apply seeded feature signs after view preprocessing. Assign signs in canonical order and give duplicate retained columns the same sign.
   - [ ] Apply seeded class shifts or regression target signs per member. Use the same assignments for fitting and prediction. Restore them in the output step below.
   - **Deferred TODO.** Measure the prediction impact of categorical differences on representative tables. The current recipe puts missing and unseen categories in the same `-1` bucket. Upstream uses NaN for missing codes and counts, NaN codes and zero counts for unseen levels, and interpolates both codes and counts for unseen numeric levels between fitted levels.

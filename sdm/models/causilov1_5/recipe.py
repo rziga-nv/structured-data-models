@@ -6,6 +6,16 @@ import torch
 import sdm.processing as sp
 
 
+def _view_order(num_estimators: int) -> tuple[int, ...]:
+    # One estimator uses the base view.
+    # Four use 2 base and 2 robust. Five use 3 base and 2 robust.
+    # Eight use 4 base, 2 robust, and 2 rank-Gaussian, in that order.
+    other = num_estimators // 2
+    base = num_estimators - other
+    robust = other if num_estimators in (4, 5) else (other + 1) // 2
+    return (0,) * base + (1,) * robust + (2,) * (other - robust)
+
+
 def default_recipe() -> sp.Recipe:  # noqa: D103
     return sp.Recipe(
         features=[
@@ -27,7 +37,7 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
                     sp.Clip(-3.0, 3.0, method="saturate"),
                 ],
                 [sp.RankGaussian(), sp.Standardize()],
-                method="round_robin",
+                method=_view_order,
             ),
             sp.ClipSigma(method="asinh"),
             sp.Cast(torch.float32),
