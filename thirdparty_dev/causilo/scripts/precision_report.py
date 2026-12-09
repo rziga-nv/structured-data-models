@@ -29,6 +29,12 @@ NAMES = {
     "ecoc_12": "12-class ECOC",
 }
 
+SDM_PRECISION = {
+    "default": "FP32",
+    "fp16": "FP16 autocast",
+    "bf16": "BF16 autocast",
+}
+
 
 def _configurations(*, stock: bool) -> tuple[tuple[str, str, int], ...]:
     cpu_counts = ESTIMATOR_COUNTS if stock else (1,)
@@ -186,6 +192,13 @@ def _fmt_relative_max(value: float) -> str:
     return "∞" if np.isinf(value) else f"{_fmt(value)}%"
 
 
+def _estimator_counts(row: Comparison, *, show_effective: bool) -> str:
+    counts = f"{row.count} |"
+    if show_effective:
+        counts += f" {row.upstream_count}/{row.sdm_count} |"
+    return counts
+
+
 def _score(row: Comparison) -> str:
     if not np.isfinite(row.upstream_score):
         return "unavailable"
@@ -211,6 +224,7 @@ def _heatmap(
     title: str,
     *,
     stock: bool = False,
+    replay: bool = False,
 ):
     configs = _configurations(stock=stock)
     image = ax.imshow(matrix, aspect="auto", cmap=cmap, norm=norm)
@@ -220,7 +234,11 @@ def _heatmap(
     ax.set_title(title, loc="left", pad=37, fontweight="bold")
     labels = (
         "CPU FP32",
-        "CUDA default" if stock else "CUDA FP32",
+        "CUDA SDM FP32"
+        if replay
+        else "CUDA default"
+        if stock
+        else "CUDA FP32",
         "CUDA SDM FP16 autocast" if stock else "CUDA FP16",
         "CUDA SDM BF16 autocast" if stock else "CUDA BF16",
     )
@@ -256,7 +274,11 @@ def _heatmap(
 
 
 def _plots(
-    rows: dict[str, list[Comparison]], folder: Path, *, stock: bool = False
+    rows: dict[str, list[Comparison]],
+    folder: Path,
+    *,
+    stock: bool = False,
+    replay: bool = False,
 ) -> None:
     relative = _matrix(rows, list(rows), "relative_l2")
     low = max(float(relative[relative > 0].min()), 1e-5)
@@ -271,6 +293,7 @@ def _plots(
         colors.LogNorm(low, high, clip=True),
         "Relative L2 error in raw outputs (%)",
         stock=stock,
+        replay=replay,
     )
     fig.colorbar(image, ax=ax, label="Percent, log scale")
     fig.savefig(folder / "relative_error.png", dpi=150)
@@ -299,6 +322,7 @@ def _plots(
             colors.Normalize(-bound, bound),
             title,
             stock=stock,
+            replay=replay,
         )
         fig.colorbar(image, ax=ax, label=unit)
     fig.savefig(folder / "score_changes.png", dpi=150)
@@ -307,10 +331,10 @@ def _plots(
 
 def _replay_summary(rows: dict[str, list[Comparison]]) -> list[str]:
     lines = [
-        f"Each row summarizes {len(rows)} tables at four requested estimator counts. Label changes are summed across configurations. Other columns show the largest difference in either direction.",
+        f"Each row summarizes {len(rows)} tables at four requested estimator counts. Label changes are summed across configurations. Other columns show the largest difference in either direction. Raw max absolute uses the corresponding table's output units.",
         "",
-        "| SDM setting | Label changes | Accuracy change (pp) | Median RMSE change | Probability shift (pp) | Raw max relative | Raw relative L2 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| SDM setting | Label changes | Accuracy change (pp) | Median RMSE change | Probability shift (pp) | Raw max absolute | Raw max relative | Raw relative L2 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for device, mode in (
         ("cpu", "default"),
@@ -330,11 +354,12 @@ def _replay_summary(rows: dict[str, list[Comparison]]) -> list[str]:
         accuracy = max(abs(row.score_loss) for row in classification)
         rmse = max(abs(row.score_loss) for row in regression)
         prob = max(row.prob_max or 0 for row in classification)
+        absolute_max = max(row.maximum for row in outcomes)
         relative = max(row.relative_l2 for row in outcomes)
         relative_max = max(row.maximum_relative for row in outcomes)
-        setting = "CPU FP32" if device == "cpu" else f"CUDA {mode.upper()}"
+        setting = f"{device.upper()} {SDM_PRECISION[mode]}"
         lines.append(
-            f"| {setting} | {changed} | {_fmt(accuracy)} | {_fmt(rmse)}% | {_fmt(prob)} | {_fmt_relative_max(relative_max)} | {_fmt(relative)}% |"
+            f"| {setting} | {changed} | {_fmt(accuracy)} | {_fmt(rmse)}% | {_fmt(prob)} | {_fmt(absolute_max)} | {_fmt_relative_max(relative_max)} | {_fmt(relative)}% |"
         )
     return lines
 
@@ -407,8 +432,12 @@ def _stock_notes(
         "- One standalone recipe composes feature encoding, column canonicalization, view normalization, sign flips, target transforms, and output reduction. The same processors fit the context of every table. Preserve the original numerical values when constructing the input `TableTensor`, since rounding before the recipe changes the input being compared. [Standalone recipe and processors](scripts/upstream_recipe.py)"
         if replay
         else '- Upstream uses `CausiloClassifier.predict_proba()` for classification and `CausiloRegressor.predict(output_type="raw")` for quantile comparison. SDM uses `CausiloV1_5` with its default recipe. These calls return the probability and 999-quantile tensors compared here.',
-        "- Upstream's default regression `predict()` returns a scalar mean. SDM returns a quantile table, so there is no default SDM scalar to compare directly. The two median RMSE columns score q500 for both systems. The upstream mean RMSE column separately reports the upstream default scalar score.",
-        "- CUDA uses upstream's built-in mixed precision throughout. SDM default runs without caller autocast. The FP16 and BF16 columns apply ordinary PyTorch autocast around SDM only. Both models choose their own kernels. The optional modes reuse the same upstream results.",
+        "- Regression RMSE uses the median prediction (`q500`) for both models."
+        if replay
+        else "- Upstream's default regression `predict()` returns a scalar mean. SDM returns a quantile table, so there is no default SDM scalar to compare directly. The two median RMSE columns score q500 for both systems. The upstream mean RMSE column separately reports the upstream default scalar score.",
+        "- The pinned upstream CUDA runtime hard-codes FP16 autocast around the neural stages after feature embedding. The feature embedding and prediction head explicitly run in FP32. On the L4, feed-forward layers use BF16 output projections and cast the result back to FP32."
+        if replay
+        else "- CUDA uses upstream's built-in mixed precision throughout. SDM default runs without caller autocast. The FP16 and BF16 columns apply ordinary PyTorch autocast around SDM only. Both models choose their own kernels. The optional modes reuse the same upstream results.",
         "- Both runs use the same pinned weights. Torch is 2.14.0 upstream and 2.15.0 in SDM. SDM uses its default estimator batching and both models use their own execution paths."
         if replay
         else "- Upstream reads the local weights through its public `checkpoint_path`. SDM resolves the same files from a standard offline Hugging Face cache. Torch is 2.14.0 upstream and 2.15.0 in SDM. Both use their shipped preprocessing and ensemble assignments. ECOC uses one fitted upstream estimator for every requested count.",
@@ -447,8 +476,9 @@ def _stock_notes(
                     and row.cached_max is not None
                 )
             )
+        precision = SDM_PRECISION[mode] if replay else mode.upper()
         lines.append(
-            f"| {device.upper()} {mode.upper()} | {_fmt(maxima[0])} | {_fmt(maxima[1])} |"
+            f"| {device.upper()} {precision} | {_fmt(maxima[0])} | {_fmt(maxima[1])} |"
         )
     lines.append("")
     return lines
@@ -463,6 +493,7 @@ def _report(
     replay: bool = False,
 ) -> None:
     stock = stock or replay
+    show_upstream_mean = stock and not replay
     destination.mkdir(parents=True, exist_ok=True)
     with np.load(inputs) as archive:
         data = dict(archive)
@@ -491,7 +522,15 @@ def _report(
                         stock=stock,
                     )
                 )
-    _plots(rows, destination, stock=stock)
+    show_effective = not replay or any(
+        row.count != row.upstream_count or row.count != row.sdm_count
+        for comparisons in rows.values()
+        for row in comparisons
+    )
+    estimator_columns = (
+        "E requested | E up/SDM |" if show_effective else "Estimators |"
+    )
+    _plots(rows, destination, stock=stock, replay=replay)
     chart_dir = destination.resolve().relative_to(ROOT).as_posix()
     lines = [
         "# Causilo v1.5 recipe-only comparison"
@@ -502,7 +541,7 @@ def _report(
         "",
         "Upstream (`9507adc`) and SDM (`d5e88bb`) ran the same fixed 70/30 splits using split seed 0, the pinned weights and ensemble seed 42.",
         "",
-        "The only change from the as-is SDM benchmark is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 28 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.\n\nBoth CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. CUDA compares stock upstream mixed precision with SDM default inference and separate SDM FP16 and BF16 autocast runs."
+        "The only change from the as-is SDM benchmark is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 28 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.\n\nBoth models run in FP32 on CPU. On the NVIDIA L4, upstream Causilo hard-codes FP16 autocast with explicit FP32 paths and BF16 feed-forward output projections. For each table and estimator count, SDM runs in FP32 without autocast, FP16 autocast, and BF16 autocast against those same upstream CUDA predictions. Both CPU and CUDA test 1, 2, 4 and 8 estimators."
         if replay
         else "The main comparison uses the stock public APIs and their default inference policies. No model code, inference kernels, checkpoint loader, or recipe was patched. Both CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. The SDM FP16 and BF16 columns are separate, opt-in PyTorch autocast runs against the same stock upstream CUDA baseline."
         if stock
@@ -530,13 +569,14 @@ def _report(
         "",
         "Classification scores are accuracy. Regression scores are RMSE of the median prediction, in the original target units.",
         "",
-        "| Table | E requested | E up/SDM | Score, upstream → SDM | Changed labels | Raw MAE | Raw P95 abs | Raw max abs |"
+        f"| Table | {estimator_columns} Score, upstream → SDM | Changed labels | Raw MAE | Raw P95 abs | Raw max abs |"
         + (" Raw max relative |" if replay else "")
         + " Raw rel L2 |"
-        + (" Upstream default mean RMSE |" if stock else ""),
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
+        + (" Upstream default mean RMSE |" if show_upstream_mean else ""),
+        "|---|---:|---:|---:|---:|---:|---:|---:|"
+        + ("---:|" if show_effective else "")
         + ("---:|" if replay else "")
-        + ("---:|" if stock else ""),
+        + ("---:|" if show_upstream_mean else ""),
     ]
     for name, comparisons in rows.items():
         for row in comparisons:
@@ -544,7 +584,7 @@ def _report(
                 continue
             changed = row.changed if row.changed is not None else "—"
             lines.append(
-                f"| {NAMES[name]} | {row.count} | {row.upstream_count}/{row.sdm_count} | {_score(row)} | {changed} | {_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} |"
+                f"| {NAMES[name]} | {_estimator_counts(row, show_effective=show_effective)} {_score(row)} | {changed} | {_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} |"
                 + (
                     f" {_fmt_relative_max(row.maximum_relative)} |"
                     if replay
@@ -553,12 +593,14 @@ def _report(
                 + f" {_fmt(row.relative_l2)}% |"
                 + (
                     f" {_fmt(row.upstream_mean_rmse)} |"
-                    if row.upstream_mean_rmse is not None
-                    else (" — |" if stock else "")
+                    if show_upstream_mean
+                    and row.upstream_mean_rmse is not None
+                    else (" — |" if show_upstream_mean else "")
                 )
             )
 
     lines.extend(["", "## CUDA · per-table results", ""])
+    mode_label = "SDM mode" if replay else "Mode"
     for name, comparisons in rows.items():
         classification = CASES[name][0] == "classification"
         unit = "accuracy" if classification else "median RMSE"
@@ -576,7 +618,7 @@ def _report(
                 "",
                 f"{len(data[f'{name}_y_train'])} context rows and {len(data[f'{name}_y_query'])} query rows. Raw output is {kind}.",
                 "",
-                f"| Mode | E requested | E up/SDM | {unit}, upstream → SDM | Score loss ({loss_unit}) | "
+                f"| {mode_label} | {estimator_columns} {unit}, upstream → SDM | Score loss ({loss_unit}) | "
                 + (
                     "Changed labels | Max Δprob (pp) | "
                     if classification
@@ -587,25 +629,31 @@ def _report(
                 + " Rel L2 |"
                 + (
                     " Upstream default mean RMSE |"
-                    if stock and not classification
+                    if show_upstream_mean and not classification
                     else ""
                 ),
-                "|---|---:|---:|---:|"
+                "|---|---:|---:|"
+                + ("---:|" if show_effective else "")
                 + ("---:|---:|" if classification else "")
                 + "---:|---:|---:|---:|---:|"
                 + ("---:|" if replay else "")
-                + ("---:|" if stock and not classification else ""),
+                + (
+                    "---:|"
+                    if show_upstream_mean and not classification
+                    else ""
+                ),
             ]
         )
         cuda_rows = [row for row in comparisons if row.device == "cuda"]
         for row in cuda_rows:
+            precision = SDM_PRECISION[row.mode] if replay else row.mode.upper()
             classification_metrics = (
                 f"{row.changed} | {_fmt(row.prob_max)} | "
                 if classification and row.changed is not None
                 else ("unavailable | unavailable | " if classification else "")
             )
             lines.append(
-                f"| {row.mode.upper()} | {row.count} | {row.upstream_count}/{row.sdm_count} | {_score(row)} | {_fmt(row.score_loss)} | "
+                f"| {precision} | {_estimator_counts(row, show_effective=show_effective)} {_score(row)} | {_fmt(row.score_loss)} | "
                 + classification_metrics
                 + f"{_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} |"
                 + (
@@ -616,15 +664,17 @@ def _report(
                 + f" {_fmt(row.relative_l2)}% |"
                 + (
                     f" {_fmt(row.upstream_mean_rmse)} |"
-                    if row.upstream_mean_rmse is not None
+                    if show_upstream_mean
+                    and row.upstream_mean_rmse is not None
                     else ""
                 )
             )
         worst = max(cuda_rows, key=lambda row: row.maximum)
+        precision = SDM_PRECISION[worst.mode] if replay else worst.mode.upper()
         lines.extend(
             [
                 "",
-                f"Largest raw absolute difference was **{_fmt(worst.maximum)}** at {worst.mode.upper()} with {worst.count} requested estimators, original source row {worst.worst_row}, column `{worst.worst_column}`. Upstream {_fmt(worst.upstream_at_worst)} → SDM {_fmt(worst.sdm_at_worst)}.",
+                f"Largest raw absolute difference was **{_fmt(worst.maximum)}** at {precision} with {worst.count} requested estimators, original source row {worst.worst_row}, column `{worst.worst_column}`. Upstream {_fmt(worst.upstream_at_worst)} → SDM {_fmt(worst.sdm_at_worst)}.",
                 "",
             ]
         )
