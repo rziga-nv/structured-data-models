@@ -12,7 +12,7 @@
 
 ## 0. Prerequisite: branch
 - [x] From an up-to-date `main` (`git switch main && git pull`), create the branch: `git switch -c fea-causilov1_5`. The name follows CONTRIBUTING.md's `<type>-<name>` convention, and the `no-commit-to-branch` pre-commit hook blocks commits on `main` anyway. *Done: branched from local `main` at `9eb0395`, no pull.*
-- [ ] Sign off every commit on this branch (`git commit -s`), as CONTRIBUTING.md requires.
+- [x] Sign off every commit on this branch (`git commit -s`), as CONTRIBUTING.md requires.
 
 ## 1. Reference setup in `thirdparty_dev/` (git-ignored: its `.gitignore` is `*`)
 > Skill: *Establish the reference → Which revision*. Pin the upstream SHA, Hub revision, model config, and the source vs. weights licenses. They later go into `THIRD_PARTY_LICENSES.md`, the model docstring and the checkpoint load path (steps 9 and 12), and the PR description when one is opened.
@@ -134,7 +134,7 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
   - **Deferred TODO.** Measure the prediction impact of categorical differences on representative tables. The current recipe puts missing and unseen categories in the same `-1` bucket. Upstream uses NaN for missing codes and counts, NaN codes and zero counts for unseen levels, and interpolates both codes and counts for unseen numeric levels between fitted levels.
   - **Deferred TODO.** Measure the prediction impact of rank-Gaussian missing-value handling. Upstream mean-fills missing context values before fitting ranks, scaling, and clipping bounds, then restores NaNs. SDM's `RankGaussian` excludes missing values during fitting and preserves NaNs during transformation.
 - [ ] Leakage check: every fitted processor learns from context rows only.
-- [ ] Output side: estimator averaging, softmax/temperature and inverse target transforms, matching upstream's output restoration and working on the prediction's actual shape.
+- [x] Output side: align and average class logits before softmax. Restore regression target units and quantile order, then discard `E // 4` estimator predictions from each tail per query and quantile before averaging.
 - [ ] Test it in `test/models/causilov1_5/test_recipe.py`, like `test/models/kumo/tabular/test_recipe.py`.
 
 ## 11. Public prediction comparison with real weights

@@ -67,6 +67,9 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
         ),
         output=sp.TaskDispatch(
             classification=[sp.AverageEstimators(), sp.Softmax()],
-            regression=[sp.SortQuantiles(), sp.AverageEstimators()],
+            regression=[
+                sp.SortQuantiles(),
+                sp.AverageEstimators(trim_fraction=0.25),
+            ],
         ),
     )

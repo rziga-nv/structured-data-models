@@ -95,3 +95,32 @@ def test_default_recipe_restores_flipped_quantiles_before_averaging() -> None:
     torch.testing.assert_close(
         output.numerical, torch.tensor([[2.5, 3.5, 5.5]])
     )
+
+
+@pytest.mark.parametrize(
+    ("predictions", "expected"),
+    [
+        ((-100.0, 1.0, 3.0, 20.0), 2.0),
+        ((-100.0, -80.0, 1.0, 2.0, 3.0, 4.0, 20.0, 30.0), 2.5),
+    ],
+)
+def test_default_recipe_trims_regression_quantiles(
+    predictions: tuple[float, ...], expected: float
+) -> None:
+    execution = RecipeExecution(default_recipe())
+    execution.fit_transform(
+        x=torch.tensor([[0.0], [1.0]]),
+        y=torch.tensor([[1.0], [3.0]]),
+        related_tables=None,
+        num_members=len(predictions),
+    )
+    quantiles = [
+        TableTensor.from_tensor(torch.tensor([[value, value + 1.0]]))
+        for value in predictions
+    ]
+
+    output = execution.transform_output(quantiles)
+
+    torch.testing.assert_close(
+        output.numerical, torch.tensor([[expected, expected + 1.0]])
+    )
