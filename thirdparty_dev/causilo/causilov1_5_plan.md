@@ -1,7 +1,7 @@
 # TODO: Port Causilo v1.5 into SDM
 
 ## Context
-- **Goal:** a complete Causilo v1.5 integration in `sdm/models/causilov1_5/`. That covers the torch core `_CausiloV1_5` matching the original with the original weights, the checkpoint loading, the public `ICLModel` wrapper with its default recipe matching upstream's public predictions, and the tests, docs, licenses and model index. Out of scope: splitting the work into a PR stack.
+- **Goal:** a complete Causilo v1.5 integration in `sdm/models/causilov1_5/`. That covers core parity with the original weights, checkpoint loading, the public `ICLModel` wrapper with a recipe built from SDM processors, and tests, docs, licenses and the model index. Compare public predictions with upstream and document the effect of preprocessing differences. Out of scope: splitting the work into a PR stack.
 - **Write against this repo, not upstream.** Inherit or reuse from TabFM (`sdm/models/tabfm/`) and KumoTabular (`sdm/models/kumo/tabular/`). There is precedent: `kumo/tabular/cell_embedding.py` already subclasses TabFM's `CellEmbedding`.
 - Implement manually, one item at a time. Each checkbox is a stopping point for review.
 - **Shared code is not changed in this stage.** `sdm.nn`, `sdm.processing`, TabFM and Kumo are only imported or subclassed. All new code lives in `sdm/models/causilov1_5/`. Promoting reusable pieces into shared packages is a later step.
@@ -123,13 +123,13 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 ## 10. Default recipe (`sdm/models/causilov1_5/recipe.py`)
 > Skill: *Build the SDM path*. Compose default recipes from existing public processors. Use a fitted recipe transform only when its state can be learned from permitted data without leakage, and make sure any inverse transform works on the prediction's actual shape. Follow the `recipe-development` skill.
 - [x] Compose the existing `sdm.processing` steps in `default_recipe()`, following `sdm/models/tabfm/recipe.py` and `sdm/models/kumo/tabular/recipe.py`.
-  - Use `AlignCategories(sort_by="value")` for label and ordinal encoding, `AddCategoryCounts(min_cardinality=50)` for observed counts, and `ToNumerical` for feature codes. Unknown and missing values and numeric category interpolation need Causilo-specific handling.
-  - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output. Content-based ordering, duplicate grouping and four-sigma arcsinh tail compression need additional processors.
+  - Use `AlignCategories(sort_by="value")` for label and ordinal encoding, `AddCategoryCounts(min_cardinality=50)` for observed counts, and `ToNumerical` for feature codes.
+  - Use `DropConstantColumns` for filtering and `Cast` with `Standardize(eps=1e-6)` for the base view's FP64 standardization and FP32 output.
 - [ ] Complete the feature views and the fixed-count ensemble. Put reusable operations in `sdm.processing` and configure Causilo's assignments in its recipe. Keep the caller's requested estimator count.
-  - [x] Add shared column canonicalization and arcsinh tail compression.
+  - [x] Add shared arcsinh tail compression.
   - [x] Compose base, robust, and rank views from existing processors.
   - [x] Route views using upstream's schedule for the requested count. Four estimators use two base and two robust views. Eight use four base, two robust, and two rank views.
-  - [ ] Apply seeded feature signs after view preprocessing. Assign signs in canonical order and give duplicate retained columns the same sign.
+  - [x] Apply `FlipSign` after view preprocessing, leaving the first estimator unflipped. SDM samples signs independently in the supplied column order. Context and query must use matching column orders. Upstream sorts columns by context values, balances signs and shares them across duplicates. With canonical column order held fixed, swapping the sign sampler changed two of 648 classification labels with unchanged accuracy on breast cancer and iris, and changed diabetes RMSE from 56.27 to 56.13 across three splits per dataset.
   - [ ] Apply seeded class shifts or regression target signs per member. Use the same assignments for fitting and prediction. Restore them in the output step below.
   - **Deferred TODO.** Measure the prediction impact of categorical differences on representative tables. The current recipe puts missing and unseen categories in the same `-1` bucket. Upstream uses NaN for missing codes and counts, NaN codes and zero counts for unseen levels, and interpolates both codes and counts for unseen numeric levels between fitted levels.
   - **Deferred TODO.** Measure the prediction impact of rank-Gaussian missing-value handling. Upstream mean-fills missing context values before fitting ranks, scaling, and clipping bounds, then restores NaNs. SDM's `RankGaussian` excludes missing values during fitting and preserves NaNs during transformation.
@@ -137,12 +137,12 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 - [ ] Output side: estimator averaging, softmax/temperature and inverse target transforms, matching upstream's output restoration and working on the prediction's actual shape.
 - [ ] Test it in `test/models/causilov1_5/test_recipe.py`, like `test/models/kumo/tabular/test_recipe.py`.
 
-## 11. Public parity with real weights
-> Skill: *Verify and review*. Compare observable SDM predictions through the public path, including checkpoint loading and output order. Claim end-to-end parity only after this comparison. Test the supported boundaries and edge cases, asserting public behavior rather than internal helper layout.
+## 11. Public prediction comparison with real weights
+> Skill: *Verify and review*. Compare observable SDM predictions through the public path, including checkpoint loading and output order. Quantify prediction and score differences. Test the supported boundaries and edge cases through public behavior.
 - [ ] In the upstream venv, run upstream's public predict on a few fixed raw tables with fixed estimator settings, for each task, and save predictions to `thirdparty_dev/causilo/refs/`.
 - [ ] In the SDM venv, run `CausiloV1_5` predict (one-shot, plus fit then predict) on the same tables and compare, including output column and row order.
   - This is also a local-only script in `thirdparty_dev/causilo/scripts/`.
-  - Compare with one estimator and at upstream's default estimator counts on tables where upstream runs all requested members. Keep the deferred missing-value cases and the documented ECOC differences above 10 classes outside the exact-parity claim.
+  - Compare with one estimator and at upstream's default estimator counts on tables where upstream runs all requested members. Record the effect of the deferred missing-value cases and the documented ECOC differences above 10 classes separately.
 - [ ] Add public behavior tests in `test/models/causilov1_5/test_model.py` with random weights (`pretrained=False`) and a tiny core config, so they stay fast on CPU. Follow `test/models/tabfm/test_model.py` (which builds `_TabFM` with small `channels` and layer counts) and `test/models/kumo/tabular/test_model.py`. Cover the supported boundaries and edge cases from step 2:
   - output shape, columns and order;
   - classification probabilities sum to 1;

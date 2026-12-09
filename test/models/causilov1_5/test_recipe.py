@@ -37,4 +37,5 @@ def test_default_recipe_assigns_feature_views(views: tuple[int, ...]) -> None:
     actual = torch.stack(
         [output[i].numerical.squeeze() for i in range(len(output))]
     )
-    torch.testing.assert_close(actual, expected[list(views)])
+    torch.testing.assert_close(actual[0], expected[0])
+    torch.testing.assert_close(actual.abs(), expected[list(views)])

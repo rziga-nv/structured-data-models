@@ -40,6 +40,11 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
             ),
             sp.ClipSigma(method="asinh"),
             sp.Cast(torch.float32),
+            sp.Choice(
+                sp.Identity(),
+                sp.FlipSign(),
+                method=lambda count: (0,) + (1,) * (count - 1),
+            ),
         ],
         target=sp.StypeDispatch(
             categorical=sp.AlignCategories(sort_by="value"),
