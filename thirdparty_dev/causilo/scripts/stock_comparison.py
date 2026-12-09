@@ -12,10 +12,14 @@ import argparse
 from collections.abc import Callable
 from contextlib import nullcontext
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
 from public_comparison import CASES, ESTIMATOR_COUNTS, ROOT, SEED, _inputs
+
+if TYPE_CHECKING:
+    from sdm import Recipe
 
 
 def _upstream(device: str) -> Callable:
@@ -54,7 +58,9 @@ def _upstream(device: str) -> Callable:
     return predict
 
 
-def _sdm(device: str, dtype: torch.dtype | None) -> Callable:
+def _sdm(
+    device: str, dtype: torch.dtype | None, *, recipe: Recipe | None = None
+) -> Callable:
     from sdm import Stype, TableTensor
     from sdm.models.causilov1_5 import CausiloV1_5
 
@@ -86,27 +92,29 @@ def _sdm(device: str, dtype: torch.dtype | None) -> Callable:
                 train,
                 target,
                 query,
+                recipe=recipe,
                 num_estimators=count,
                 generator=torch.Generator(device=device).manual_seed(SEED),
             )
             model.fit(
                 train,
                 target,
+                recipe=recipe,
                 num_estimators=count,
                 generator=torch.Generator(device=device).manual_seed(SEED),
             )
             cached = model.predict(query)
         model.clear()
         assert cached.numerical_columns == result.numerical_columns
+        values, cached_values = result.numerical, cached.numerical
+        if recipe is None:
+            values, cached_values = values.float(), cached_values.float()
         return {
-            "values": result.numerical.float().cpu().numpy(),
+            "values": values.cpu().numpy(),
             "columns": np.asarray(result.numerical_columns),
             "effective": np.asarray(count),
             "cached_max": np.asarray(
-                (cached.numerical.float() - result.numerical.float())
-                .abs()
-                .max()
-                .item()
+                (cached_values - values).abs().max().item()
             ),
         }
 

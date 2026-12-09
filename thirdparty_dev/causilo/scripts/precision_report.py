@@ -61,6 +61,7 @@ class Comparison:
     mae: float
     p95: float
     maximum: float
+    maximum_relative: float
     relative_l2: float
     invalid: int
     worst_row: int
@@ -138,6 +139,15 @@ def _compare(
         loss = (own_score / up_score - 1) * 100
     mean_key = f"{key}_default_mean"
     cached_key = f"{key}_cached_max"
+    abs_error = absolute[mask]
+    reference = up[mask]
+    with np.errstate(divide="ignore"):
+        relative = np.divide(
+            abs_error,
+            np.abs(reference),
+            out=np.zeros_like(abs_error),
+            where=abs_error != 0,
+        )
     return Comparison(
         name,
         device,
@@ -151,10 +161,11 @@ def _compare(
         changed,
         prob_max,
         prob_example,
-        float(absolute[mask].mean()),
-        float(np.quantile(absolute[mask], 0.95)),
+        float(abs_error.mean()),
+        float(np.quantile(abs_error, 0.95)),
         float(absolute[worst]),
-        _relative_l2(up[mask], own[mask]),
+        float(relative.max() * 100),
+        _relative_l2(reference, own[mask]),
         invalid,
         int(data[f"{name}_query_rows"][worst[0]]),
         str(columns[worst[1]]),
@@ -169,6 +180,10 @@ def _compare(
 
 def _fmt(value: float) -> str:
     return f"{value:.3g}" if np.isfinite(value) else "unavailable"
+
+
+def _fmt_relative_max(value: float) -> str:
+    return "∞" if np.isinf(value) else f"{_fmt(value)}%"
 
 
 def _score(row: Comparison) -> str:
@@ -243,7 +258,7 @@ def _heatmap(
 def _plots(
     rows: dict[str, list[Comparison]], folder: Path, *, stock: bool = False
 ) -> None:
-    relative = _matrix(rows, list(CASES), "relative_l2")
+    relative = _matrix(rows, list(rows), "relative_l2")
     low = max(float(relative[relative > 0].min()), 1e-5)
     high = float(np.nanmax(relative))
     width = 16 if stock else 14
@@ -251,7 +266,7 @@ def _plots(
     image = _heatmap(
         ax,
         relative,
-        list(CASES),
+        list(rows),
         "viridis",
         colors.LogNorm(low, high, clip=True),
         "Relative L2 error in raw outputs (%)",
@@ -273,7 +288,7 @@ def _plots(
         ),
         (axes[1], "regression", "Regression RMSE increase", "percent"),
     ):
-        names = [name for name, (kind, _) in CASES.items() if kind == task]
+        names = [name for name in rows if CASES[name][0] == task]
         matrix = _matrix(rows, names, "score_loss")
         bound = max(float(np.nanmax(np.abs(matrix))), 0.01)
         image = _heatmap(
@@ -288,6 +303,40 @@ def _plots(
         fig.colorbar(image, ax=ax, label=unit)
     fig.savefig(folder / "score_changes.png", dpi=150)
     plt.close(fig)
+
+
+def _replay_summary(rows: dict[str, list[Comparison]]) -> list[str]:
+    lines = [
+        f"Each row summarizes {len(rows)} tables at four requested estimator counts. Label changes are summed across configurations. Other columns show the largest difference in either direction.",
+        "",
+        "| SDM setting | Label changes | Accuracy change (pp) | Median RMSE change | Probability shift (pp) | Raw max relative | Raw relative L2 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for device, mode in (
+        ("cpu", "default"),
+        ("cuda", "default"),
+        ("cuda", "fp16"),
+        ("cuda", "bf16"),
+    ):
+        outcomes = [
+            row
+            for table in rows.values()
+            for row in table
+            if row.device == device and row.mode == mode
+        ]
+        classification = [row for row in outcomes if row.changed is not None]
+        regression = [row for row in outcomes if row.changed is None]
+        changed = sum(row.changed or 0 for row in classification)
+        accuracy = max(abs(row.score_loss) for row in classification)
+        rmse = max(abs(row.score_loss) for row in regression)
+        prob = max(row.prob_max or 0 for row in classification)
+        relative = max(row.relative_l2 for row in outcomes)
+        relative_max = max(row.maximum_relative for row in outcomes)
+        setting = "CPU FP32" if device == "cpu" else f"CUDA {mode.upper()}"
+        lines.append(
+            f"| {setting} | {changed} | {_fmt(accuracy)} | {_fmt(rmse)}% | {_fmt(prob)} | {_fmt_relative_max(relative_max)} | {_fmt(relative)}% |"
+        )
+    return lines
 
 
 def _summary(
@@ -349,15 +398,28 @@ def _summary(
     return lines
 
 
-def _stock_notes(rows: dict[str, list[Comparison]]) -> list[str]:
+def _stock_notes(
+    rows: dict[str, list[Comparison]], *, replay: bool = False
+) -> list[str]:
     lines = [
         "## Public APIs and metric definitions",
         "",
-        '- Upstream uses `CausiloClassifier.predict_proba()` for classification and `CausiloRegressor.predict(output_type="raw")` for quantile comparison. SDM uses `CausiloV1_5` with its default recipe. These calls return the probability and 999-quantile tensors compared here.',
+        "- One standalone recipe composes feature encoding, column canonicalization, view normalization, sign flips, target transforms, and output reduction. The same processors fit the context of every table. Preserve the original numerical values when constructing the input `TableTensor`, since rounding before the recipe changes the input being compared. [Standalone recipe and processors](scripts/upstream_recipe.py)"
+        if replay
+        else '- Upstream uses `CausiloClassifier.predict_proba()` for classification and `CausiloRegressor.predict(output_type="raw")` for quantile comparison. SDM uses `CausiloV1_5` with its default recipe. These calls return the probability and 999-quantile tensors compared here.',
         "- Upstream's default regression `predict()` returns a scalar mean. SDM returns a quantile table, so there is no default SDM scalar to compare directly. The two median RMSE columns score q500 for both systems. The upstream mean RMSE column separately reports the upstream default scalar score.",
         "- CUDA uses upstream's built-in mixed precision throughout. SDM default runs without caller autocast. The FP16 and BF16 columns apply ordinary PyTorch autocast around SDM only. Both models choose their own kernels. The optional modes reuse the same upstream results.",
-        "- Upstream reads the local weights through its public `checkpoint_path`. SDM resolves the same files from a standard offline Hugging Face cache. Torch is 2.14.0 upstream and 2.15.0 in SDM. Both use their shipped preprocessing and ensemble assignments. ECOC uses one fitted upstream estimator for every requested count.",
+        "- Both runs use the same pinned weights. Torch is 2.14.0 upstream and 2.15.0 in SDM. SDM uses its default estimator batching and both models use their own execution paths."
+        if replay
+        else "- Upstream reads the local weights through its public `checkpoint_path`. SDM resolves the same files from a standard offline Hugging Face cache. Torch is 2.14.0 upstream and 2.15.0 in SDM. Both use their shipped preprocessing and ensemble assignments. ECOC uses one fitted upstream estimator for every requested count.",
         "- Raw MAE, P95 abs, and max abs aggregate absolute errors across all query rows and output columns. Relative L2 is `100 * norm(SDM - upstream) / norm(upstream)`. Classification raw errors use probabilities on a 0-to-1 scale. The max probability shift column expresses the same maximum in percentage points.",
+        *(
+            [
+                "- Max relative is the largest `100 * abs(SDM - upstream) / abs(upstream)` across all query rows and output columns. Equal zeros contribute zero. A nonzero SDM value paired with an upstream zero contributes infinity. Small upstream values can yield large relative differences."
+            ]
+            if replay
+            else []
+        ),
         "",
         "### SDM one-shot versus fit/predict",
         "",
@@ -377,7 +439,7 @@ def _stock_notes(rows: dict[str, list[Comparison]]) -> list[str]:
             maxima.append(
                 max(
                     row.cached_max
-                    for name in CASES
+                    for name in rows
                     if CASES[name][0] == task
                     for row in rows[name]
                     if row.device == device
@@ -393,23 +455,30 @@ def _stock_notes(rows: dict[str, list[Comparison]]) -> list[str]:
 
 
 def _report(
-    raw: Path, inputs: Path, destination: Path, *, stock: bool = False
+    raw: Path,
+    inputs: Path,
+    destination: Path,
+    *,
+    stock: bool = False,
+    replay: bool = False,
 ) -> None:
+    stock = stock or replay
     destination.mkdir(parents=True, exist_ok=True)
     with np.load(inputs) as archive:
         data = dict(archive)
-    rows = {name: [] for name in CASES}
+    upstream_raw = ROOT / "refs/public_as_is_comparison" if replay else raw
+    rows = {name: [] for name in CASES if not replay or name != "ecoc_12"}
     configs = _configurations(stock=stock)
     for device, mode, count in configs:
         sdm_mode = "default" if stock and mode == "fp32" else mode
         upstream_mode = "default" if stock else mode
         with (
             np.load(
-                raw / f"upstream_{device}_{upstream_mode}.npz"
+                upstream_raw / f"upstream_{device}_{upstream_mode}.npz"
             ) as upstream,
             np.load(raw / f"sdm_{device}_{sdm_mode}.npz") as sdm,
         ):
-            for name in CASES:
+            for name in rows:
                 rows[name].append(
                     _compare(
                         name,
@@ -425,21 +494,27 @@ def _report(
     _plots(rows, destination, stock=stock)
     chart_dir = destination.resolve().relative_to(ROOT).as_posix()
     lines = [
-        "# Causilo v1.5 as-is prediction comparison"
+        "# Causilo v1.5 recipe-only comparison"
+        if replay
+        else "# Causilo v1.5 as-is prediction comparison"
         if stock
         else "# Causilo v1.5 precision-override diagnostic",
         "",
         "Upstream (`9507adc`) and SDM (`d5e88bb`) ran the same fixed 70/30 splits using split seed 0, the pinned weights and ensemble seed 42.",
         "",
-        "The main comparison uses the stock public APIs and their default inference policies. No model code, inference kernels, checkpoint loader, or recipe was patched. Both CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. The SDM FP16 and BF16 columns are separate, opt-in PyTorch autocast runs against the same stock upstream CUDA baseline."
+        "The only change from the as-is SDM benchmark is the `recipe=` argument. The same standalone recipe matched upstream's transformed context, query and targets exactly, and produced the same outputs from identical synthetic head tensors. These checks passed on CPU and CUDA for all 28 benchmark combinations and two additional tables, one with high-cardinality and unseen categories and one that exercises the estimator cap. The 12-class ECOC table is outside this comparison because the models execute different ECOC subproblems.\n\nBoth CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. CUDA compares stock upstream mixed precision with SDM default inference and separate SDM FP16 and BF16 autocast runs."
+        if replay
+        else "The main comparison uses the stock public APIs and their default inference policies. No model code, inference kernels, checkpoint loader, or recipe was patched. Both CPU FP32 and CUDA on an NVIDIA L4 test 1, 2, 4 and 8 requested estimators. The SDM FP16 and BF16 columns are separate, opt-in PyTorch autocast runs against the same stock upstream CUDA baseline."
         if stock
         else "CPU uses one FP32 estimator. CUDA tests 1, 2, 4 and 8 requested estimators in FP32, FP16 autocast and BF16 autocast on an NVIDIA L4, using the benchmark-only controls described below.",
         "",
         "## What the results show",
         "",
-        *_summary(rows, stock=stock),
+        *(_replay_summary(rows) if replay else _summary(rows, stock=stock)),
         "",
-        "Score changes measure the held-out task result. The raw-error tables show the output differences a caller would see, including probability shifts on rows where the predicted label stays the same. The headline CPU and CUDA numbers above use default inference on both sides."
+        "Raw errors measure public probabilities and quantiles after the recipe's output transformation."
+        if replay
+        else "Score changes measure the held-out task result. The raw-error tables show the output differences a caller would see, including probability shifts on rows where the predicted label stays the same. The headline CPU and CUDA numbers above use default inference on both sides."
         if stock
         else "The primary tables show similar task scores on these splits. A probability shift of 26 percentage points can change a threshold-based decision even when the winning class stays the same. For raw tensor equivalence, the multi-estimator FP32 runs already show a gap that persists across the autocast modes.",
         "",
@@ -455,9 +530,12 @@ def _report(
         "",
         "Classification scores are accuracy. Regression scores are RMSE of the median prediction, in the original target units.",
         "",
-        "| Table | E requested | E up/SDM | Score, upstream → SDM | Changed labels | Raw MAE | Raw P95 abs | Raw max abs | Raw rel L2 |"
+        "| Table | E requested | E up/SDM | Score, upstream → SDM | Changed labels | Raw MAE | Raw P95 abs | Raw max abs |"
+        + (" Raw max relative |" if replay else "")
+        + " Raw rel L2 |"
         + (" Upstream default mean RMSE |" if stock else ""),
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
+        + ("---:|" if replay else "")
         + ("---:|" if stock else ""),
     ]
     for name, comparisons in rows.items():
@@ -466,7 +544,13 @@ def _report(
                 continue
             changed = row.changed if row.changed is not None else "—"
             lines.append(
-                f"| {NAMES[name]} | {row.count} | {row.upstream_count}/{row.sdm_count} | {_score(row)} | {changed} | {_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} | {_fmt(row.relative_l2)}% |"
+                f"| {NAMES[name]} | {row.count} | {row.upstream_count}/{row.sdm_count} | {_score(row)} | {changed} | {_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} |"
+                + (
+                    f" {_fmt_relative_max(row.maximum_relative)} |"
+                    if replay
+                    else ""
+                )
+                + f" {_fmt(row.relative_l2)}% |"
                 + (
                     f" {_fmt(row.upstream_mean_rmse)} |"
                     if row.upstream_mean_rmse is not None
@@ -498,7 +582,9 @@ def _report(
                     if classification
                     else ""
                 )
-                + "Raw MAE | P95 abs | Max abs | Rel L2 |"
+                + "Raw MAE | P95 abs | Max abs |"
+                + (" Max relative |" if replay else "")
+                + " Rel L2 |"
                 + (
                     " Upstream default mean RMSE |"
                     if stock and not classification
@@ -507,6 +593,7 @@ def _report(
                 "|---|---:|---:|---:|"
                 + ("---:|---:|" if classification else "")
                 + "---:|---:|---:|---:|---:|"
+                + ("---:|" if replay else "")
                 + ("---:|" if stock and not classification else ""),
             ]
         )
@@ -520,7 +607,13 @@ def _report(
             lines.append(
                 f"| {row.mode.upper()} | {row.count} | {row.upstream_count}/{row.sdm_count} | {_score(row)} | {_fmt(row.score_loss)} | "
                 + classification_metrics
-                + f"{_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} | {_fmt(row.relative_l2)}% |"
+                + f"{_fmt(row.mae)} | {_fmt(row.p95)} | {_fmt(row.maximum)} |"
+                + (
+                    f" {_fmt_relative_max(row.maximum_relative)} |"
+                    if replay
+                    else ""
+                )
+                + f" {_fmt(row.relative_l2)}% |"
                 + (
                     f" {_fmt(row.upstream_mean_rmse)} |"
                     if row.upstream_mean_rmse is not None
@@ -537,7 +630,7 @@ def _report(
         )
 
     if stock:
-        lines.extend(_stock_notes(rows))
+        lines.extend(_stock_notes(rows, replay=replay))
     else:
         lines.extend(
             [
@@ -557,7 +650,7 @@ def _report(
     )
     lines.extend(
         [
-            f"Checked all {len(configs) * len(CASES)} configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: {invalid}.",
+            f"Checked all {len(configs) * len(rows)} configurations for shape, ordered columns and finite values. Non-finite output positions observed across paired arrays: {invalid}.",
             "",
         ]
     )
@@ -587,14 +680,22 @@ def _report(
                     errors.append(f"{_fmt(_relative_l2(ref, own))}%")
                 lines.append(f"| {NAMES[name]} | " + " | ".join(errors) + " |")
         lines.append("")
+    runner = "stock_comparison.py" if stock else "precision_comparison.py"
+    evidence = (
+        "From the Causilo directory, run `python scripts/recipe_replay.py <device> <inputs> <scratch>` once for `cpu` and once for `cuda` with the script's SDM environment setup. Render with `python scripts/recipe_replay_report.py <scratch> <inputs> refs/recipe_only`, using the committed stock upstream baseline. [Frozen inputs](refs/public_comparison/inputs.npz) · [Stock upstream baseline](refs/public_as_is_comparison/)"
+        if replay
+        else f"[Raw predictions for all configurations]({chart_dir}/). The common inputs are in [inputs.npz](refs/public_comparison/inputs.npz). The comparison and reporting code live in [{runner}](scripts/{runner}) and [precision_report.py](scripts/precision_report.py)."
+    )
     lines.extend(
         [
-            f"[Raw predictions for all configurations]({chart_dir}/). The common inputs are in [inputs.npz](refs/public_comparison/inputs.npz). The comparison and reporting code live in [{('stock_comparison.py' if stock else 'precision_comparison.py')}](scripts/{('stock_comparison.py' if stock else 'precision_comparison.py')}) and [precision_report.py](scripts/precision_report.py).",
+            evidence,
             "",
         ]
     )
     filename = (
-        "public_prediction_report.md"
+        "recipe_replay_report.md"
+        if replay
+        else "public_prediction_report.md"
         if stock
         else "precision_override_diagnostic.md"
     )
