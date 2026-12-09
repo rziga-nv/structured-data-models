@@ -3,7 +3,7 @@
 
 import functools
 import math
-from typing import cast
+from typing import Literal, cast
 
 import pytest
 import torch
@@ -252,15 +252,8 @@ def test_model_regression(device: torch.device) -> None:
     _check_call_modes(module, x, y, out)
 
 
-@withCUDA
-@pytest.mark.parametrize("dtype", [torch.int64, torch.float32])
-@pytest.mark.parametrize("estimator_batch_size", [1, 2, None])
-def test_forward(
-    device: torch.device,
-    dtype: torch.dtype,
-    estimator_batch_size: int | None,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+@pytest.fixture
+def tiny_core(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         causilo_module,
         "_CausiloV1_5",
@@ -276,6 +269,16 @@ def test_forward(
         ),
     )
 
+
+@withCUDA
+@pytest.mark.usefixtures("tiny_core")
+@pytest.mark.parametrize("dtype", [torch.int64, torch.float32])
+@pytest.mark.parametrize("estimator_batch_size", [1, 2, None])
+def test_forward(
+    device: torch.device,
+    dtype: torch.dtype,
+    estimator_batch_size: int | None,
+) -> None:
     model = CausiloV1_5(
         task="regression" if dtype.is_floating_point else "classification",
         pretrained=False,
@@ -293,7 +296,7 @@ def test_forward(
     if dtype.is_floating_point:
         y_context = torch.randn(5, 1, device=device)
     else:
-        y_context = torch.tensor([0, 2, 0, 1, 0], device=device).unsqueeze(-1)
+        y_context = torch.tensor([[20], [7], [100], [7], [20]], device=device)
 
     out = model(
         x_context=x_context,
@@ -305,12 +308,17 @@ def test_forward(
     assert out.dtype == x_context.dtype
     assert out.device == device
     assert torch.is_inference(out)
+    assert out.numerical.isfinite().all()
     if dtype.is_floating_point:
-        assert out.columns[Stype.numerical][:2] == ("q001", "q002")
+        assert out.numerical_columns == tuple(
+            f"q{i:03d}" for i in range(1, 1000)
+        )
         assert out.size() == (3, 999)
+        assert (out.numerical.diff(dim=-1) >= 0).all()
     else:
-        assert out.columns[Stype.numerical] == ("0", "1", "2")
+        assert out.numerical_columns == ("7", "20", "100")
         assert out.size() == (3, 3)
+        assert (out.numerical >= 0).all()
         torch.testing.assert_close(
             out.numerical.sum(dim=-1), torch.ones(3, device=device)
         )
@@ -338,35 +346,25 @@ def test_forward(
     model.clear()
 
 
+@pytest.mark.usefixtures("tiny_core")
 @pytest.mark.parametrize("estimator_batch_size", [1, 2, None])
-def test_forward_many_classes(
-    estimator_batch_size: int | None,
-    monkeypatch: pytest.MonkeyPatch,
+@pytest.mark.parametrize("num_classes", [10, 11])
+def test_forward_near_class_limit(
+    estimator_batch_size: int | None, num_classes: int
 ) -> None:
     # More than 10 classes run through ECOC codebooks drawn per estimator.
-    monkeypatch.setattr(
-        causilo_module,
-        "_CausiloV1_5",
-        functools.partial(
-            causilo_module._CausiloV1_5,
-            channels=8,
-            num_embedding_layers=1,
-            num_embedding_col_heads=2,
-            num_embedding_row_heads=2,
-            num_inducing_points=3,
-            num_icl_layers=2,
-            num_icl_heads=2,
-        ),
-    )
     model = CausiloV1_5(task="classification", pretrained=False)
-    x_context, x_query = TableTensor.from_tensor(torch.randn(28, 4)).split(
-        24, dim=0
-    )
+    context_rows = 2 * num_classes
+    x_context, x_query = TableTensor.from_tensor(
+        torch.randn(context_rows + 4, 4)
+    ).split((context_rows, 4), dim=0)
     target = TableTensor(
         columns={Stype.categorical: ("target",)},
         categorical=CategoricalTensor(
-            code=torch.arange(24).remainder(12).unsqueeze(-1),
-            categories=(torch.arange(12),),
+            code=torch.arange(context_rows)
+            .remainder(num_classes)
+            .unsqueeze(-1),
+            categories=(torch.arange(num_classes),),
         ),
     )
 
@@ -381,8 +379,8 @@ def test_forward_many_classes(
         )
 
     expected = forward(1)
-    assert expected.columns[Stype.numerical] == tuple(map(str, range(12)))
-    assert expected.size() == (4, 12)
+    assert expected.numerical_columns == tuple(map(str, range(num_classes)))
+    assert expected.size() == (4, num_classes)
     torch.testing.assert_close(expected.numerical.sum(dim=-1), torch.ones(4))
 
     actual = forward(estimator_batch_size)
@@ -399,3 +397,65 @@ def test_forward_many_classes(
     actual = model.predict(x_query)
     assert actual.columns == expected.columns
     torch.testing.assert_close(actual.numerical, expected.numerical)
+
+
+@pytest.mark.usefixtures("tiny_core")
+@pytest.mark.parametrize("task", ["classification", "regression"])
+def test_nonfinite_features_and_context_constant_column(
+    task: Literal["classification", "regression"],
+) -> None:
+    model = CausiloV1_5(task=task, pretrained=False)
+    x_context = torch.tensor(
+        [
+            [torch.nan, -2.0, 1.0],
+            [0.4, torch.inf, 1.0],
+            [1.0, -torch.inf, 1.0],
+            [-0.5, 2.0, 1.0],
+        ]
+    )
+    x_query = torch.tensor(
+        [[torch.inf, torch.nan, 20.0], [torch.nan, -torch.inf, -10.0]]
+    )
+    y_context = (
+        torch.tensor([[2], [9], [2], [9]])
+        if task == "classification"
+        else torch.tensor([[0.3], [-1.1], [0.8], [1.4]])
+    )
+
+    # A column that is constant in the context has no effect, even when
+    # it varies at prediction time.
+    expected = model(
+        x_context[:, :2], y_context, x_query[:, :2], num_estimators=1
+    )
+    actual = model(x_context, y_context, x_query, num_estimators=1)
+    assert actual.numerical.isfinite().all()
+    assert actual.columns == expected.columns
+    torch.testing.assert_close(actual.numerical, expected.numerical)
+
+    model.fit(x_context, y_context, num_estimators=1)
+    cached = model.predict(x_query)
+    assert cached.columns == actual.columns
+    torch.testing.assert_close(cached.numerical, actual.numerical)
+
+
+@pytest.mark.usefixtures("tiny_core")
+@pytest.mark.parametrize("task", ["classification", "regression"])
+def test_single_context_and_query_row(
+    task: Literal["classification", "regression"],
+) -> None:
+    model = CausiloV1_5(task=task, pretrained=False)
+    x_context = torch.tensor([[1.0, -2.0]])
+    x_query = torch.tensor([[0.3, 0.5]])
+    y_context = torch.tensor([[9 if task == "classification" else 0.4]])
+    out = model(x_context, y_context, x_query, num_estimators=1)
+    assert out.numerical.isfinite().all()
+    if task == "classification":
+        assert out.numerical_columns == ("9",)
+        torch.testing.assert_close(out.numerical, torch.ones(1, 1))
+    else:
+        assert out.size() == (1, 999)
+
+    model.fit(x_context, y_context, num_estimators=1)
+    cached = model.predict(x_query)
+    assert cached.columns == out.columns
+    torch.testing.assert_close(cached.numerical, out.numerical)
