@@ -32,8 +32,19 @@ Medians of three replays. Total fit includes validation and refit. Overhead and 
 
 The [timing artifacts](artifacts/README.md) include raw replay measurements, a per-fold CSV, and labeled CPU/CUDA traces.
 
+## Repository runner
+
+The [repository CLI](../../../../benchmark/tabular/tabarena/main.py) uses `outer_experiments=True`. It fits once on all context rows and [caches by default](../../../../benchmark/tabular/model.py). The `repo-bagged` diagnostic uses the same model adapter with the eight uncached validation folds and a cached final refit.
+
+| Mode | Timed predictions | Network (s) | Prediction wall time (s) | Around the forward (s) | Fit + test predict (s) |
+|---|---|---:|---:|---:|---:|
+| `repo-outer` | One cached test call | 0.041 | 0.074 | 0.033 | 0.364 |
+| `repo-bagged` | Eight uncached validation calls | 0.963 | 1.853 | 0.889 | 3.126 |
+
+The repository adapter keeps the estimator created at fit. On the matched validation folds, time around the network fell from **1.136 s** with TabArena’s current-SDM Kumo adapter to **0.889 s** with the repository adapter. Context and query recipes still took **0.784 s** in the separate component runs. These replays use the same pinned TabArena and AutoGluon stack as the comparison above. [Raw repository-runner measurements](artifacts/repository_runner_measurements.json)
+
 ## Reproduce
 
-Use [replay_airfoil.py](replay_airfoil.py) with a local OpenML task `363612` split pickle containing `(name, X_train, y_train, X_test, y_test)`. Pass `kumo`, `upstream`, `sdm-causilo`, or `kumo-current` and an output JSON path. Use `--breakdown` for component timings or `--trace-file trace.json.gz` for a separate profiler run.
+Use [replay_airfoil.py](replay_airfoil.py) with a local OpenML task `363612` split pickle containing `(name, X_train, y_train, X_test, y_test)`. Pass a model path and an output JSON path. Use `--breakdown` for component timings or `--trace-file trace.json.gz` for a separate profiler run.
 
 The runs used AutoGluon `88d33ba6`, PyTorch `2.15.0+cu132`, and TabArena `a98c3381` for the Kumo harness or `e1f10c26` for upstream Causilo v1.5.0. The original Kumo run used SDM `98f61289`. The SDM Causilo and current Kumo runs used SDM `8063821` with the same compatibility shim for column type inference.

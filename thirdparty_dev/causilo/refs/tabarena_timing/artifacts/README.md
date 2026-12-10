@@ -2,6 +2,8 @@
 
 [Raw replay and component timings](replay_measurements.json) · [Per-fold CSV](validation_per_fold.csv)
 
+[Repository runner timings](repository_runner_measurements.json) cover the default cached outer fit and the same adapter under eight uncached validation folds.
+
 The `replay` rows are the three unprofiled runs behind the main results table. Wall time covers the synchronized validation prediction call. CUDA events bracket the network forward on its stream. Time around the forward is wall time minus that interval for each call.
 
 ## Time around the network

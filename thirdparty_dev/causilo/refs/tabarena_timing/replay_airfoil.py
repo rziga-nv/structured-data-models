@@ -4,6 +4,7 @@ import argparse
 import gc
 import hashlib
 import json
+import os
 import sys
 import tempfile
 from collections import defaultdict
@@ -22,12 +23,23 @@ import tabarena
 import torch
 from autogluon.core.metrics import get_metric
 from autogluon.core.models import AbstractModel
-from tabarena.benchmark.exec_models.autogluon import AGSingleBagWrapper
+from tabarena.benchmark.exec_models.autogluon import AGModelWrapper, AGSingleBagWrapper
 from tabarena.benchmark.validation_protocol import TABARENA_V0PT1_VALIDATION_PROTOCOL
 from torch.profiler import ProfilerActivity, profile, record_function
 
 
 def model_config(path: str) -> tuple[type[AbstractModel], dict[str, Any]]:
+    if path in {"repo-outer", "repo-bagged"}:
+        from benchmark.tabular.model import SDMKumoTabularMediumModel
+
+        if path == "repo-outer":
+            return SDMKumoTabularMediumModel, {}
+        return SDMKumoTabularMediumModel, {
+            "kv_cache": False,
+            "ag.refit_hyperparameters": {"kv_cache": True},
+            "ag_args_ensemble": {"refit_folds": True},
+        }
+
     # Load the pinned model adapter without importing the leaderboard simulator.
     package = "causilo" if path == "upstream" else "kumo_tabular"
     package_name = f"tabarena.models.{package}"
@@ -126,6 +138,7 @@ def replay(
 ) -> dict[str, Any]:
     _, x, y, q, truth = split
     phases = []
+    repository_model = path in {"repo-outer", "repo-bagged"}
     original_fit = model_class._fit
     original_predict = model_class._predict_proba
     if path == "upstream":
@@ -141,8 +154,11 @@ def replay(
         result = original_fit(child, X, y, *args, **kwargs)
         torch.cuda.synchronize()
         seconds = perf_counter() - start
+        phase = "refit" if len(X) == len(x) else "validation_fit"
+        if path == "repo-outer":
+            phase = "fit"
         phases.append({
-            "phase": "refit" if len(X) == len(x) else "validation_fit",
+            "phase": phase,
             "rows": len(X),
             "rows_id": row_id(X),
             "seconds": seconds,
@@ -151,8 +167,9 @@ def replay(
 
     def timed_predict(child: AbstractModel, X: pd.DataFrame, **kwargs: Any) -> np.ndarray:
         is_validation = len(X) < len(q)
+        measure_network = is_validation or repository_model
         fold = 1 + sum(phase["phase"] == "validation_predict" for phase in phases)
-        capture_trace = is_validation and trace_file is not None and fold == trace_fold
+        capture_trace = (is_validation or path == "repo-outer") and trace_file is not None and fold == trace_fold
         calls = []
         component_times = {}
         active_component = "other"
@@ -234,7 +251,7 @@ def replay(
         # Hook setup is outside the wall timer. Events bracket the core on
         # the active CUDA stream. The wall timer includes synchronization.
         with ExitStack() as hooks:
-            if is_validation and (breakdown or capture_trace):
+            if measure_network and (breakdown or capture_trace):
                 gc.callbacks.append(record_collection)
                 hooks.callback(gc.callbacks.remove, record_collection)
                 if path == "upstream":
@@ -250,25 +267,33 @@ def replay(
                 else:
                     from sdm import TableTensor
                     from sdm.processing.execution import RecipeExecution
-                    from tabarena.models.kumo_tabular._estimators import FittedNetwork
 
                     components = (
-                        ("wrapper_construction", FittedNetwork, "estimator", False),
-                        ("context_transfer", model_class, "_uncached_context", True),
                         ("query_tensorization", TableTensor, "from_pandas", True),
                         ("recipe_context", RecipeExecution, "fit_transform", True),
                         ("recipe_query", RecipeExecution, "transform", True),
                         ("recipe_output", RecipeExecution, "transform_output", True),
                         ("inverse_target", RecipeExecution, "inverse_transform_target", True),
                     )
+                    if not repository_model:
+                        from tabarena.models.kumo_tabular._estimators import FittedNetwork
+
+                        components += (
+                            ("wrapper_construction", FittedNetwork, "estimator", False),
+                            ("context_transfer", model_class, "_uncached_context", True),
+                        )
                 for label, cls, method, sync in components:
                     hooks.enter_context(patch.object(
                         cls, method, measure_component(label, getattr(cls, method), sync)
                     ))
             if is_validation and path == "upstream":
                 hooks.enter_context(patch.object(ModelRunner, "_predict_direct", forward_upstream))
-            elif is_validation:
-                network = child.model.network
+            elif measure_network:
+                network = (
+                    child.model.models["regression"]
+                    if repository_model
+                    else child.model.network
+                )
                 pre = network.register_forward_pre_hook(forward_pre, with_kwargs=True)
                 post = network.register_forward_hook(forward_post)
                 hooks.callback(pre.remove)
@@ -278,7 +303,7 @@ def replay(
                 profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA])
                 if capture_trace else nullcontext()
             )
-            with profiler, span("validation prediction"):
+            with profiler, span("validation prediction" if is_validation else "test prediction"):
                 start = perf_counter()
                 result = original_predict(child, X, **kwargs)
                 torch.cuda.synchronize()
@@ -307,15 +332,21 @@ def replay(
         return result
 
     with tempfile.TemporaryDirectory() as output_dir:
-        wrapper = AGSingleBagWrapper(
-            model_cls=model_class,
-            model_hyperparameters=params,
-            problem_type="regression",
-            eval_metric=get_metric("rmse", problem_type="regression"),
-            validation_protocol=TABARENA_V0PT1_VALIDATION_PROTOCOL,
-            init_kwargs={"path": output_dir, "verbosity": 2},
-            fit_kwargs={"num_cpus": 8, "num_gpus": 1},
-        )
+        wrapper_kwargs = {
+            "model_cls": model_class,
+            "problem_type": "regression",
+            "eval_metric": get_metric("rmse", problem_type="regression"),
+            "fit_kwargs": {"num_cpus": 8, "num_gpus": 1},
+        }
+        if path == "repo-outer":
+            wrapper = AGModelWrapper(hyperparameters=params, **wrapper_kwargs)
+        else:
+            wrapper = AGSingleBagWrapper(
+                model_hyperparameters=params,
+                validation_protocol=TABARENA_V0PT1_VALIDATION_PROTOCOL,
+                init_kwargs={"path": output_dir, "verbosity": 2},
+                **wrapper_kwargs,
+            )
         if warm:
             report = wrapper.warmup_fn()
             print("Warm-up", report.status, flush=True)
@@ -326,10 +357,15 @@ def replay(
             patch.object(model_class, "_predict_proba", timed_predict),
         ):
             result = wrapper.fit_custom(X=x, y=y, X_test=q, split_seed=0)
-        bag = wrapper._load_model()
-        assert wrapper.predictor._trainer.k_fold == 8 and len(bag.models) == 1
-        child = bag.load_child(bag.models[0])
-        if path in {"kumo", "kumo-current"}:
+        if path == "repo-outer":
+            child = wrapper.model
+        else:
+            bag = wrapper._load_model()
+            assert wrapper.predictor._trainer.k_fold == 8 and len(bag.models) == 1
+            child = bag.load_child(bag.models[0])
+        if repository_model:
+            assert child._kv_cache and child.model._cache is not None
+        elif path in {"kumo", "kumo-current"}:
             assert child.model.cache is not None
         elif path == "sdm-causilo":
             assert child.model.cache is None
@@ -339,8 +375,11 @@ def replay(
         prediction = np.asarray(result["predictions"], dtype="float64")
         assert prediction.shape == (len(q),) and np.isfinite(prediction).all()
         validation = [phase for phase in phases if phase["phase"] == "validation_predict"]
-        assert len(validation) == 8 and sum(phase["rows"] for phase in validation) == len(x)
-        assert sum(phase["phase"] == "refit" for phase in phases) == 1
+        if path == "repo-outer":
+            assert not validation and sum(phase["phase"] == "fit" for phase in phases) == 1
+        else:
+            assert len(validation) == 8 and sum(phase["rows"] for phase in validation) == len(x)
+            assert sum(phase["phase"] == "refit" for phase in phases) == 1
         assert sum(phase["phase"] == "test_predict" for phase in phases) == 1
         wrapper.cleanup()
         return {
@@ -353,7 +392,9 @@ def replay(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", choices=("kumo", "upstream", "sdm-causilo", "kumo-current"))
+    parser.add_argument(
+        "path", choices=("kumo", "upstream", "sdm-causilo", "kumo-current", "repo-outer", "repo-bagged")
+    )
     parser.add_argument("split_pickle", type=Path, help="Local pickle of the OpenML r0f0 split")
     parser.add_argument("output", type=Path)
     parser.add_argument("--repeats", type=int, default=3)
@@ -368,7 +409,12 @@ def main() -> None:
     torch.set_num_threads(8)
     print(args.path, torch.cuda.get_device_name(), torch.__version__, flush=True)
     model_class, params = model_config(args.path)
-    params["ag_args_ensemble"] = {"model_random_seed": 0, "vary_seed_across_folds": True}
+    if args.path != "repo-outer":
+        params.setdefault("ag_args_ensemble", {}).update(
+            model_random_seed=0, vary_seed_across_folds=True
+        )
+    if args.path in {"repo-outer", "repo-bagged"}:
+        os.environ["SDM_ENABLE_CATEGORY_CHECKS"] = "0"
 
     runs = []
     for repeat in range(args.repeats):
