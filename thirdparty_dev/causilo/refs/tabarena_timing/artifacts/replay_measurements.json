@@ -1,0 +1,5715 @@
+{
+  "replay": {
+    "kumo": [
+      {
+        "fit_s": 3.4764462750026723,
+        "test_predict_s": 0.16267732900450937,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.04989983000268694
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.3066736130058416,
+            "network_calls": [
+              {
+                "seconds": 0.11995136260986328,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.0445693299989216
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.27464746099576587,
+            "network_calls": [
+              {
+                "seconds": 0.1179319076538086,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.04702239100151928
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.26771141800418263,
+            "network_calls": [
+              {
+                "seconds": 0.11770550537109375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.04559720100223785
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.4773635970050236,
+            "network_calls": [
+              {
+                "seconds": 0.11859865570068359,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.046985730004962534
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.26506320299813524,
+            "network_calls": [
+              {
+                "seconds": 0.11750688171386718,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.04200082700117491
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.2689292229988496,
+            "network_calls": [
+              {
+                "seconds": 0.118150146484375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.0396488690021215
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.48787071400147397,
+            "network_calls": [
+              {
+                "seconds": 0.11761151885986328,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.03955980699538486
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.2763915570030804,
+            "network_calls": [
+              {
+                "seconds": 0.11816947174072266,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.304853825000464
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11932515499938745,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.366746490006335,
+        "test_predict_s": 0.159210678000818,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.04537787699518958
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.2717206610032008,
+            "network_calls": [
+              {
+                "seconds": 0.11895807647705078,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04037385300034657
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.27355996899859747,
+            "network_calls": [
+              {
+                "seconds": 0.11754370880126953,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.047697235000669025
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2676088959997287,
+            "network_calls": [
+              {
+                "seconds": 0.11764940643310547,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.04456337999727111
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.4763396560010733,
+            "network_calls": [
+              {
+                "seconds": 0.11735346984863282,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04589832799683791
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.26968033899902366,
+            "network_calls": [
+              {
+                "seconds": 0.118508544921875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.044155821997264866
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.2722451320005348,
+            "network_calls": [
+              {
+                "seconds": 0.11792896270751953,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04072278099920368
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.47607822099962505,
+            "network_calls": [
+              {
+                "seconds": 0.1183641586303711,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.03977024099731352
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.2755065090022981,
+            "network_calls": [
+              {
+                "seconds": 0.11816754913330078,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.25454618600633694
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11585600199759938,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.3467018449955503,
+        "test_predict_s": 0.1580464330036193,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.04218921199935721
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.2718778740018024,
+            "network_calls": [
+              {
+                "seconds": 0.11904716491699219,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04115352899680147
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2686175170019851,
+            "network_calls": [
+              {
+                "seconds": 0.1178490219116211,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.03993267499754438
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2729997470014496,
+            "network_calls": [
+              {
+                "seconds": 0.1176258544921875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.04933814900141442
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.47099627499846974,
+            "network_calls": [
+              {
+                "seconds": 0.11817472076416016,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04617168299591867
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.2682651689974591,
+            "network_calls": [
+              {
+                "seconds": 0.11740057373046875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.03845139400073094
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.27367588200286264,
+            "network_calls": [
+              {
+                "seconds": 0.11814399719238282,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04936864000046626
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.4632569860041258,
+            "network_calls": [
+              {
+                "seconds": 0.11793920135498047,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04054479800106492
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.2731884800014086,
+            "network_calls": [
+              {
+                "seconds": 0.11717427062988281,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.2530299949939945
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11494805300026201,
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "fit_s": 3.1759658829978434,
+        "test_predict_s": 0.5940021990027162,
+        "rmse": 0.7510223722419597,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.009265346001484431
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.4002828479933669,
+            "network_calls": [
+              {
+                "seconds": 0.35680255126953125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.008337498002219945
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.36931715100217843,
+            "network_calls": [
+              {
+                "seconds": 0.3541021728515625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.008155014998919796
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.3700942950017634,
+            "network_calls": [
+              {
+                "seconds": 0.3540326538085937,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.008248717000242323
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.37541289599903394,
+            "network_calls": [
+              {
+                "seconds": 0.3593799743652344,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.008199247997254133
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.37056577899784315,
+            "network_calls": [
+              {
+                "seconds": 0.3545804748535156,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.009346662998723332
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.3713861659998656,
+            "network_calls": [
+              {
+                "seconds": 0.3554314270019531,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.008120646998577286
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.37298829900100827,
+            "network_calls": [
+              {
+                "seconds": 0.3570575256347656,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.00839858300605556
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.37123729300219566,
+            "network_calls": [
+              {
+                "seconds": 0.355125244140625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.008880813002178911
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.5910125180016621,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.0989656199963065,
+        "test_predict_s": 0.5885427370012621,
+        "rmse": 0.7510223722419597,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.00810868699772982
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.3659074339957442,
+            "network_calls": [
+              {
+                "seconds": 0.3538258056640625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.007849761997931637
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.36377406899555353,
+            "network_calls": [
+              {
+                "seconds": 0.3524710388183594,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.00913656799821183
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.3711708609989728,
+            "network_calls": [
+              {
+                "seconds": 0.3599452209472656,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.00790079300350044
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.36616853900341084,
+            "network_calls": [
+              {
+                "seconds": 0.355125244140625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.00841096299700439
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.36747592499887105,
+            "network_calls": [
+              {
+                "seconds": 0.35551641845703125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.008256809996964876
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.36972481200064067,
+            "network_calls": [
+              {
+                "seconds": 0.3584921569824219,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.008094786004221532
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.3676390589971561,
+            "network_calls": [
+              {
+                "seconds": 0.35578982543945314,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.007920743002614472
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.3662646609955118,
+            "network_calls": [
+              {
+                "seconds": 0.35515802001953123,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.008592106998548843
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.58563466600026,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.092298823998135,
+        "test_predict_s": 0.5895697779997136,
+        "rmse": 0.7510223722419597,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.008199508003599476
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.36989392500254326,
+            "network_calls": [
+              {
+                "seconds": 0.354651123046875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.008009304998267908
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.36364035600126954,
+            "network_calls": [
+              {
+                "seconds": 0.35237271118164065,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.008679339000082109
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.36686627300514374,
+            "network_calls": [
+              {
+                "seconds": 0.3555635070800781,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.008213999004510697
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.36679805099993246,
+            "network_calls": [
+              {
+                "seconds": 0.35540673828125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.00827273000322748
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.3665517460030969,
+            "network_calls": [
+              {
+                "seconds": 0.3540213623046875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.008368463000806514
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.36522352899919497,
+            "network_calls": [
+              {
+                "seconds": 0.35405108642578126,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.007996714994078502
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.36673888000223087,
+            "network_calls": [
+              {
+                "seconds": 0.35559323120117187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.008011825004359707
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.36565555699780816,
+            "network_calls": [
+              {
+                "seconds": 0.354545654296875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.008601437002653256
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.5867132490020595,
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "sdm-causilo": [
+      {
+        "fit_s": 5.248573056000168,
+        "test_predict_s": 0.759120326001721,
+        "rmse": 0.7459963958663155,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.08214880100422306
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.5796807229999104,
+            "network_calls": [
+              {
+                "seconds": 0.39331411743164063,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.07759123700088821
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.5189840239982004,
+            "network_calls": [
+              {
+                "seconds": 0.391235595703125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.07912289900559699
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.5213773630021024,
+            "network_calls": [
+              {
+                "seconds": 0.39174246215820313,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.07841049499984365
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.5189379420044133,
+            "network_calls": [
+              {
+                "seconds": 0.390740966796875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.07988323499739636
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.724346280003374,
+            "network_calls": [
+              {
+                "seconds": 0.39172915649414064,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.07841377400472993
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.519185548000678,
+            "network_calls": [
+              {
+                "seconds": 0.3915294799804688,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.08251565899990965
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.519753149994358,
+            "network_calls": [
+              {
+                "seconds": 0.3915335693359375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.0786324689979665
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.5227256809957908,
+            "network_calls": [
+              {
+                "seconds": 0.3922011413574219,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.07735506299650297
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.7565595539999777,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 5.177416218000872,
+        "test_predict_s": 0.7581113260021084,
+        "rmse": 0.7459963958663155,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.07785116199374897
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.5219623950033565,
+            "network_calls": [
+              {
+                "seconds": 0.392263671875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.07648604499991052
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.5188282800008892,
+            "network_calls": [
+              {
+                "seconds": 0.39131936645507814,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.07852229700074531
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.5196218070050236,
+            "network_calls": [
+              {
+                "seconds": 0.3914598388671875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.07916946899786126
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.5205083649998414,
+            "network_calls": [
+              {
+                "seconds": 0.390940673828125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.07990790400072001
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.7312697130037122,
+            "network_calls": [
+              {
+                "seconds": 0.3922041625976562,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.07910941899899626
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.5192703900029301,
+            "network_calls": [
+              {
+                "seconds": 0.39097549438476564,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.07980986300390214
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.5196982479974395,
+            "network_calls": [
+              {
+                "seconds": 0.3923312683105469,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.07789985300041735
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.522572007997951,
+            "network_calls": [
+              {
+                "seconds": 0.3928217468261719,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.07728012099687476
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.7557087669993052,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 5.2146344399952795,
+        "test_predict_s": 0.757708431003266,
+        "rmse": 0.7459963958663155,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.07776707000448368
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.5196037369969417,
+            "network_calls": [
+              {
+                "seconds": 0.3922503662109375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.07746034400042845
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.5275620800020988,
+            "network_calls": [
+              {
+                "seconds": 0.3922167053222656,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.08055535799940117
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.5195752360014012,
+            "network_calls": [
+              {
+                "seconds": 0.39063961791992186,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.08439343700592872
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.5286148919985862,
+            "network_calls": [
+              {
+                "seconds": 0.3921766357421875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.07800587599922437
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.7347261940012686,
+            "network_calls": [
+              {
+                "seconds": 0.39001190185546875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.07888234400161309
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.5217581809993135,
+            "network_calls": [
+              {
+                "seconds": 0.3927950439453125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.08390704700286733
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.5300563310011057,
+            "network_calls": [
+              {
+                "seconds": 0.3922206726074219,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.07897486200090498
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.5198163249951904,
+            "network_calls": [
+              {
+                "seconds": 0.39106561279296875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.07721773500088602
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.7552682289970107,
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "kumo-current": [
+      {
+        "fit_s": 3.2083218729967484,
+        "test_predict_s": 0.15048580599977868,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.05132594700262416
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.2993631780045689,
+            "network_calls": [
+              {
+                "seconds": 0.11948646545410156,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04676658999960637
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.26812381699710386,
+            "network_calls": [
+              {
+                "seconds": 0.11812351989746094,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.048266952006088104
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2568719679984497,
+            "network_calls": [
+              {
+                "seconds": 0.11883110046386719,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.03952114700223319
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.2658498389937449,
+            "network_calls": [
+              {
+                "seconds": 0.11777740478515625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04753919700306142
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.25723788499453804,
+            "network_calls": [
+              {
+                "seconds": 0.11814809417724609,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.040800524002406746
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.2572311260009883,
+            "network_calls": [
+              {
+                "seconds": 0.11799858856201172,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04452937299356563
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.2682058179998421,
+            "network_calls": [
+              {
+                "seconds": 0.1172459487915039,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04883864399744198
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.26187893399765017,
+            "network_calls": [
+              {
+                "seconds": 0.11900192260742187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.5131581729947357
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.10762217800220242,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 2.8731841379994876,
+        "test_predict_s": 0.36078092900424963,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.045398080997983925
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.25862799499736866,
+            "network_calls": [
+              {
+                "seconds": 0.11863040161132812,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.046067695002420805
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2597456189978402,
+            "network_calls": [
+              {
+                "seconds": 0.1179677734375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.03946549599641003
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2640433300039149,
+            "network_calls": [
+              {
+                "seconds": 0.11842559814453125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.04793030500150053
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.25662744299916085,
+            "network_calls": [
+              {
+                "seconds": 0.11823193359375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.03962002899788786
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.26306911000574473,
+            "network_calls": [
+              {
+                "seconds": 0.11840716552734375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.04781686199567048
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.2587307170033455,
+            "network_calls": [
+              {
+                "seconds": 0.117644287109375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.040797614004986826
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.2596082460004254,
+            "network_calls": [
+              {
+                "seconds": 0.1185322265625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04651606400148012
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.26101644599839346,
+            "network_calls": [
+              {
+                "seconds": 0.11781414031982422,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.2552765350046684
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.10905400900082896,
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 2.868662114997278,
+        "test_predict_s": 0.35875814499740954,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.04293330899963621
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.2594605740014231,
+            "network_calls": [
+              {
+                "seconds": 0.1194424285888672,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04453167899919208
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2622427050009719,
+            "network_calls": [
+              {
+                "seconds": 0.11916371154785156,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.0402197149960557
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2553602959960699,
+            "network_calls": [
+              {
+                "seconds": 0.11745260620117187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.045385766999970656
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.2635688150039641,
+            "network_calls": [
+              {
+                "seconds": 0.11867135620117188,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04112178499781294
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.25651773100253195,
+            "network_calls": [
+              {
+                "seconds": 0.11759001922607422,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.04598112100211438
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.26187755800492596,
+            "network_calls": [
+              {
+                "seconds": 0.11850649261474609,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04127958799654152
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.2593899740022607,
+            "network_calls": [
+              {
+                "seconds": 0.1181296615600586,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04595944999891799
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.26348756299557863,
+            "network_calls": [
+              {
+                "seconds": 0.11913318634033203,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.2526471169985598
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.10867401400173549,
+            "network_calls": []
+          }
+        ]
+      }
+    ]
+  },
+  "breakdown": {
+    "kumo": [
+      {
+        "fit_s": 3.533965075002925,
+        "test_predict_s": 0.16168015400035074,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.05011652599932859
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.31665827100368915,
+            "components_s": {
+              "query_tensorization": 0.0009215399986715056,
+              "context_transfer": 0.0008127559995045885,
+              "wrapper_construction": 0.037674929000786506,
+              "recipe_context": 0.11980928900447907,
+              "recipe_query": 0.021735919995990116,
+              "inverse_target": 0.004631295996659901,
+              "recipe_output": 0.0032780379988253117
+            },
+            "python_gc_s": 0.0034297159872949123,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.00111455399019178,
+              "other": 0.0013149839942343533,
+              "recipe_context": 9.820199920795858e-05,
+              "inverse_target": 0.0007197110026027076,
+              "recipe_output": 0.00018226500105811283
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11965030670166016,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04361150199838448
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2800810740009183,
+            "components_s": {
+              "query_tensorization": 0.0008538969996152446,
+              "context_transfer": 0.0007940559953567572,
+              "wrapper_construction": 0.037639569003658835,
+              "recipe_context": 0.0844977779997862,
+              "recipe_query": 0.021389902001828887,
+              "inverse_target": 0.004602075001457706,
+              "recipe_output": 0.0032457179986522533
+            },
+            "python_gc_s": 0.003975408973929007,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012868960038758814,
+              "other": 0.0015689189749537036,
+              "recipe_context": 6.714100163662806e-05,
+              "recipe_query": 7.145100244088098e-05,
+              "inverse_target": 0.0007749279902782291,
+              "recipe_output": 0.00020607400074368343
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11834060668945312,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.0477741779977805
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2797495769991656,
+            "components_s": {
+              "query_tensorization": 0.0008212569955503568,
+              "context_transfer": 0.0007912260043667629,
+              "wrapper_construction": 0.03743537500122329,
+              "recipe_context": 0.08549626899912255,
+              "recipe_query": 0.02088619199639652,
+              "inverse_target": 0.0044946130001335405,
+              "recipe_output": 0.0031936560044414364
+            },
+            "python_gc_s": 0.0036702260331367142,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001189075999718625,
+              "other": 0.001260497017938178,
+              "recipe_context": 6.788199971197173e-05,
+              "recipe_query": 7.317199924727902e-05,
+              "inverse_target": 0.0008559240159229375,
+              "recipe_output": 0.00022367500059772283
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11821875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.04643564100115327
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.48101606000273023,
+            "components_s": {
+              "query_tensorization": 0.0008363470042240806,
+              "context_transfer": 0.0007995970008778386,
+              "wrapper_construction": 0.2388390209962381,
+              "recipe_context": 0.08392156599438749,
+              "recipe_query": 0.02317304999451153,
+              "inverse_target": 0.004141634999541566,
+              "recipe_output": 0.0036118640055065043
+            },
+            "python_gc_s": 0.19758410096983425,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.19495108198316302,
+              "other": 0.001426702983735595,
+              "recipe_context": 0.00011101199925178662,
+              "inverse_target": 0.00043336999806342646,
+              "recipe_output": 0.0006619340056204237
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11805388641357421,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04818188699573511
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.28200330400431994,
+            "components_s": {
+              "query_tensorization": 0.0008543279982404783,
+              "context_transfer": 0.0007908260013209656,
+              "wrapper_construction": 0.03790870399825508,
+              "recipe_context": 0.0850981600015075,
+              "recipe_query": 0.023164399004599545,
+              "inverse_target": 0.004577314997732174,
+              "recipe_output": 0.0032139760005520657
+            },
+            "python_gc_s": 0.003914501990948338,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012816379967262037,
+              "other": 0.001432748991646804,
+              "recipe_context": 6.718200165778399e-05,
+              "recipe_query": 7.217199890874326e-05,
+              "inverse_target": 0.0008409060028498061,
+              "recipe_output": 0.0002198549991589971
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11744972991943359,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.046663095003168564
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.27807498299807776,
+            "components_s": {
+              "query_tensorization": 0.0009449589997529984,
+              "context_transfer": 0.0007629649990121834,
+              "wrapper_construction": 0.037241281002934556,
+              "recipe_context": 0.08475144400290446,
+              "recipe_query": 0.02089268200506922,
+              "inverse_target": 0.004316319995268714,
+              "recipe_output": 0.0030498240012093447
+            },
+            "python_gc_s": 0.0034841540109482594,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001126392002333887,
+              "other": 0.0012606390009750612,
+              "recipe_context": 6.860100256744772e-05,
+              "recipe_query": 7.153200567699969e-05,
+              "inverse_target": 0.0007431560006807558,
+              "recipe_output": 0.00021383399871410802
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11778047943115234,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.046946690999902785
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.470970053000201,
+            "components_s": {
+              "query_tensorization": 0.0008253269988927059,
+              "context_transfer": 0.0008018970038392581,
+              "wrapper_construction": 0.03678154100634856,
+              "recipe_context": 0.08313045000249986,
+              "recipe_query": 0.020547175001411233,
+              "inverse_target": 0.19854816700535594,
+              "recipe_output": 0.004473072003747802
+            },
+            "python_gc_s": 0.196632209001109,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0010684129883884452,
+              "other": 0.001386300013109576,
+              "recipe_context": 6.80110024404712e-05,
+              "recipe_query": 7.305199687834829e-05,
+              "inverse_target": 0.1932711180052138,
+              "recipe_output": 0.00076531499507837
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11807727813720703,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.0399855080031557
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.28246820400090655,
+            "components_s": {
+              "query_tensorization": 0.000979050004389137,
+              "context_transfer": 0.0010721520011429675,
+              "wrapper_construction": 0.04058900899690343,
+              "recipe_context": 0.08509604100254364,
+              "recipe_query": 0.02057841599889798,
+              "inverse_target": 0.005331120002665557,
+              "recipe_output": 0.003644595002697315
+            },
+            "python_gc_s": 0.003792296993196942,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012505440099630505,
+              "other": 0.001387899996188935,
+              "recipe_context": 6.909200601512566e-05,
+              "recipe_query": 7.268199988175184e-05,
+              "inverse_target": 0.0007794849807396531,
+              "recipe_output": 0.00023259400040842593
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11764729309082031,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.30277668299822835
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11829775699879974,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.4641768610017607,
+        "test_predict_s": 0.15972761400189484,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.04256871099642012
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.28052028299862286,
+            "components_s": {
+              "query_tensorization": 0.001012120999803301,
+              "context_transfer": 0.0008805789984762669,
+              "wrapper_construction": 0.03691885299485875,
+              "recipe_context": 0.08610278100240976,
+              "recipe_query": 0.021052775002317503,
+              "inverse_target": 0.004566624003928155,
+              "recipe_output": 0.0032485769988852553
+            },
+            "python_gc_s": 0.0035996540027554147,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0011945050064241514,
+              "other": 0.0012533329863799736,
+              "recipe_context": 6.248200224945322e-05,
+              "recipe_query": 7.184100104495883e-05,
+              "inverse_target": 0.0008161580117302947,
+              "recipe_output": 0.00020133499492658302
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11909120178222657,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04545189000054961
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.28214893599943025,
+            "components_s": {
+              "query_tensorization": 0.0008245970020652749,
+              "context_transfer": 0.0007696450047660619,
+              "wrapper_construction": 0.036496644002909306,
+              "recipe_context": 0.086564230005024,
+              "recipe_query": 0.02179592099855654,
+              "inverse_target": 0.004230888000165578,
+              "recipe_output": 0.003855380004097242
+            },
+            "python_gc_s": 0.003941994968045037,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0011040509853046387,
+              "other": 0.0014706270085298456,
+              "recipe_context": 7.040099444566295e-05,
+              "recipe_query": 7.984200055943802e-05,
+              "inverse_target": 0.0004633189892047085,
+              "recipe_output": 0.0007537549900007434
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11872972869873047,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.047532573000353295
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2819619230067474,
+            "components_s": {
+              "query_tensorization": 0.0009311989997513592,
+              "context_transfer": 0.0008285869989776984,
+              "wrapper_construction": 0.037409253003716,
+              "recipe_context": 0.08707431099901441,
+              "recipe_query": 0.021216538996668532,
+              "inverse_target": 0.004642114996386226,
+              "recipe_output": 0.0032038660065154545
+            },
+            "python_gc_s": 0.004009863980172668,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001319415976468008,
+              "other": 0.001430060998245608,
+              "recipe_context": 7.209199975477532e-05,
+              "recipe_query": 9.326200233772397e-05,
+              "inverse_target": 0.0008733780050533824,
+              "recipe_output": 0.00022165499831316993
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11790029144287109,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.046672185002535116
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.4873632219969295,
+            "components_s": {
+              "query_tensorization": 0.0008523870055796579,
+              "context_transfer": 0.0007946359983179718,
+              "wrapper_construction": 0.24235896300524473,
+              "recipe_context": 0.08590768699650653,
+              "recipe_query": 0.023423274004017003,
+              "inverse_target": 0.00469616700138431,
+              "recipe_output": 0.003168285002175253
+            },
+            "python_gc_s": 0.20240432497666916,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.20004012597200926,
+              "other": 0.0012203639853396453,
+              "recipe_context": 0.00011418400390539318,
+              "inverse_target": 0.0008122660146909766,
+              "recipe_output": 0.00021738500072387978
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11840512084960937,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04815090600459371
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.2822315180019359,
+            "components_s": {
+              "query_tensorization": 0.0008273269995697774,
+              "context_transfer": 0.0007884259975980967,
+              "wrapper_construction": 0.037400904002424795,
+              "recipe_context": 0.0861305819998961,
+              "recipe_query": 0.02321782000217354,
+              "inverse_target": 0.00472023800102761,
+              "recipe_output": 0.0032124569988809526
+            },
+            "python_gc_s": 0.004195115005131811,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0014170060021569952,
+              "other": 0.0015203920047497377,
+              "recipe_context": 6.748199666617438e-05,
+              "recipe_query": 7.337199349422008e-05,
+              "inverse_target": 0.0008487770101055503,
+              "recipe_output": 0.00026808599795913324
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11758796691894531,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.046175745002983604
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.28219839699886506,
+            "components_s": {
+              "query_tensorization": 0.0008274170031654648,
+              "context_transfer": 0.0007993269973667338,
+              "wrapper_construction": 0.037492434996238444,
+              "recipe_context": 0.08650719999423018,
+              "recipe_query": 0.021598857005301397,
+              "inverse_target": 0.004597245999320876,
+              "recipe_output": 0.003299907999462448
+            },
+            "python_gc_s": 0.003967872020439245,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012950460004503839,
+              "other": 0.0014654110200353898,
+              "recipe_context": 6.873199890833348e-05,
+              "recipe_query": 7.341200398514047e-05,
+              "inverse_target": 0.0008500269977957942,
+              "recipe_output": 0.000215243999264203
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11831295776367187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04703150199929951
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.4825855740054976,
+            "components_s": {
+              "query_tensorization": 0.0008298770044348203,
+              "context_transfer": 0.0007624160061823204,
+              "wrapper_construction": 0.03696700400178088,
+              "recipe_context": 0.0860724209996988,
+              "recipe_query": 0.0211919079956715,
+              "inverse_target": 0.20504921099927742,
+              "recipe_output": 0.004265818002750166
+            },
+            "python_gc_s": 0.20285482897452312,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0013126189878676087,
+              "other": 0.0011192629972356372,
+              "recipe_context": 6.260100053623319e-05,
+              "recipe_query": 0.0001931750011863187,
+              "inverse_target": 0.19992126699071378,
+              "recipe_output": 0.00024590399698354304
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11848806762695313,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.040374505006184336
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.28680413300025975,
+            "components_s": {
+              "query_tensorization": 0.0010398910017102025,
+              "context_transfer": 0.0010209410029347055,
+              "wrapper_construction": 0.04149046800012002,
+              "recipe_context": 0.08786021699779667,
+              "recipe_query": 0.021736950002377853,
+              "inverse_target": 0.004649696005799342,
+              "recipe_output": 0.0032358769967686385
+            },
+            "python_gc_s": 0.004206779020023532,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0014046720025362447,
+              "other": 0.0015266400077962317,
+              "recipe_context": 6.958100129850209e-05,
+              "recipe_query": 7.965199620230123e-05,
+              "inverse_target": 0.0009052690147655085,
+              "recipe_output": 0.00022096499742474407
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11817369842529298,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.2543058609953732
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11585488700075075,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "upstream": [
+      {
+        "fit_s": 3.1894335099932505,
+        "test_predict_s": 0.5946676649982692,
+        "rmse": 0.7510223722419597,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.009663534998253454
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.40297100400493946,
+            "components_s": {
+              "dataframe_preprocess": 0.0005184300025575794,
+              "query_prepare": 0.0016289319974021055,
+              "join_context": 3.630004357546568e-06,
+              "output_reduction": 0.009123555006226525
+            },
+            "python_gc_s": 0.0002320749990758486,
+            "python_gc_by_component_s": {
+              "other": 0.0002320749990758486
+            },
+            "network_calls": [
+              {
+                "seconds": 0.359720947265625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.008735408002394252
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.3718152049987111,
+            "components_s": {
+              "dataframe_preprocess": 0.0005182390013942495,
+              "query_prepare": 0.001833745998737868,
+              "join_context": 3.440000000409782e-06,
+              "output_reduction": 0.008720817997527774
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.3559075927734375,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.00904653400357347
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.3724391680007102,
+            "components_s": {
+              "dataframe_preprocess": 0.0005867910003871657,
+              "query_prepare": 0.0016066309981397353,
+              "join_context": 3.339999238960445e-06,
+              "output_reduction": 0.00859139500244055
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.35637124633789063,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.009715487001813017
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.3728179050012841,
+            "components_s": {
+              "dataframe_preprocess": 0.000523149996297434,
+              "query_prepare": 0.0015790109973750077,
+              "join_context": 3.3899996196851134e-06,
+              "output_reduction": 0.008734677998290863
+            },
+            "python_gc_s": 0.00013250300253275782,
+            "python_gc_by_component_s": {
+              "other": 0.00013250300253275782
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3563519897460937,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.00849295299849473
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.3729209070006618,
+            "components_s": {
+              "dataframe_preprocess": 0.0004898089973721653,
+              "query_prepare": 0.0015685699981986545,
+              "join_context": 3.4100012271665037e-06,
+              "output_reduction": 0.008635035999759566
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.35694284057617187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.00910826500330586
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.37320315199758625,
+            "components_s": {
+              "dataframe_preprocess": 0.0005085689990664832,
+              "query_prepare": 0.0015579989994876087,
+              "join_context": 3.2199968700297177e-06,
+              "output_reduction": 0.008683027001097798
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.3571968078613281,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.008538194997527171
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.3733763260024716,
+            "components_s": {
+              "dataframe_preprocess": 0.0004984100014553405,
+              "query_prepare": 0.0015267089984263293,
+              "join_context": 3.7899953895248473e-06,
+              "output_reduction": 0.008700587000930682
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.3573012390136719,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.008421912003541365
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.37368698199861683,
+            "components_s": {
+              "dataframe_preprocess": 0.000478228997963015,
+              "query_prepare": 0.0015028690031613223,
+              "join_context": 2.6999987312592566e-06,
+              "output_reduction": 0.008652635995531455
+            },
+            "python_gc_s": 7.629099854966626e-05,
+            "python_gc_by_component_s": {
+              "other": 7.629099854966626e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3577570495605469,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.009572735005349386
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.5914978729997529,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.131579007000255,
+        "test_predict_s": 0.5922425570024643,
+        "rmse": 0.7510223722419597,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.008827639001538046
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.3699451490028878,
+            "components_s": {
+              "dataframe_preprocess": 0.0006209819985087961,
+              "query_prepare": 0.0016118409985210747,
+              "join_context": 2.720000338740647e-06,
+              "output_reduction": 0.007109425998351071
+            },
+            "python_gc_s": 0.00010015199950430542,
+            "python_gc_by_component_s": {
+              "dataframe_preprocess": 0.00010015199950430542
+            },
+            "network_calls": [
+              {
+                "seconds": 0.35764532470703125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.008457522999378853
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.3662282680015778,
+            "components_s": {
+              "dataframe_preprocess": 0.0005154799946467392,
+              "query_prepare": 0.001598370996362064,
+              "join_context": 3.039996954612434e-06,
+              "output_reduction": 0.006350181996822357
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.3549151611328125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.010463031998369843
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.3747607320037787,
+            "components_s": {
+              "dataframe_preprocess": 0.0005069489998277277,
+              "query_prepare": 0.0015737200010335073,
+              "join_context": 2.7600035537034273e-06,
+              "output_reduction": 0.006406913998944219
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.36335000610351564,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.008888071002729703
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.3680724529986037,
+            "components_s": {
+              "dataframe_preprocess": 0.000507080003444571,
+              "query_prepare": 0.0016077999971457757,
+              "join_context": 2.7510031941346824e-06,
+              "output_reduction": 0.006408902998373378
+            },
+            "python_gc_s": 9.15019991225563e-05,
+            "python_gc_by_component_s": {
+              "other": 9.15019991225563e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.35660595703125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.00970944699656684
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.3676469950005412,
+            "components_s": {
+              "dataframe_preprocess": 0.0005281600024318323,
+              "query_prepare": 0.0015981109972926788,
+              "join_context": 3.1009985832497478e-06,
+              "output_reduction": 0.006488465005531907
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.35614413452148436,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.008933022007113323
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.3732730330011691,
+            "components_s": {
+              "dataframe_preprocess": 0.0005321999997249804,
+              "query_prepare": 0.0016660219989717007,
+              "join_context": 2.9000002541579306e-06,
+              "output_reduction": 0.0063382719963556156
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.36172491455078126,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.010599124005238991
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.3679442209977424,
+            "components_s": {
+              "dataframe_preprocess": 0.0005308600011630915,
+              "query_prepare": 0.001561990000482183,
+              "join_context": 2.5799963623285294e-06,
+              "output_reduction": 0.006611236996832304
+            },
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": [
+              {
+                "seconds": 0.3562720642089844,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.008666546993481461
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.3691920159981237,
+            "components_s": {
+              "dataframe_preprocess": 0.0005287710009724833,
+              "query_prepare": 0.0015454799940926023,
+              "join_context": 2.519998815841973e-06,
+              "output_reduction": 0.006402672996046022
+            },
+            "python_gc_s": 8.383199747186154e-05,
+            "python_gc_by_component_s": {
+              "other": 8.383199747186154e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3576791076660156,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.011282137995294761
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.589042879997578,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "sdm-causilo": [
+      {
+        "fit_s": 5.281479422003031,
+        "test_predict_s": 0.7599065360045643,
+        "rmse": 0.7459963958663155,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.0825766060006572
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.5900303779999376,
+            "components_s": {
+              "query_tensorization": 0.0009596799936844036,
+              "context_transfer": 0.0007962759991642088,
+              "wrapper_construction": 0.07635769699845696,
+              "recipe_context": 0.08651437699882081,
+              "recipe_query": 0.010553367996180896,
+              "inverse_target": 0.00709605599695351,
+              "recipe_output": 0.002955971001938451
+            },
+            "python_gc_s": 0.0022417529762606137,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0019438059753156267,
+              "other": 8.118199912132695e-05,
+              "recipe_context": 3.8430996937677264e-05,
+              "recipe_query": 9.395200322614983e-05,
+              "inverse_target": 8.43820016598329e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39402597045898435,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.07657695200032322
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.5243134499978623,
+            "components_s": {
+              "query_tensorization": 0.000903678999748081,
+              "context_transfer": 0.0007483150038751774,
+              "wrapper_construction": 0.07256916799815372,
+              "recipe_context": 0.03207536199624883,
+              "recipe_query": 0.008956004996434785,
+              "inverse_target": 0.007128627999918535,
+              "recipe_output": 0.0022545960018760525
+            },
+            "python_gc_s": 0.0021210520062595606,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0018954380066134036,
+              "other": 7.033100700937212e-05,
+              "recipe_query": 6.891099474160001e-05,
+              "inverse_target": 8.63719978951849e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39158782958984373,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.07712668300518999
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.5248378710020916,
+            "components_s": {
+              "query_tensorization": 0.0009609300032025203,
+              "context_transfer": 0.0007070749998092651,
+              "wrapper_construction": 0.07457140999758849,
+              "recipe_context": 0.032085602993902285,
+              "recipe_query": 0.00898849600343965,
+              "inverse_target": 0.007054405999951996,
+              "recipe_output": 0.0022500670020235702
+            },
+            "python_gc_s": 0.002156916008971166,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0019351820083102211,
+              "other": 7.039200136205181e-05,
+              "recipe_query": 6.98709991411306e-05,
+              "inverse_target": 8.147100015776232e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39010406494140626,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.07801529199787183
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.5246522170054959,
+            "components_s": {
+              "query_tensorization": 0.00085071699868422,
+              "context_transfer": 0.0007257949982886203,
+              "wrapper_construction": 0.0727279830025509,
+              "recipe_context": 0.031010751001304016,
+              "recipe_query": 0.010902134999923874,
+              "inverse_target": 0.0070925460022408515,
+              "recipe_output": 0.0026181540015386418
+            },
+            "python_gc_s": 0.0022460160034825094,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0018610990009619854,
+              "other": 7.032100256765261e-05,
+              "recipe_query": 7.01809985912405e-05,
+              "inverse_target": 0.00024441500136163086
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39043789672851564,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.0749403669979074
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.7308970279991627,
+            "components_s": {
+              "query_tensorization": 0.0008676680008647963,
+              "context_transfer": 0.0007570460002170876,
+              "wrapper_construction": 0.278633626003284,
+              "recipe_context": 0.03320896600052947,
+              "recipe_query": 0.009213229997840244,
+              "inverse_target": 0.006915452999237459,
+              "recipe_output": 0.0022971180005697533
+            },
+            "python_gc_s": 0.20348183902387973,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.20320197302498855,
+              "other": 0.0001277920018765144,
+              "recipe_context": 0.00015207399701466784
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3909088134765625,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.07707699200545903
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.5241771770015475,
+            "components_s": {
+              "query_tensorization": 0.0008759180054767057,
+              "context_transfer": 0.0007305059989448637,
+              "wrapper_construction": 0.07275021199893672,
+              "recipe_context": 0.03167208399827359,
+              "recipe_query": 0.008958414997323416,
+              "inverse_target": 0.007044106001558248,
+              "recipe_output": 0.0022381160015356727
+            },
+            "python_gc_s": 0.0019907059977413155,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001734150995616801,
+              "other": 9.053200483322144e-05,
+              "recipe_query": 7.007100066402927e-05,
+              "inverse_target": 9.595199662726372e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39172607421875,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.07732161699823337
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.5298091229997226,
+            "components_s": {
+              "query_tensorization": 0.0008674679993418977,
+              "context_transfer": 0.0007241150015033782,
+              "wrapper_construction": 0.07376352400024189,
+              "recipe_context": 0.03100362999975914,
+              "recipe_query": 0.010919886000920087,
+              "inverse_target": 0.008678739999595564,
+              "recipe_output": 0.002737316994171124
+            },
+            "python_gc_s": 0.002276216968311928,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0020552419664454646,
+              "other": 7.168100273702294e-05,
+              "recipe_query": 7.051199645502493e-05,
+              "inverse_target": 7.878200267441571e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3931421203613281,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.07619989399972837
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.5279182949961978,
+            "components_s": {
+              "query_tensorization": 0.000880157997016795,
+              "context_transfer": 0.0007270860005519353,
+              "wrapper_construction": 0.0750352289978764,
+              "recipe_context": 0.03314857400255278,
+              "recipe_query": 0.00921476100484142,
+              "inverse_target": 0.0070923259991104715,
+              "recipe_output": 0.0022631469983025454
+            },
+            "python_gc_s": 0.0022917220048839226,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0020611570071196184,
+              "other": 7.348199869738892e-05,
+              "recipe_query": 7.590099994558841e-05,
+              "inverse_target": 8.118199912132695e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39162655639648436,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.07705169200198725
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.7574014850033564,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 5.240897103998577,
+        "test_predict_s": 0.7599654380028369,
+        "rmse": 0.7459963958663155,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.07806101300229784
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.5289891270003864,
+            "components_s": {
+              "query_tensorization": 0.0009049789950950071,
+              "context_transfer": 0.0007210650001070462,
+              "wrapper_construction": 0.0754768190017785,
+              "recipe_context": 0.03327187799732201,
+              "recipe_query": 0.008982434999779798,
+              "inverse_target": 0.006881191999127623,
+              "recipe_output": 0.002257696003653109
+            },
+            "python_gc_s": 0.0023968080058693886,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.002097230993967969,
+              "other": 0.0002327150068595074,
+              "recipe_query": 6.68620050419122e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3924366760253906,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.07845791999716312
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.5272551710004336,
+            "components_s": {
+              "query_tensorization": 0.0008991479990072548,
+              "context_transfer": 0.0007604260026710108,
+              "wrapper_construction": 0.07866399500198895,
+              "recipe_context": 0.030935238995880354,
+              "recipe_query": 0.00893041399831418,
+              "inverse_target": 0.006939304003026336,
+              "recipe_output": 0.002383409002504777
+            },
+            "python_gc_s": 0.0022916120215086266,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.002063276020635385,
+              "other": 7.387199730146676e-05,
+              "recipe_query": 7.723200542386621e-05,
+              "inverse_target": 7.72319981479086e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.38993817138671877,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.07701142999576405
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.5321410609976738,
+            "components_s": {
+              "query_tensorization": 0.0008305669980472885,
+              "context_transfer": 0.0007023750004009344,
+              "wrapper_construction": 0.07599399899481796,
+              "recipe_context": 0.031752486000186764,
+              "recipe_query": 0.010325942996132653,
+              "inverse_target": 0.009401554001669865,
+              "recipe_output": 0.002247937001811806
+            },
+            "python_gc_s": 0.0022896800146554597,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.002017353006522171,
+              "other": 7.373200060101226e-05,
+              "recipe_query": 7.842200284358114e-05,
+              "inverse_target": 0.00012017300468869507
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39295999145507815,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.0774909009996918
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.5293082429998321,
+            "components_s": {
+              "query_tensorization": 0.0009082289980142377,
+              "context_transfer": 0.0006949050002731383,
+              "wrapper_construction": 0.07653167100215796,
+              "recipe_context": 0.03172188600001391,
+              "recipe_query": 0.008958245001849718,
+              "inverse_target": 0.007067277001624461,
+              "recipe_output": 0.002259505999973044
+            },
+            "python_gc_s": 0.0022408050135709345,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0020141600180068053,
+              "other": 7.389199890894815e-05,
+              "recipe_query": 7.115199696272612e-05,
+              "inverse_target": 8.160099969245493e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39306036376953124,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.07724246499856235
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.7418414230050985,
+            "components_s": {
+              "query_tensorization": 0.000852918004966341,
+              "context_transfer": 0.0007011449997662567,
+              "wrapper_construction": 0.2842941420021816,
+              "recipe_context": 0.03196473100251751,
+              "recipe_query": 0.010032297999714501,
+              "inverse_target": 0.009330763001344167,
+              "recipe_output": 0.0026315840004826896
+            },
+            "python_gc_s": 0.2031565669894917,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.20290483300050255,
+              "other": 0.00017511298938188702,
+              "recipe_context": 7.662099960725754e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39345050048828123,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.07892659999924945
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.5280986290017609,
+            "components_s": {
+              "query_tensorization": 0.0008604280010331422,
+              "context_transfer": 0.0007325949991354719,
+              "wrapper_construction": 0.07534037600271404,
+              "recipe_context": 0.03210153299733065,
+              "recipe_query": 0.009218389997840859,
+              "inverse_target": 0.006966212997213006,
+              "recipe_output": 0.0022427459989557974
+            },
+            "python_gc_s": 0.0021867440154892392,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0018654770101420581,
+              "other": 8.704200445208699e-05,
+              "recipe_query": 0.000142612996569369,
+              "inverse_target": 9.161200432572514e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39292108154296873,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.07743600999674527
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.5272315010006423,
+            "components_s": {
+              "query_tensorization": 0.0008823390016914345,
+              "context_transfer": 0.0007520760045736097,
+              "wrapper_construction": 0.07466185199882602,
+              "recipe_context": 0.031597162000252865,
+              "recipe_query": 0.009165089002635796,
+              "inverse_target": 0.007195398997282609,
+              "recipe_output": 0.0022324060046230443
+            },
+            "python_gc_s": 0.0020741590051329695,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0018380629990133457,
+              "other": 7.442200148943812e-05,
+              "recipe_query": 6.979200406931341e-05,
+              "inverse_target": 9.188200056087226e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.39248281860351564,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.07869480599765666
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.5282605910033453,
+            "components_s": {
+              "query_tensorization": 0.0008501080010319129,
+              "context_transfer": 0.0007048940024105832,
+              "wrapper_construction": 0.07478189399989787,
+              "recipe_context": 0.030944508995162323,
+              "recipe_query": 0.009643748999224044,
+              "inverse_target": 0.0093979439989198,
+              "recipe_output": 0.002269597003760282
+            },
+            "python_gc_s": 0.0023588890180690214,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0021035330209997483,
+              "other": 7.02519973856397e-05,
+              "recipe_query": 6.8781002482865e-05,
+              "inverse_target": 0.00011632299720076844
+            },
+            "network_calls": [
+              {
+                "seconds": 0.3916882019042969,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.07959233399742516
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.7573906149991672,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      }
+    ],
+    "kumo-current": [
+      {
+        "fit_s": 3.3584297859997605,
+        "test_predict_s": 0.15738074600085383,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.052758855003048666
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.3152991819952149,
+            "components_s": {
+              "query_tensorization": 0.0011233829936827533,
+              "context_transfer": 0.0007746760020381771,
+              "wrapper_construction": 0.03744854699471034,
+              "recipe_context": 0.12284057899523759,
+              "recipe_query": 0.020193629003188107,
+              "inverse_target": 0.00293907100422075,
+              "recipe_output": 0.0023133979993872344
+            },
+            "python_gc_s": 0.0015259229912771843,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0011364029851392843,
+              "other": 0.00012078299914719537,
+              "recipe_context": 0.00011668300430756062,
+              "recipe_query": 7.999200170161203e-05,
+              "inverse_target": 7.206200098153204e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.12026573181152343,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.04358742499607615
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2857896800051094,
+            "components_s": {
+              "query_tensorization": 0.0009577199962222949,
+              "context_transfer": 0.0007128450015443377,
+              "wrapper_construction": 0.04163861500273924,
+              "recipe_context": 0.09040987600019434,
+              "recipe_query": 0.020853522000834346,
+              "inverse_target": 0.0029511909961001948,
+              "recipe_output": 0.0021904560053371824
+            },
+            "python_gc_s": 0.0016541149816475809,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0013299689890118316,
+              "other": 7.532099698437378e-05,
+              "recipe_context": 6.240099901333451e-05,
+              "recipe_query": 8.069199975579977e-05,
+              "inverse_target": 0.00010573199688224122
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11829043579101563,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.04847084599896334
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2793264759966405,
+            "components_s": {
+              "query_tensorization": 0.0009157289969152771,
+              "context_transfer": 0.000734686000214424,
+              "wrapper_construction": 0.0375871099968208,
+              "recipe_context": 0.08853204699698836,
+              "recipe_query": 0.020243719998688903,
+              "inverse_target": 0.002985062004881911,
+              "recipe_output": 0.0021710649962187745
+            },
+            "python_gc_s": 0.0015755909989820793,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0011602120066527277,
+              "other": 7.160100358305499e-05,
+              "recipe_context": 6.0351994761731476e-05,
+              "recipe_query": 0.00018452399672241881,
+              "inverse_target": 9.890199726214632e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.1183825912475586,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.046601057998486795
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.2799867700014147,
+            "components_s": {
+              "query_tensorization": 0.001051081002515275,
+              "context_transfer": 0.0007698460030951537,
+              "wrapper_construction": 0.038220392998482566,
+              "recipe_context": 0.08923477200005436,
+              "recipe_query": 0.020312601001933217,
+              "inverse_target": 0.002886040005250834,
+              "recipe_output": 0.0021772250038338825
+            },
+            "python_gc_s": 0.0016226169973379,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001313059990934562,
+              "other": 7.300200377358124e-05,
+              "recipe_context": 6.0341000789776444e-05,
+              "recipe_query": 8.082199929049239e-05,
+              "inverse_target": 9.53920025494881e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11735346984863282,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.04505655400134856
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.27843410700006643,
+            "components_s": {
+              "query_tensorization": 0.0008660180028527975,
+              "context_transfer": 0.0007352250031544827,
+              "wrapper_construction": 0.03762319099769229,
+              "recipe_context": 0.08770804900268558,
+              "recipe_query": 0.020196489000227302,
+              "inverse_target": 0.0029313709965208545,
+              "recipe_output": 0.0021605049987556413
+            },
+            "python_gc_s": 0.0014415009936783463,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0010660739935701713,
+              "other": 0.00011584199819481,
+              "recipe_context": 6.222099909791723e-05,
+              "recipe_query": 8.135200187098235e-05,
+              "inverse_target": 0.0001160120009444654
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11877871704101563,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.04518229699897347
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.2843751210020855,
+            "components_s": {
+              "query_tensorization": 0.0008728379980311729,
+              "context_transfer": 0.0007283049999387003,
+              "wrapper_construction": 0.0384402380004758,
+              "recipe_context": 0.09213740199629683,
+              "recipe_query": 0.02120586899400223,
+              "inverse_target": 0.002945530999568291,
+              "recipe_output": 0.00220406599692069
+            },
+            "python_gc_s": 0.001597977985511534,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001254570990568027,
+              "other": 7.328199717449024e-05,
+              "recipe_context": 6.860099529149011e-05,
+              "recipe_query": 0.00010366200149292126,
+              "inverse_target": 9.78620009846054e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11840921783447265,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.050005197001155466
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.2828168280029786,
+            "components_s": {
+              "query_tensorization": 0.0008572770020691678,
+              "context_transfer": 0.0007279860001290217,
+              "wrapper_construction": 0.03812472100253217,
+              "recipe_context": 0.0902033919992391,
+              "recipe_query": 0.02097886499541346,
+              "inverse_target": 0.0029433009985950775,
+              "recipe_output": 0.0022275660012383014
+            },
+            "python_gc_s": 0.0017199000139953569,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0013968130078865215,
+              "other": 7.327200728468597e-05,
+              "recipe_context": 6.899199797771871e-05,
+              "recipe_query": 8.024099952308461e-05,
+              "inverse_target": 0.00010058200132334605
+            },
+            "network_calls": [
+              {
+                "seconds": 0.1189017562866211,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04579172000376275
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.2827412360056769,
+            "components_s": {
+              "query_tensorization": 0.0008452969996142201,
+              "context_transfer": 0.0007150150049710646,
+              "wrapper_construction": 0.040179754003474955,
+              "recipe_context": 0.08950606799771776,
+              "recipe_query": 0.02002505600103177,
+              "inverse_target": 0.0028390090010361746,
+              "recipe_output": 0.002214466003351845
+            },
+            "python_gc_s": 0.0016344420000677928,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0014160179998725653,
+              "other": 7.345199992414564e-05,
+              "recipe_context": 6.427100015571341e-05,
+              "recipe_query": 8.070100011536852e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11830886077880859,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.5020498669982771
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11275759999989532,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      },
+      {
+        "fit_s": 3.0936091809999198,
+        "test_predict_s": 0.36937553500320064,
+        "rmse": 0.7900478419690593,
+        "phases": [
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "3beba762dce36862",
+            "seconds": 0.047031194997543935
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "8e128d4b298715e3",
+            "seconds": 0.2848088899991126,
+            "components_s": {
+              "query_tensorization": 0.0012330350000411272,
+              "context_transfer": 0.0007314350004890002,
+              "wrapper_construction": 0.03901837999728741,
+              "recipe_context": 0.09048354699916672,
+              "recipe_query": 0.020172588003333658,
+              "inverse_target": 0.0030292219962575473,
+              "recipe_output": 0.002234715997474268
+            },
+            "python_gc_s": 0.0016051130151026882,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0013096170223434456,
+              "other": 7.459100015694275e-05,
+              "recipe_context": 5.676100408891216e-05,
+              "recipe_query": 8.176199480658397e-05,
+              "inverse_target": 8.238199370680377e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11948131561279297,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 876,
+            "rows_id": "d03fde7adde44525",
+            "seconds": 0.05136806600057753
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 126,
+            "rows_id": "add67ff471bedfb2",
+            "seconds": 0.2836494160001166,
+            "components_s": {
+              "query_tensorization": 0.0009010190042317845,
+              "context_transfer": 0.0007409149984596297,
+              "wrapper_construction": 0.03893394800252281,
+              "recipe_context": 0.09026776300015626,
+              "recipe_query": 0.02037881299474975,
+              "inverse_target": 0.002984462000313215,
+              "recipe_output": 0.0022483869979623705
+            },
+            "python_gc_s": 0.0014152220101095736,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0010576740096439607,
+              "other": 7.714200182817876e-05,
+              "recipe_context": 6.011100049363449e-05,
+              "recipe_query": 0.000104211998404935,
+              "inverse_target": 0.0001160829997388646
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11907174682617187,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  876
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8ed75f2d3e0dc0f7",
+            "seconds": 0.04730848100007279
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "1f9573676fbb0ba3",
+            "seconds": 0.2865663770062383,
+            "components_s": {
+              "query_tensorization": 0.0008634080004412681,
+              "context_transfer": 0.000730065003153868,
+              "wrapper_construction": 0.038802185001259204,
+              "recipe_context": 0.09344582899939269,
+              "recipe_query": 0.022384625000995584,
+              "inverse_target": 0.003033231994777452,
+              "recipe_output": 0.0022116260006441735
+            },
+            "python_gc_s": 0.001632274994335603,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.001294937996135559,
+              "other": 7.612100307596847e-05,
+              "recipe_context": 8.26519972179085e-05,
+              "recipe_query": 8.092200005194172e-05,
+              "inverse_target": 9.764199785422534e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11785932922363282,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "8480e30785e05052",
+            "seconds": 0.050576239002111834
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9fab8b0e37ea7d10",
+            "seconds": 0.28784557299513835,
+            "components_s": {
+              "query_tensorization": 0.0008747179963393137,
+              "context_transfer": 0.0007196450023911893,
+              "wrapper_construction": 0.039132391997554805,
+              "recipe_context": 0.09309644199674949,
+              "recipe_query": 0.023053738004819024,
+              "inverse_target": 0.002995751994603779,
+              "recipe_output": 0.00220481600263156
+            },
+            "python_gc_s": 0.0017630670045036823,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0014266600119299255,
+              "other": 7.669199840165675e-05,
+              "recipe_context": 7.930099673103541e-05,
+              "recipe_query": 8.286199590656906e-05,
+              "inverse_target": 9.75520015344955e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.1187667236328125,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7aac229ed9a32405",
+            "seconds": 0.047626147999835666
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "7274635c043d2f8f",
+            "seconds": 0.2811835839966079,
+            "components_s": {
+              "query_tensorization": 0.0008856889980961569,
+              "context_transfer": 0.0007402249975712039,
+              "wrapper_construction": 0.03895361899776617,
+              "recipe_context": 0.08840885499375872,
+              "recipe_query": 0.02023501999792643,
+              "inverse_target": 0.002970540997921489,
+              "recipe_output": 0.0021786159995826893
+            },
+            "python_gc_s": 0.0016956259933067486,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012737980068777688,
+              "other": 7.514199387514964e-05,
+              "recipe_context": 6.24109961790964e-05,
+              "recipe_query": 0.00018751299649011344,
+              "inverse_target": 9.676199988462031e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11935027313232421,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "fe3da13addd09118",
+            "seconds": 0.0469918550006696
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "205451934892ef8c",
+            "seconds": 0.27973201499844436,
+            "components_s": {
+              "query_tensorization": 0.0008667780057294294,
+              "context_transfer": 0.0007100639995769598,
+              "wrapper_construction": 0.03903668999555521,
+              "recipe_context": 0.08841736400063382,
+              "recipe_query": 0.020119957996939775,
+              "inverse_target": 0.0032345270010409877,
+              "recipe_output": 0.0021949960064375773
+            },
+            "python_gc_s": 0.0016666339943185449,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0013534369936678559,
+              "other": 7.32120024622418e-05,
+              "recipe_context": 6.098099402152002e-05,
+              "recipe_query": 8.133200026350096e-05,
+              "inverse_target": 9.767200390342623e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11777532958984376,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "7d7257c7b1b7ec22",
+            "seconds": 0.04738923300465103
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "cde746685a16b7cc",
+            "seconds": 0.2813021270048921,
+            "components_s": {
+              "query_tensorization": 0.0008818079950287938,
+              "context_transfer": 0.0007528060014010407,
+              "wrapper_construction": 0.0387216629969771,
+              "recipe_context": 0.08921262100193417,
+              "recipe_query": 0.020540686004096642,
+              "inverse_target": 0.003008982996107079,
+              "recipe_output": 0.0021826849988428876
+            },
+            "python_gc_s": 0.0015536229839199223,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0011873249895870686,
+              "other": 0.0001181920015369542,
+              "recipe_context": 6.568199751200154e-05,
+              "recipe_query": 8.28119955258444e-05,
+              "inverse_target": 9.961199975805357e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.1180794906616211,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "validation_fit",
+            "rows": 877,
+            "rows_id": "5adeccb078c95ba3",
+            "seconds": 0.04687339199881535
+          },
+          {
+            "phase": "validation_predict",
+            "rows": 125,
+            "rows_id": "9499fe735056d6cc",
+            "seconds": 0.28013633199589094,
+            "components_s": {
+              "query_tensorization": 0.0008717789969523437,
+              "context_transfer": 0.000713604997145012,
+              "wrapper_construction": 0.03893967800104292,
+              "recipe_context": 0.08857770799659193,
+              "recipe_query": 0.020115307001105975,
+              "inverse_target": 0.002884749999793712,
+              "recipe_output": 0.002146055005141534
+            },
+            "python_gc_s": 0.0015160879993345588,
+            "python_gc_by_component_s": {
+              "wrapper_construction": 0.0012972749973414466,
+              "other": 7.593099871883169e-05,
+              "recipe_context": 6.175100133987144e-05,
+              "recipe_query": 8.113100193440914e-05
+            },
+            "network_calls": [
+              {
+                "seconds": 0.11846656036376953,
+                "shape": [
+                  8,
+                  1002,
+                  5
+                ],
+                "target_shape": [
+                  8,
+                  877
+                ],
+                "input_dtype": "torch.float32"
+              }
+            ]
+          },
+          {
+            "phase": "refit",
+            "rows": 1002,
+            "rows_id": "9b96b0e2a156e393",
+            "seconds": 0.25785234999784734
+          },
+          {
+            "phase": "test_predict",
+            "rows": 501,
+            "rows_id": "6c0fa99e682ba28a",
+            "seconds": 0.11155036499985727,
+            "components_s": {},
+            "python_gc_s": 0,
+            "python_gc_by_component_s": {},
+            "network_calls": []
+          }
+        ]
+      }
+    ]
+  }
+}
