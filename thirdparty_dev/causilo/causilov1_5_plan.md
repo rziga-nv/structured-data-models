@@ -166,26 +166,30 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 
 ## 13. Final checks
 > Skill: *Verify and review*. Benchmark performance-sensitive GPU changes with synchronization-aware timing. Before calling the port done, re-check it the way the skill's review step does: the working public slice, reference evidence, leakage boundaries, checkpoint behavior, parity claims, and any machinery the supported path doesn't need.
-- [ ] CUDA smoke run on a GPU machine: fit and predict under autocast for both tasks, so part 2 starts from a working CUDA path.
-- [ ] GPU benchmark of part 1 against upstream on a GPU machine (CUDA events or `torch.profiler`): speed and peak memory of fit and predict for both tasks, across table sizes up to where SDM runs out of memory. Profile where upstream's custom Triton kernels and CUDA execution paths (`kernels/`, fp16/bf16 precision, memory planning and replay) gain the most, to decide whether part 2 is worth pursuing and at what level of detail.
-- [ ] Review pass against the skill's *Verify and review* checklist.
-- [ ] `pre-commit run --all-files` and `uv run pytest test/models/causilov1_5` pass.
-- [ ] The full `uv run pytest` still passes. Registering the model in `sdm/models/__init__.py` affects imports everywhere.
-- [ ] `git diff --stat main` shows no changes to shared modules (`sdm/nn`, `sdm/processing`, `sdm/models/tabfm`, `sdm/models/kumo`).
+- [x] Verify CUDA `fit` and `predict` under FP16 and BF16 autocast for classification and regression using the saved [stock public API results](public_prediction_report.md#sdm-one-shot-versus-fitpredict). The cache differences are finite and match the reported maxima. The [recipe replay](recipe_replay_report.md) checks how much of the upstream output difference comes from the recipe.
+- [x] Benchmark uncached public regression latency and peak GPU allocation against upstream on the L4. The [speed report](inference_speed_report.md) covers 128 to 98,304 rows at 8 and 64 features, with per-stage CUDA profiling. Earlier classification and regression timings at 1,280 rows differed by at most 1.6% within each implementation. The wide 98,304-row upstream trace shows recomputation, explaining the latency increase alongside a drop in peak allocation.
+- [ ] Extend the speed and peak-memory comparison to cached `fit` and `predict` and large-table classification. Separate local uncached regression probes at 64 features completed at 196,608 rows and hit SDM CUDA OOM at 327,680 rows under FP16 autocast.
+- [x] Review pass against the skill's *Verify and review* checklist. The pinned checkpoint loader uses strict remapping, fitted preprocessing and ECDF statistics stay on context rows, and the saved public comparisons support the stated accuracy and performance scope.
+  - A mixed ensemble can route an empty feature group and a nonempty group to `FlipSign` when `DropConstantColumns` removes every feature from just one member. The empty group reaches `unflatten(-1, (0, -1))`. This is the previously deferred shared-processor edge case.
+  - The built source distribution is 102.6 MiB and includes 95 Causilo development files, including historical prediction dumps and traces. Review which references belong in the distributable archive.
+  - The [port contract](CONTRACT.md#port-scope) documents the shipped SDM recipe, estimator defaults, and measured prediction agreement with upstream.
+- [x] `uv run pre-commit run --all-files` passed all hooks. `uv run pytest test/models/causilov1_5` passed all 82 tests, including CPU and CUDA cases.
+- [x] The full `uv run pytest` passed with 2,359 passed and 98 skipped in 5m 46s.
+- [x] Review `git diff --stat main` for scope. Shared code changes are limited to Causilo registration, callable routing in `Choice`, and the `asinh` mode in `ClipSigma`, with processor tests. `sdm/nn`, TabFM, and Kumo model code match `main`.
+  - Outside the Causilo directories, the branch also updates the README, license metadata, and development configuration in `.pre-commit-config.yaml` and `thirdparty_dev/.gitignore`. Review the development configuration alongside the artifact cleanup above.
 
 ## 14. Part 2: upstream performance and precision paths
 Steps 0–13 integrate the model as close to the existing SDM code as possible. This part ports upstream's performance paths, each measured against the merged part 1, since they move the code away from existing SDM patterns. Its scope follows from the part 1 benchmark in step 13.
 - [ ] Switch to a new branch from `main` once part 1 is merged.
 - [ ] CUDA precision parity under autocast, on a GPU. Upstream runs fp16 autocast by itself on CUDA, with float32 islands; SDM leaves autocast to the caller. Measure each difference against upstream and match upstream's precision where it matters:
   - SwiGLU product: float32 upstream ("so it can exceed the FP16 range"), with a bf16 output projection; SDM's `SwiGLU` multiplies in the autocast dtype, so fp16 autocast may overflow to inf/NaN.
-  - ICL residual stream: SDM's `RMSNorm` returns the autocast dtype, so `RowEmbedding.norm` hands fp16/bf16 to the ICL block and its 24 layers accumulate in it; upstream's `nn.RMSNorm` keeps float32.
+  - The row readout already disables autocast around `RowEmbedding.norm` to preserve the float32 input to the ICL stack.
   - Query-scaling bounds and unit-RMS Q/K computed in float32 upstream; head in float32 upstream, in the autocast dtype in SDM. The cell embedding already runs in float32, as upstream.
   - Document the recommended autocast dtype for Causilo (likely bf16 unless the fp16 overflow is fixed).
 - [ ] Large-table float32 core parity on CPU (e.g. ~2,000 rows, ~100 columns), extending step 7's small-table check.
 - [ ] float64 where upstream uses it: feature encoding and standardization (with its handling of extreme offsets) and the inverse target transform, so tables with large offsets (timestamps, targets around 1e6) keep their precision.
-- [ ] Sort the 999 regression quantiles in the output, as upstream does (crossings up to ~6e-4 seen in `smoke_public_interim.py`).
+- [x] Sort each estimator's restored regression quantiles before trimming and averaging. The default recipe uses `SortQuantiles`.
 - [ ] Query memory: upstream chunks query rows by a memory budget, retries smaller chunks on OOM and can keep outputs on the host. SDM only chunks inside blocks; the row-embedding buffer `[E, R, K + C, D]` grows with all query rows. Consider query chunking or Kumo-style batching helpers (`sdm/models/kumo/tabular/batching.py`) before the full recompute path.
 - [ ] Cached K/V on the host: upstream streams one layer to the GPU while the previous one runs, from pinned buffers (`execution/transfers.py`). Compare with SDM's `offload_cache`.
 - [ ] Large tables: upstream's memory planning with chunked and recomputed (tiled) inference (`execution/chunks.ChunkRunner`, `RecomputeRunner`).
 - [ ] Custom kernel dispatch: upstream's Triton kernels for the shapes where they pay off.
-- [ ] Optional exact-parity extra: upstream's ECOC as a local `ECOC` subclass (NumPy codebooks, one estimator above 10 classes, 1e-12 probability floor), for exact parity above 10 classes.

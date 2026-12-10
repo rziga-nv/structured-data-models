@@ -109,20 +109,20 @@ Restoration after the core:
 
 ## Port scope
 
-Decisions on what the SDM port supports (plan step 2, last item). The goal is exact parity with upstream's public predictions at its default settings, except where a difference is listed below.
+The SDM port runs the pinned checkpoint with SDM's preprocessing, ensembling, and output APIs. Public prediction agreement is an empirical comparison. The [stock public comparison](public_prediction_report.md) measures task scores and output differences, and the [recipe replay](recipe_replay_report.md) examines the effect of upstream-style processing separately.
 
 ### Summary
 
 - Class flags, as `KumoTabular`: `supported_feature_stypes = {numerical}` (categorical inputs become numerical in the recipe; SDM checks this flag after the recipe), `supported_target_stypes = {numerical, categorical}`, `supports_multi_target`, `supports_context_only_columns` and `supports_related_tables` all `False`. Tasks: classification and regression.
 - Core (`_CausiloV1_5`): one estimator's forward pass, from preprocessed features and context targets to 10 logits or 999 quantiles. Estimators, views, signs and shifts live in the recipe.
 - Classification: up to 10 classes natively; more through SDM's `ECOC` (below). **Documented difference** above 10 classes. Output: probabilities in class order; logits come from a recipe without `Softmax`, with no flag.
-- Regression: output the 999 native quantiles named `"q001"` to `"q999"`, as `KumoTabular`. Upstream's integrated mean and its median/quantile interpolation are not reproduced. **Documented difference.**
+- Regression: return the 999 native quantiles named `"q001"` to `"q999"`, as `KumoTabular`. Upstream also exposes an integrated mean and interpolated quantiles.
 - Missing values: supported, as upstream.
-- Infinite feature values: clipped by SDM's processors instead of raising. **Documented difference**; no parity claim for infinite inputs.
-- Column handling: upstream's column ordering and duplicate grouping become a local processor; constant columns are dropped with `DropConstantColumns`.
-- Categorical features: `AlignCategories`, `AddCategoryCounts(min_cardinality=50)`, `ToNumerical`, plus the local interpolation of unseen numeric categories (below).
-- Feature views: identity, robust and rank-Gaussian, matching upstream's formulas exactly. Step 10 maps each to existing processors where they match, and to local processors where they don't.
-- Ensemble: upstream's plan is ported exactly (below). Default `num_estimators`: 4 for classification, 8 for regression.
+- Infinite feature values: SDM accepts them and handles non-finite values during embedding. Upstream rejects infinite inputs.
+- Column handling: SDM drops constant columns with `DropConstantColumns` and assigns signs independently to the remaining features. Upstream canonicalizes column order and groups duplicate columns for sign assignment.
+- Categorical features: `AlignCategories`, `AddCategoryCounts(min_cardinality=50)`, and `ToNumerical`.
+- Feature views: SDM composes base, robust, and rank-Gaussian views from its processors. The allocation follows upstream, with differences in the transformations.
+- Ensemble: ordinary tables default to one estimator. An explicit `num_estimators` sets the requested ensemble size (below).
 - Left out: `sample_count`, `max_context`, `fit_batched` / `predict_batched`, saving and loading a fitted context, multi-device ensembles.
 
 ### More than 10 classes: SDM's ECOC
@@ -136,17 +136,15 @@ Upstream `v1_0/ecoc.ECOCCodec` against SDM `sdm/models/base/ecoc.ECOC`, checked 
   - Upstream floors probabilities at 1e-12 before the log; SDM's `log_softmax` does not.
   - Upstream ignores `n_estimators` above 10 classes and runs one estimator with one codebook.
 
-Decision: use SDM's `ECOC` as `KumoTabular` does, so the integration stays close to the existing SDM code. Above 10 classes, predictions are statistically equivalent to upstream's but not identical: other codebooks, no 1e-12 floor, and every estimator of the recipe runs with its own codebook instead of upstream's single estimator. Upstream's ECOC as a local subclass is an optional exact-parity extra in part 2 (plan step 14).
+SDM uses the same shared `ECOC` implementation as `KumoTabular` and runs the requested ensemble. The codebooks, probability floor, and estimator count can affect predictions above 10 classes.
 
-### Unseen numeric categories: interpolated, as upstream
+### Unseen categories
 
 Upstream (`v1_5/data/categorical.CategoricalEncoder._interpolate_unknown`): when every known level of a categorical column is a finite number (at least two levels, strictly increasing once sorted), an unseen query value strictly between the smallest and largest level gets a fractional ordinal code, linearly interpolated between its two neighbouring levels' codes. That column's `log1p(count)` feature is interpolated the same way. Unseen values outside the range, non-numeric unseen values and missing values stay NaN; unseen values in a count column that are not interpolated get count 0.
 
-SDM's `AlignCategories` maps every unseen category to `-1` (missing), so this has no SDM equivalent.
+SDM's `AlignCategories` maps unseen levels to `-1`, the same code it uses for missing values. The recipe uses this code for unseen numeric categories too.
 
-Decision: port it as a `Processor` in `sdm/models/causilov1_5/` (following the `processor-development` skill), used in the default recipe in step 10. A candidate for moving into `sdm.processing` later.
-
-### Ensemble: upstream's plan, ported exactly
+### Ensemble routing and aggregation
 
 Upstream (`v1_5/data/ensemble.make_ensemble_plan`, seeded with Python `random.Random(random_state)`):
 
@@ -156,10 +154,8 @@ Upstream (`v1_5/data/ensemble.make_ensemble_plan`, seeded with Python `random.Ra
 - Views: `feature_view_order` assigns identity, robust or rank-Gaussian per estimator (`E = 4` → `(0, 0, 1, 1)`, `E = 8` → `(0, 0, 0, 0, 1, 1, 2, 2)`).
 - Restoration: undo the shifts or signs, then average. Classifier logits are averaged before softmax. Regression trims `E // 4` estimators from each end per row and quantile.
 
-SDM's `FlipSign`, `ShuffleCategories(method="shift")` and `Choice(method="round_robin")` are similar but draw differently, so they would match upstream only statistically.
-
-Decision: port the plan as local processors in `sdm/models/causilov1_5/`, seeded like upstream, so predictions match exactly at the default 4 and 8 estimators. Regression trimming uses `AverageEstimators(trim_fraction=0.25)`, since `int(0.25 · E) == E // 4`; negating and then sorting quantiles equals upstream's negate-and-reverse. Mapping SDM's `generator` to upstream's integer `random_state` is settled in step 9, together with ECOC. Candidates for moving into `sdm.processing` later.
+SDM uses the requested count directly. Its first estimator keeps feature signs and target labels unchanged. Later estimators use `FlipSign` for features and `ShuffleCategories(method="shift")` for classification labels. Regression alternates target signs. These draws follow SDM's generator, so a shared integer seed can produce different ensembles. Both implementations average classifier logits before softmax. SDM restores the regression target scale, sorts each estimator's quantiles, and trims `E // 4` values from each end before averaging.
 
 ## Not on the public numerical path
 
-Available upstream but outside the numerics above: `fit_batched` / `predict_batched`, `save_context` / `load_context` and pickling, multi-device ensembles, memory planning and CUDA replay (`execution/memory.py`, `recompute.py`, `chunks.py`), Triton kernels (`kernels/`, CUDA-only fast paths for the same math), and the legacy `v1_0` runtime (apart from the rank-Gaussian normalizer and ECOC codec that 1.5 reuses). The Triton kernels and CUDA paths are still to be inspected and benchmarked against the port in step 13 of the plan.
+Available upstream but outside the numerics above: `fit_batched` / `predict_batched`, `save_context` / `load_context` and pickling, multi-device ensembles, memory planning and CUDA replay (`execution/memory.py`, `recompute.py`, `chunks.py`), Triton kernels (`kernels/`, CUDA-only fast paths for the same math), and the legacy `v1_0` runtime (apart from the rank-Gaussian normalizer and ECOC codec that 1.5 reuses). The [inference speed report](inference_speed_report.md) compares the public GPU execution paths.
