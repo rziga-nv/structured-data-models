@@ -22,6 +22,8 @@ VRAM is peak PyTorch allocation during the timed calls, including loaded weights
 
 Ratios below 1x favor SDM. Colors saturate outside 0.25x to 4x, with the measured ratios printed in each cell. The row encoder includes cell embedding, row interaction, column interaction, and readout. ICL includes the prediction head.
 
+SwiGLU sums the feed-forward GPU time across row interaction, column interaction, and ICL. It includes the input and output projections, so the comparison reflects both kernel fusion and projection precision. The parent stages also include this work.
+
 Upstream used its stock memory-bounded recomputation path at 98,304 rows at 64 features. The stage timings include the repeated GPU work.
 
 ## Whole model and peak GPU memory
@@ -63,51 +65,60 @@ Latency is in seconds. Brackets show the interquartile range for repeated calls.
 
 | Total rows | Stage | Upstream (ms) | SDM (ms) | SDM ÷ upstream |
 |---:|---|---:|---:|---:|
-| 128 | Cell embedding | 0.130 | 0.116 | 0.89x |
-| 128 | Row encoder | 5.403 | 5.430 | 1.00x |
-| 128 | Row interaction | 2.391 | 2.785 | 1.16x |
-| 128 | Column interaction | 2.855 | 2.508 | 0.88x |
-| 128 | ICL | 7.500 | 8.194 | 1.09x |
-| 512 | Cell embedding | 0.177 | 0.139 | 0.79x |
-| 512 | Row encoder | 9.968 | 10.422 | 1.05x |
-| 512 | Row interaction | 5.455 | 6.505 | 1.19x |
-| 512 | Column interaction | 4.283 | 3.747 | 0.87x |
-| 512 | ICL | 11.927 | 12.943 | 1.09x |
-| 2,048 | Cell embedding | 0.509 | 0.255 | 0.50x |
-| 2,048 | Row encoder | 42.064 | 42.728 | 1.02x |
-| 2,048 | Row interaction | 26.244 | 30.075 | 1.15x |
-| 2,048 | Column interaction | 14.896 | 12.303 | 0.83x |
-| 2,048 | ICL | 33.564 | 35.761 | 1.07x |
-| 4,096 | Cell embedding | 1.173 | 0.538 | 0.46x |
-| 4,096 | Row encoder | 106.817 | 112.991 | 1.06x |
-| 4,096 | Row interaction | 69.848 | 82.961 | 1.19x |
-| 4,096 | Column interaction | 34.733 | 29.228 | 0.84x |
-| 4,096 | ICL | 76.807 | 84.378 | 1.10x |
-| 8,192 | Cell embedding | 2.419 | 1.128 | 0.47x |
-| 8,192 | Row encoder | 251.564 | 267.086 | 1.06x |
-| 8,192 | Row interaction | 159.991 | 191.966 | 1.20x |
-| 8,192 | Column interaction | 85.786 | 72.916 | 0.85x |
-| 8,192 | ICL | 219.752 | 235.106 | 1.07x |
-| 16,384 | Cell embedding | 4.735 | 2.240 | 0.47x |
-| 16,384 | Row encoder | 528.596 | 582.710 | 1.10x |
-| 16,384 | Row interaction | 340.263 | 427.449 | 1.26x |
-| 16,384 | Column interaction | 176.067 | 150.514 | 0.85x |
-| 16,384 | ICL | 643.696 | 714.934 | 1.11x |
-| 32,768 | Cell embedding | 10.247 | 5.288 | 0.52x |
-| 32,768 | Row encoder | 1070.027 | 1178.771 | 1.10x |
-| 32,768 | Row interaction | 691.651 | 870.396 | 1.26x |
-| 32,768 | Column interaction | 353.033 | 298.108 | 0.84x |
-| 32,768 | ICL | 1965.202 | 2110.902 | 1.07x |
-| 65,536 | Cell embedding | 21.866 | 11.840 | 0.54x |
-| 65,536 | Row encoder | 2200.489 | 2388.065 | 1.09x |
-| 65,536 | Row interaction | 1441.469 | 1754.029 | 1.22x |
-| 65,536 | Column interaction | 704.711 | 611.999 | 0.87x |
-| 65,536 | ICL | 6632.036 | 6942.259 | 1.05x |
-| 98,304 | Cell embedding | 33.184 | 17.896 | 0.54x |
-| 98,304 | Row encoder | 3327.905 | 3633.032 | 1.09x |
-| 98,304 | Row interaction | 2186.443 | 2675.622 | 1.22x |
-| 98,304 | Column interaction | 1059.516 | 924.416 | 0.87x |
-| 98,304 | ICL | 14317.879 | 14687.066 | 1.03x |
+| 128 | Cell embedding | 0.130 | 0.117 | 0.90x |
+| 128 | Row encoder | 5.403 | 5.437 | 1.01x |
+| 128 | Row interaction | 2.390 | 2.789 | 1.17x |
+| 128 | Column interaction | 2.856 | 2.511 | 0.88x |
+| 128 | ICL | 7.499 | 8.208 | 1.09x |
+| 128 | SwiGLU | 4.299 | 4.782 | 1.11x |
+| 512 | Cell embedding | 0.177 | 0.139 | 0.78x |
+| 512 | Row encoder | 9.974 | 10.450 | 1.05x |
+| 512 | Row interaction | 5.464 | 6.524 | 1.19x |
+| 512 | Column interaction | 4.279 | 3.755 | 0.88x |
+| 512 | ICL | 11.930 | 12.982 | 1.09x |
+| 512 | SwiGLU | 6.849 | 7.488 | 1.09x |
+| 2,048 | Cell embedding | 0.506 | 0.256 | 0.50x |
+| 2,048 | Row encoder | 41.925 | 42.480 | 1.01x |
+| 2,048 | Row interaction | 26.152 | 29.890 | 1.14x |
+| 2,048 | Column interaction | 14.847 | 12.240 | 0.82x |
+| 2,048 | ICL | 33.182 | 35.485 | 1.07x |
+| 2,048 | SwiGLU | 19.890 | 18.650 | 0.94x |
+| 4,096 | Cell embedding | 1.143 | 0.538 | 0.47x |
+| 4,096 | Row encoder | 107.369 | 112.629 | 1.05x |
+| 4,096 | Row interaction | 70.336 | 82.691 | 1.18x |
+| 4,096 | Column interaction | 34.815 | 29.137 | 0.84x |
+| 4,096 | ICL | 76.999 | 84.713 | 1.10x |
+| 4,096 | SwiGLU | 39.061 | 37.523 | 0.96x |
+| 8,192 | Cell embedding | 2.352 | 1.118 | 0.48x |
+| 8,192 | Row encoder | 251.270 | 266.611 | 1.06x |
+| 8,192 | Row interaction | 159.826 | 191.515 | 1.20x |
+| 8,192 | Column interaction | 85.719 | 72.898 | 0.85x |
+| 8,192 | ICL | 218.167 | 235.324 | 1.08x |
+| 8,192 | SwiGLU | 86.473 | 85.277 | 0.99x |
+| 16,384 | Cell embedding | 4.707 | 2.210 | 0.47x |
+| 16,384 | Row encoder | 527.856 | 580.772 | 1.10x |
+| 16,384 | Row interaction | 339.628 | 425.529 | 1.25x |
+| 16,384 | Column interaction | 175.966 | 150.566 | 0.86x |
+| 16,384 | ICL | 638.620 | 707.792 | 1.11x |
+| 16,384 | SwiGLU | 182.962 | 175.295 | 0.96x |
+| 32,768 | Cell embedding | 10.236 | 5.275 | 0.52x |
+| 32,768 | Row encoder | 1067.116 | 1171.765 | 1.10x |
+| 32,768 | Row interaction | 688.958 | 864.156 | 1.25x |
+| 32,768 | Column interaction | 352.818 | 297.331 | 0.84x |
+| 32,768 | ICL | 1950.903 | 2094.173 | 1.07x |
+| 32,768 | SwiGLU | 359.592 | 341.158 | 0.95x |
+| 65,536 | Cell embedding | 21.857 | 11.817 | 0.54x |
+| 65,536 | Row encoder | 2202.678 | 2373.620 | 1.08x |
+| 65,536 | Row interaction | 1444.845 | 1740.301 | 1.20x |
+| 65,536 | Column interaction | 703.591 | 611.315 | 0.87x |
+| 65,536 | ICL | 6566.262 | 6879.552 | 1.05x |
+| 65,536 | SwiGLU | 721.028 | 689.885 | 0.96x |
+| 98,304 | Cell embedding | 33.064 | 17.871 | 0.54x |
+| 98,304 | Row encoder | 3308.818 | 3594.293 | 1.09x |
+| 98,304 | Row interaction | 2169.081 | 2640.186 | 1.22x |
+| 98,304 | Column interaction | 1058.075 | 921.143 | 0.87x |
+| 98,304 | ICL | 14067.506 | 14400.350 | 1.02x |
+| 98,304 | SwiGLU | 1096.741 | 1057.728 | 0.96x |
 
 </details>
 
@@ -116,51 +127,60 @@ Latency is in seconds. Brackets show the interquartile range for repeated calls.
 
 | Total rows | Stage | Upstream (ms) | SDM (ms) | SDM ÷ upstream |
 |---:|---|---:|---:|---:|
-| 128 | Cell embedding | 0.213 | 0.149 | 0.70x |
-| 128 | Row encoder | 23.945 | 18.060 | 0.75x |
-| 128 | Row interaction | 5.002 | 4.630 | 0.93x |
-| 128 | Column interaction | 18.678 | 13.252 | 0.71x |
-| 128 | ICL | 7.445 | 8.212 | 1.10x |
-| 512 | Cell embedding | 1.138 | 0.402 | 0.35x |
-| 512 | Row encoder | 80.605 | 63.485 | 0.79x |
-| 512 | Row interaction | 31.103 | 27.766 | 0.89x |
-| 512 | Column interaction | 47.778 | 35.242 | 0.74x |
-| 512 | ICL | 12.627 | 13.300 | 1.05x |
-| 2,048 | Cell embedding | 4.643 | 2.076 | 0.45x |
-| 2,048 | Row encoder | 361.407 | 320.310 | 0.89x |
-| 2,048 | Row interaction | 165.460 | 160.567 | 0.97x |
-| 2,048 | Column interaction | 188.360 | 156.693 | 0.83x |
-| 2,048 | ICL | 36.602 | 38.502 | 1.05x |
-| 4,096 | Cell embedding | 10.165 | 5.034 | 0.50x |
-| 4,096 | Row encoder | 708.780 | 625.776 | 0.88x |
-| 4,096 | Row interaction | 330.784 | 318.130 | 0.96x |
-| 4,096 | Column interaction | 361.888 | 300.641 | 0.83x |
-| 4,096 | ICL | 81.160 | 83.355 | 1.03x |
-| 8,192 | Cell embedding | 21.777 | 11.372 | 0.52x |
-| 8,192 | Row encoder | 1407.891 | 1266.290 | 0.90x |
-| 8,192 | Row interaction | 668.712 | 653.667 | 0.98x |
-| 8,192 | Column interaction | 704.658 | 597.153 | 0.85x |
-| 8,192 | ICL | 219.285 | 239.745 | 1.09x |
-| 16,384 | Cell embedding | 44.153 | 22.237 | 0.50x |
-| 16,384 | Row encoder | 2810.461 | 2560.337 | 0.91x |
-| 16,384 | Row interaction | 1351.420 | 1326.284 | 0.98x |
-| 16,384 | Column interaction | 1388.658 | 1203.267 | 0.87x |
-| 16,384 | ICL | 644.426 | 716.596 | 1.11x |
-| 32,768 | Cell embedding | 89.740 | 45.064 | 0.50x |
-| 32,768 | Row encoder | 5718.371 | 5143.850 | 0.90x |
-| 32,768 | Row interaction | 2974.917 | 2659.099 | 0.89x |
-| 32,768 | Column interaction | 2600.628 | 2422.563 | 0.93x |
-| 32,768 | ICL | 1989.630 | 2139.751 | 1.08x |
-| 65,536 | Cell embedding | 175.629 | 94.311 | 0.54x |
-| 65,536 | Row encoder | 11454.735 | 10290.526 | 0.90x |
-| 65,536 | Row interaction | 5918.244 | 5319.155 | 0.90x |
-| 65,536 | Column interaction | 5215.263 | 4842.633 | 0.93x |
-| 65,536 | ICL | 6569.778 | 6969.119 | 1.06x |
-| 98,304 | Cell embedding | 3626.459 | 143.897 | 0.04x |
-| 98,304 | Row encoder | 78429.700 | 15363.817 | 0.20x |
-| 98,304 | Row interaction | 37667.423 | 7965.847 | 0.21x |
-| 98,304 | Column interaction | 35000.523 | 7202.717 | 0.21x |
-| 98,304 | ICL | 14721.840 | 14011.711 | 0.95x |
+| 128 | Cell embedding | 0.212 | 0.149 | 0.70x |
+| 128 | Row encoder | 23.752 | 18.079 | 0.76x |
+| 128 | Row interaction | 4.930 | 4.638 | 0.94x |
+| 128 | Column interaction | 18.560 | 13.263 | 0.71x |
+| 128 | ICL | 7.414 | 8.216 | 1.11x |
+| 128 | SwiGLU | 9.365 | 9.190 | 0.98x |
+| 512 | Cell embedding | 1.124 | 0.401 | 0.36x |
+| 512 | Row encoder | 80.815 | 63.585 | 0.79x |
+| 512 | Row interaction | 31.183 | 27.814 | 0.89x |
+| 512 | Column interaction | 47.910 | 35.294 | 0.74x |
+| 512 | ICL | 12.428 | 13.689 | 1.10x |
+| 512 | SwiGLU | 18.906 | 18.731 | 0.99x |
+| 2,048 | Cell embedding | 4.640 | 2.072 | 0.45x |
+| 2,048 | Row encoder | 361.191 | 320.087 | 0.89x |
+| 2,048 | Row interaction | 165.413 | 160.437 | 0.97x |
+| 2,048 | Column interaction | 188.185 | 156.597 | 0.83x |
+| 2,048 | ICL | 36.824 | 38.301 | 1.04x |
+| 2,048 | SwiGLU | 68.074 | 64.034 | 0.94x |
+| 4,096 | Cell embedding | 10.147 | 5.063 | 0.50x |
+| 4,096 | Row encoder | 709.016 | 626.003 | 0.88x |
+| 4,096 | Row interaction | 331.259 | 318.056 | 0.96x |
+| 4,096 | Column interaction | 361.712 | 300.886 | 0.83x |
+| 4,096 | ICL | 80.686 | 82.947 | 1.03x |
+| 4,096 | SwiGLU | 129.654 | 118.985 | 0.92x |
+| 8,192 | Cell embedding | 21.795 | 11.336 | 0.52x |
+| 8,192 | Row encoder | 1407.409 | 1265.772 | 0.90x |
+| 8,192 | Row interaction | 667.839 | 653.327 | 0.98x |
+| 8,192 | Column interaction | 705.076 | 597.000 | 0.85x |
+| 8,192 | ICL | 217.245 | 238.534 | 1.10x |
+| 8,192 | SwiGLU | 255.675 | 241.025 | 0.94x |
+| 16,384 | Cell embedding | 44.138 | 22.215 | 0.50x |
+| 16,384 | Row encoder | 2808.709 | 2557.048 | 0.91x |
+| 16,384 | Row interaction | 1349.872 | 1324.986 | 0.98x |
+| 16,384 | Column interaction | 1388.374 | 1201.301 | 0.87x |
+| 16,384 | ICL | 639.451 | 710.558 | 1.11x |
+| 16,384 | SwiGLU | 514.161 | 485.525 | 0.94x |
+| 32,768 | Cell embedding | 89.458 | 45.082 | 0.50x |
+| 32,768 | Row encoder | 5702.861 | 5128.534 | 0.90x |
+| 32,768 | Row interaction | 2964.954 | 2652.776 | 0.89x |
+| 32,768 | Column interaction | 2595.627 | 2413.568 | 0.93x |
+| 32,768 | ICL | 1955.889 | 2099.751 | 1.07x |
+| 32,768 | SwiGLU | 924.334 | 961.418 | 1.04x |
+| 65,536 | Cell embedding | 175.640 | 94.242 | 0.54x |
+| 65,536 | Row encoder | 11469.843 | 10279.988 | 0.90x |
+| 65,536 | Row interaction | 5926.674 | 5316.666 | 0.90x |
+| 65,536 | Column interaction | 5221.717 | 4834.651 | 0.93x |
+| 65,536 | ICL | 6635.354 | 6934.411 | 1.05x |
+| 65,536 | SwiGLU | 1850.984 | 1927.673 | 1.04x |
+| 98,304 | Cell embedding | 3645.926 | 144.546 | 0.04x |
+| 98,304 | Row encoder | 78653.387 | 15378.269 | 0.20x |
+| 98,304 | Row interaction | 37840.682 | 7968.026 | 0.21x |
+| 98,304 | Column interaction | 35029.741 | 7214.301 | 0.21x |
+| 98,304 | ICL | 14699.815 | 14173.343 | 0.96x |
+| 98,304 | SwiGLU | 13861.430 | 2906.992 | 0.21x |
 
 </details>
 

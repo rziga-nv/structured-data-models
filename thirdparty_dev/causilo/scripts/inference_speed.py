@@ -55,6 +55,7 @@ def _model(
         from causilo.v1_5.execution.runner import ModelRunner
         from causilo.v1_5.nn.column import ColumnLayer
         from causilo.v1_5.nn.embeddings import FeatureEmbedding
+        from causilo.v1_5.nn.layers.feedforward import FeedForward
         from causilo.v1_5.nn.row import RowLayer
 
         classifier = task == "classification"
@@ -107,6 +108,7 @@ def _model(
                 _frame(PredictionRunner.__call__),
                 _frame(RecomputeRunner._predict),
             ),
+            "swiglu": (_frame(FeedForward.forward),),
             "target_embedding": (
                 _frame(FeatureEmbedding.add_context_targets),
             ),
@@ -117,7 +119,7 @@ def _model(
     from sdm.models.causilov1_5.cell_embedding import CellEmbedding
     from sdm.models.causilov1_5.icl import ICLBlock
     from sdm.models.causilov1_5.row_embedding import RowEmbedding, RowLayer
-    from sdm.nn import InducedTransformerBlock
+    from sdm.nn import InducedTransformerBlock, SwiGLU
 
     model = CausiloV1_5(task=task, device="cuda", accept_license=True)
 
@@ -144,6 +146,7 @@ def _model(
         "row": (_frame(RowLayer.forward),),
         "column": (_frame(InducedTransformerBlock.forward),),
         "icl": (_frame(ICLBlock.forward),),
+        "swiglu": (_frame(SwiGLU.forward),),
     }
 
 
@@ -194,6 +197,8 @@ def _gpu_stages(
         )
 
     totals = dict.fromkeys(STAGES, 0.0)
+    if "swiglu" in frames:
+        totals["swiglu"] = 0.0
     for event in events:
         if event.get("cat") not in ("kernel", "gpu_memcpy", "gpu_memset"):
             continue
@@ -202,7 +207,7 @@ def _gpu_stages(
             raise RuntimeError(
                 "CUDA event has no launch correlation in the trace"
             )
-        for stage in STAGES:
+        for stage in totals:
             if inside(stage, launch) and not (
                 stage == "cell" and inside("target_embedding", launch)
             ):
@@ -217,6 +222,32 @@ def _gpu_stages(
     if nested > totals["encoder"] + 1e-6:
         raise RuntimeError("Row encoder stages are not nested correctly")
     return totals, counts
+
+
+def _profile_stages(
+    predict: Callable,
+    inputs: tuple[np.ndarray, np.ndarray, np.ndarray],
+    frames: dict[str, tuple[str, ...]],
+    profiles: int,
+) -> tuple[dict[str, list[float]], dict[str, int]]:
+    samples: dict[str, list[float]] = {}
+    counts = {}
+    with TemporaryDirectory(prefix="causilo-speed-") as temporary:
+        trace = Path(temporary) / "profile.json"
+        for _ in range(profiles):
+            with profile(
+                activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+                with_stack=True,
+            ) as profiler:
+                predict(*inputs)
+                torch.cuda.synchronize()
+            profiler.export_chrome_trace(str(trace))
+            events = json.loads(trace.read_bytes())["traceEvents"]
+            totals, counts = _gpu_stages(events, frames)
+            for stage, duration in totals.items():
+                samples.setdefault(stage, []).append(duration)
+            del events, profiler
+    return samples, counts
 
 
 def _collect(
@@ -246,22 +277,7 @@ def _collect(
     peak_allocated = torch.cuda.max_memory_allocated()
     peak_reserved = torch.cuda.max_memory_reserved()
 
-    samples = {stage: [] for stage in STAGES}
-    with TemporaryDirectory(prefix="causilo-speed-") as temporary:
-        trace = Path(temporary) / "profile.json"
-        for _ in range(profiles):
-            with profile(
-                activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
-                with_stack=True,
-            ) as profiler:
-                predict(*inputs)
-                torch.cuda.synchronize()
-            profiler.export_chrome_trace(str(trace))
-            events = json.loads(trace.read_bytes())["traceEvents"]
-            totals, counts = _gpu_stages(events, frames)
-            for stage, duration in totals.items():
-                samples[stage].append(duration)
-            del events, profiler
+    samples, counts = _profile_stages(predict, inputs, frames, profiles)
 
     return {
         "elapsed_ms": elapsed,

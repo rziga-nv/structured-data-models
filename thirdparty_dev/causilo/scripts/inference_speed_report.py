@@ -30,6 +30,7 @@ STAGES = {
     "row": "Row interaction",
     "column": "Column interaction",
     "icl": "ICL",
+    "swiglu": "SwiGLU",
 }
 COLORS = ("#1465a3", "#be501c")
 
@@ -319,6 +320,8 @@ def _render(raw: Path) -> None:
         "![SDM time divided by upstream time for every input size and stage](refs/inference_speed/cuda_latency_ratios.png)",
         "",
         "Ratios below 1x favor SDM. Colors saturate outside 0.25x to 4x, with the measured ratios printed in each cell. The row encoder includes cell embedding, row interaction, column interaction, and readout. ICL includes the prediction head.",
+        "",
+        "SwiGLU sums the feed-forward GPU time across row interaction, column interaction, and ICL. It includes the input and output projections, so the comparison reflects both kernel fusion and projection precision. The parent stages also include this work.",
         "",
     ]
     if replay_cases:
