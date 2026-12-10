@@ -24,6 +24,7 @@ from sdm.models.tabfm import TabFM
 from sdm.models.causilov1_5 import CausiloV1_5
 from sdm.models.kumo import (
     KumoTabular,
+    KumoLabsTLP,
     KumoRelational,
     KumoForecast,
     KumoAnomaly,
@@ -42,6 +43,7 @@ __all__ = [
     "TabFM",
     "CausiloV1_5",
     "KumoTabular",
+    "KumoLabsTLP",
     "KumoRelational",
     "KumoForecast",
     "KumoAnomaly",

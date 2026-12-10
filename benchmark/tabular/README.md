@@ -1,6 +1,6 @@
 # Tabular Benchmarks
 
-This directory contains benchmarks of `structured-data-models` on TabArena/BeyondArena, [ScoringBench](scoringbench/), and [TALENT](talent/).
+This directory contains benchmarks of `structured-data-models` on TabArena/BeyondArena, [ScoringBench](scoringbench/), [TALENT](talent/), and [TLP](tlp/).
 
 ## TabArena and BeyondArena setup
 
@@ -51,6 +51,10 @@ python -m benchmark.tabular.tabarena.main \
 ```
 
 You can also pass `--attention-backend fp8` for FP8 attention or `--attention-backend sage` for SageAttention2++-style INT8 attention on datasets large enough to benefit.
+
+Pass `--compile` to run predictions compiled with `torch.compile` (also for BeyondArena).
+TabArena's untimed warm-up compiles them on synthetic data, so that nothing compiles during timed fits and predictions; the run fails if something does.
+`TabICLv2` runs more than 10 classes uncompiled.
 
 ### Fine-tuning
 
