@@ -1,0 +1,20 @@
+﻿ShuffleCategories
+=================
+
+.. currentmodule:: sdm.processing.categorical
+
+.. autoclass:: ShuffleCategories
+   :members:
+   :show-inheritance:
+   :exclude-members: handles_stypes, requires_fit
+
+
+Capabilities
+------------
+
+.. list-table::
+
+   * - **Handled Semantic Types**
+     - ``categorical``
+   * - **Requires Fitting**
+     - ✅

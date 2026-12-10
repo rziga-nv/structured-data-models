@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="green" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>sdm.models - Structured Data Models</title><link rel="shortcut icon" href="../_static/nvidia.svg"/><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Model" href="generated/sdm.models.Model.html" /><link rel="prev" title="WarpTargetTails" href="generated/sdm.prior.tabular.transform.WarpTargetTails.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=29e2959f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="sdm.models"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      <img class="light-logo" src="../_static/nvidia.svg" alt="Structured Data Models" height="28" loading="lazy" />
+      <img class="dark-logo" src="../_static/nvidia.svg" alt="Structured Data Models" height="28" loading="lazy" />
+      <strong>Structured Data Models</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/NVIDIA/structured-data-models" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tensor.html">Table Semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../icl.html">In-Context Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forecasting.html">Time Series Forecasting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing.html">Data Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nanotabicl.html">NanoTabICL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../finetuning.html">Fine-Tuning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../explain.html">Explainability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nim.html">NIM Inference</a></li>
+</ul>
+<p class="caption" role="heading" aria-level="3"><span class="caption-text">API</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="sdm.html">sdm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.Stype.html">Stype</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.infer_stypes.html">infer_stypes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.Task.html">Task</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tensor.html">sdm.tensor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.VarLenTensor.html">VarLenTensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.StringTensor.html">StringTensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.NullableTensor.html">NullableTensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.CategoricalTensor.html">CategoricalTensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.ColumnarTensor.html">ColumnarTensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.tensor.TableTensor.html">TableTensor</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="relational.html">sdm.relational</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.relational.Relationship.html">Relationship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.relational.RelationalData.html">RelationalData</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.relational.TaskLink.html">TaskLink</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.relational.RelatedTables.html">RelatedTables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.relational.RelationalSampler.html">RelationalSampler</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">sdm.processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.base.Processor.html">Processor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.base.InvertibleMixin.html">InvertibleMixin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.ensemble.EnsembleProcessor.html">EnsembleProcessor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.ensemble.EnsembleInvertibleMixin.html">EnsembleInvertibleMixin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.target.TargetAwareEnsembleProcessor.html">TargetAwareEnsembleProcessor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.series.SeriesEnsembleProcessor.html">SeriesEnsembleProcessor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.recipe.Recipe.html">Recipe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.Identity.html">Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.Callable.html">Callable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.Sequential.html">Sequential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.DropStypes.html">DropStypes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.StypeDispatch.html">StypeDispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.TaskDispatch.html">TaskDispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.TableDispatch.html">TableDispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.EnsembleProcessorAdapter.html">EnsembleProcessorAdapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.Choice.html">Choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.ToNumerical.html">ToNumerical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.ShuffleColumns.html">ShuffleColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.common.SelectColumns.html">SelectColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Cast.html">Cast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Clip.html">Clip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.ClipQuantiles.html">ClipQuantiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.ClipSigma.html">ClipSigma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.ImputeMean.html">ImputeMean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.ImputeConstant.html">ImputeConstant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.PowerTransform.html">PowerTransform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.QuantileTransform.html">QuantileTransform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.RankGaussian.html">RankGaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Standardize.html">Standardize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.RobustScale.html">RobustScale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.MinMaxScale.html">MinMaxScale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.FlipSign.html">FlipSign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Asinh.html">Asinh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.DropConstantColumns.html">DropConstantColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.PCA.html">PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.RandomProjection.html">RandomProjection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Detrend.html">Detrend</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.numerical.Interpolate.html">Interpolate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.AlignCategories.html">AlignCategories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.ShuffleCategories.html">ShuffleCategories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.ImputeMode.html">ImputeMode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.ToOneHot.html">ToOneHot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.AddCategoryCounts.html">AddCategoryCounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.categorical.DropHighCardinalityColumns.html">DropHighCardinalityColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.text.TFIDF.html">TFIDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.text.SentenceTransformer.html">SentenceTransformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.text.TILE.html">TILE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.datetime.AddCalendarFields.html">AddCalendarFields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.output.AverageEstimators.html">AverageEstimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.output.Softmax.html">Softmax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.output.SortQuantiles.html">SortQuantiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.processing.output.ClipNonnegative.html">ClipNonnegative</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nn.html">sdm.nn</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.RotaryEmbedding.html">RotaryEmbedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.SinusoidalEmbedding.html">SinusoidalEmbedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.ResidualMLP.html">ResidualMLP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.SwiGLU.html">SwiGLU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.SoftplusScale.html">SoftplusScale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.RMSNorm.html">RMSNorm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.RevIN.html">RevIN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.QueryScaling.html">QueryScaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.QASSMax.html">QASSMax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.LogScale.html">LogScale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.GatedLogScale.html">GatedLogScale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.SDPA.html">SDPA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.Attention.html">Attention</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.TransformerBlock.html">TransformerBlock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.nn.InducedTransformerBlock.html">InducedTransformerBlock</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="prior.html">sdm.prior</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.SCMPrior.html">SCMPrior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.HP.html">HP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.Constant.html">Constant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.Uniform.html">Uniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.UniformInt.html">UniformInt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.LogUniform.html">LogUniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.LogUniformInt.html">LogUniformInt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.Choice.html">Choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.CorrelatedContext.html">CorrelatedContext</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.Correlated.html">Correlated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.Schema.html">Schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.SchemaSampler.html">SchemaSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.DAG.html">DAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.DAGSampler.html">DAGSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomCauchyDAGSampler.html">RandomCauchyDAGSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureDAGSampler.html">MixtureDAGSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RootSampler.html">RootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.NormalRootSampler.html">NormalRootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.UniformRootSampler.html">UniformRootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.BallRootSampler.html">BallRootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.CorrelatedRootSampler.html">CorrelatedRootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureRootSampler.html">MixtureRootSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.Activation.html">Activation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.CallableActivation.html">CallableActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.StandardizedActivation.html">StandardizedActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.ReLUPowActivation.html">ReLUPowActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.SignPowActivation.html">SignPowActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.InversePowActivation.html">InversePowActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.IntegerPowActivation.html">IntegerPowActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureActivation.html">MixtureActivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.identity.html">identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.heaviside.html">heaviside</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.gaussian.html">gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.unit_indicator.html">unit_indicator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.softmax.html">softmax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.one_hot_argmax.html">one_hot_argmax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.argsort.html">argsort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.log_abs.html">log_abs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.rank.html">rank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.modulo.html">modulo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomFunction.html">RandomFunction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomLinear.html">RandomLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomQuadratic.html">RandomQuadratic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomNN.html">RandomNN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomDiscretization.html">RandomDiscretization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomTree.html">RandomTree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomEMAssignment.html">RandomEMAssignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomGP.html">RandomGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.RandomProduct.html">RandomProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureFunction.html">MixtureFunction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.ParentMerger.html">ParentMerger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.ConcatParentMerger.html">ConcatParentMerger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.ReduceParentMerger.html">ReduceParentMerger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureParentMerger.html">MixtureParentMerger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MatrixSampler.html">MatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.GaussianMatrixSampler.html">GaussianMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.PowerLawMatrixSampler.html">PowerLawMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.SingularValuesMatrixSampler.html">SingularValuesMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.KernelMatrixSampler.html">KernelMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.ActivationMatrixSampler.html">ActivationMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureMatrixSampler.html">MixtureMatrixSampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.NumericalConverter.html">NumericalConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.CategoricalConverter.html">CategoricalConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.IdentityConverter.html">IdentityConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.NearestNeighborConverter.html">NearestNeighborConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.KumaraswamyNumericalConverter.html">KumaraswamyNumericalConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.DistributionalMixtureConverter.html">DistributionalMixtureConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.SoftmaxCategoricalConverter.html">SoftmaxCategoricalConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.MixtureConverter.html">MixtureConverter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.should_drop.html">should_drop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.PriorTransform.html">PriorTransform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.Identity.html">Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.Choice.html">Choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.RejectNonfinite.html">RejectNonfinite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.Coarsen.html">Coarsen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.CorrelateColumns.html">CorrelateColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskBlock.html">MaskBlock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskByTarget.html">MaskByTarget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskCategorical.html">MaskCategorical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskCensoring.html">MaskCensoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskLatent.html">MaskLatent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskNearEmpty.html">MaskNearEmpty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskRandom.html">MaskRandom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskRows.html">MaskRows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.MaskStructured.html">MaskStructured</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.RecodeHighCardinality.html">RecodeHighCardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.Relabel.html">Relabel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.ScaleFeatures.html">ScaleFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.ScaleTarget.html">ScaleTarget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.ShuffleClasses.html">ShuffleClasses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.ShuffleColumns.html">ShuffleColumns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.prior.tabular.transform.WarpTargetTails.html">WarpTargetTails</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">sdm.models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.Model.html">Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.ICLModel.html">ICLModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.CompilationConfig.html">CompilationConfig</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.Callback.html">Callback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.ECOC.html">ECOC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.TabICLv2.html">TabICLv2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.TabFM.html">TabFM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.KumoTabular.html">KumoTabular</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.KumoLabsTLP.html">KumoLabsTLP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.KumoRelational.html">KumoRelational</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.KumoForecast.html">KumoForecast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.KumoAnomaly.html">KumoAnomaly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.Chronos2.html">Chronos2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.models.TimesFM3.html">TimesFM3</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="explain.html">sdm.explain</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.SaliencyExplainer.html">SaliencyExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.ShapleyExplainer.html">ShapleyExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.RecontextualizedShapleyExplainer.html">RecontextualizedShapleyExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.ICEExplainer.html">ICEExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.PartialDependenceExplainer.html">PartialDependenceExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.PermutationExplainer.html">PermutationExplainer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.explain.LOCOExplainer.html">LOCOExplainer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">sdm.evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.evaluation.to_class_indices.html">to_class_indices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/sdm.evaluation.to_binary_class.html">to_binary_class</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#model-api">Model API</a></li>
+<li><a class="reference internal" href="#models">Models</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">Structured Data Models</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">sdm.models</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="sdm-models">
+<h1>sdm.models<a class="headerlink" href="#sdm-models" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 19.7%" />
+<col style="width: 17.1%" />
+<col style="width: 19.7%" />
+<col style="width: 17.1%" />
+<col style="width: 26.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Release Date</p></th>
+<th class="head"><p>Parameter Count</p></th>
+<th class="head"><p>Code License</p></th>
+<th class="head"><p>Weights License</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.TabICLv2.html#sdm.models.TabICLv2" title="sdm.models.TabICLv2"><code class="xref py py-class docutils literal notranslate"><span class="pre">TabICLv2</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2602.11139"><img alt="Paper for TabICLv2" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/soda-inria/tabicl"><img alt="Source for TabICLv2" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-02-12</p></td>
+<td><p>27.55M-28.54M</p></td>
+<td><p><a class="reference external" href="https://github.com/soda-inria/tabicl/blob/main/LICENSE">BSD-3-Clause</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/jingang/TabICL">BSD-3-Clause</a></p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.TabFM.html#sdm.models.TabFM" title="sdm.models.TabFM"><code class="xref py py-class docutils literal notranslate"><span class="pre">TabFM</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2609.37959"><img alt="Paper for TabFM" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/google-research/tabfm"><img alt="Source for TabFM" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-06-30</p></td>
+<td><p>1.64B-1.65B</p></td>
+<td><p><a class="reference external" href="https://github.com/google-research/tabfm/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/google/tabfm-1.0.0-pytorch/blob/main/LICENSE">TabFM Non-Commercial v1.0</a></p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.KumoTabular.html#sdm.models.KumoTabular" title="sdm.models.KumoTabular"><code class="xref py py-class docutils literal notranslate"><span class="pre">KumoTabular</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2611.23001"><img alt="Paper for KumoTabular" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/NVIDIA/structured-data-models/tree/main/sdm/models/kumo/tabular"><img alt="Source for KumoTabular" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-09-28</p></td>
+<td><p>27.46M-215.68M</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/nvidia/Kumo-Tabular/blob/main/LICENSE">OpenMDW-1.1</a></p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.KumoLabsTLP.html#sdm.models.KumoLabsTLP" title="sdm.models.KumoLabsTLP"><code class="xref py py-class docutils literal notranslate"><span class="pre">KumoLabsTLP</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2612.11190"><img alt="Paper for KumoLabsTLP" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/NVIDIA/structured-data-models/tree/main/sdm/models/kumo/tlp"><img alt="Source for KumoLabsTLP" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-12-07</p></td>
+<td><p>4.21B</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor/blob/main/LICENSE">OpenMDW-1.1</a></p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.KumoRelational.html#sdm.models.KumoRelational" title="sdm.models.KumoRelational"><code class="xref py py-class docutils literal notranslate"><span class="pre">KumoRelational</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2604.12596"><img alt="Paper for KumoRelational" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/NVIDIA/structured-data-models/tree/main/sdm/models/kumo/relational"><img alt="Source for KumoRelational" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-04-14</p></td>
+<td><p>29.93M-30.94M</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/nvidia/Kumo-Relational/blob/main/LICENSE">OpenMDW-1.1, with BSD-3-Clause notice</a></p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.KumoForecast.html#sdm.models.KumoForecast" title="sdm.models.KumoForecast"><code class="xref py py-class docutils literal notranslate"><span class="pre">KumoForecast</span></code></a></div>
+<div class="line"><a class="reference external" href="https://ieeexplore.ieee.org/abstract/document/11402442"><img alt="Paper for KumoForecast" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/NVIDIA/Kumo-TS"><img alt="Source for KumoForecast" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-04-07 to 2026-11-10</p></td>
+<td><p>313.06M-317.26M</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/nvidia/Kumo-Forecast">Apache-2.0</a></p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.KumoAnomaly.html#sdm.models.KumoAnomaly" title="sdm.models.KumoAnomaly"><code class="xref py py-class docutils literal notranslate"><span class="pre">KumoAnomaly</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2610.12754"><img alt="Paper for KumoAnomaly" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/NVIDIA/Kumo-TS"><img alt="Source for KumoAnomaly" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-06-29</p></td>
+<td><p>2.44M</p></td>
+<td><p><a class="reference external" href="https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/nvidia/Kumo-Anomaly">Apache-2.0</a></p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.Chronos2.html#sdm.models.Chronos2" title="sdm.models.Chronos2"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chronos2</span></code></a></div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2510.15821"><img alt="Paper for Chronos2" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/amazon-science/chronos-forecasting"><img alt="Source for Chronos2" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2025-10-17</p></td>
+<td><p>119.48M</p></td>
+<td><p><a class="reference external" href="https://github.com/amazon-science/chronos-forecasting/blob/main/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/amazon/chronos-2">Apache-2.0</a></p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><a class="reference internal" href="generated/sdm.models.TimesFM3.html#sdm.models.TimesFM3" title="sdm.models.TimesFM3"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimesFM3</span></code></a></div>
+<div class="line"><a class="reference external" href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/"><img alt="Paper for TimesFM3" src="https://cdn.simpleicons.org/arxiv" style="width: 16px; height: 16px;" /></a> <a class="reference external" href="https://github.com/google-research/timesfm"><img alt="Source for TimesFM3" src="https://cdn.simpleicons.org/github/808080" style="width: 16px; height: 16px;" /></a></div>
+</div>
+</td>
+<td><p>2026-08-31</p></td>
+<td><p>330.71M</p></td>
+<td><p><a class="reference external" href="https://github.com/google-research/timesfm/blob/master/LICENSE">Apache-2.0</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/google/timesfm-3.0-pytorch/blob/main/LICENSE">TimesFM Non-Commercial v1.0</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="model-api">
+<h2>Model API<a class="headerlink" href="#model-api" title="Link to this heading">#</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.Model.html#sdm.models.Model" title="sdm.models.Model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Model</span></code></a></p></td>
+<td><p>Base model for foundation models on structured data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.ICLModel.html#sdm.models.ICLModel" title="sdm.models.ICLModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ICLModel</span></code></a></p></td>
+<td><p>Base model for in-context foundation models on structured data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.CompilationConfig.html#sdm.models.CompilationConfig" title="sdm.models.CompilationConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CompilationConfig</span></code></a></p></td>
+<td><p>The settings to compile an <a class="reference internal" href="generated/sdm.models.ICLModel.html#sdm.models.ICLModel" title="sdm.models.ICLModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICLModel</span></code></a> with.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.Callback.html#sdm.models.Callback" title="sdm.models.Callback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callback</span></code></a></p></td>
+<td><p>Base class for callbacks attached to a model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.ECOC.html#sdm.models.ECOC" title="sdm.models.ECOC"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ECOC</span></code></a></p></td>
+<td><p>Extend a classifier with <a class="reference external" href="https://arxiv.org/abs/cs/9501101">error-correcting output codes</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="models">
+<h2>Models<a class="headerlink" href="#models" title="Link to this heading">#</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.TabICLv2.html#sdm.models.TabICLv2" title="sdm.models.TabICLv2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TabICLv2</span></code></a></p></td>
+<td><p>The tabular foundation model from the <a class="reference external" href="https://arxiv.org/abs/2602.11139">&quot;TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.TabFM.html#sdm.models.TabFM" title="sdm.models.TabFM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TabFM</span></code></a></p></td>
+<td><p>The tabular foundation model from the <a class="reference external" href="https://arxiv.org/abs/2609.37959">&quot;TabFM: A Zero-Shot Foundation Model for Tabular Data&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.KumoTabular.html#sdm.models.KumoTabular" title="sdm.models.KumoTabular"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KumoTabular</span></code></a></p></td>
+<td><p>The tabular foundation model from the <a class="reference external" href="https://arxiv.org/abs/2611.23001">&quot;NVIDIA Kumo Tabular: Pushing the Accuracy-Efficiency Frontier for Tabular Prediction&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.KumoLabsTLP.html#sdm.models.KumoLabsTLP" title="sdm.models.KumoLabsTLP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KumoLabsTLP</span></code></a></p></td>
+<td><p>The tabular-language foundation model from the <a class="reference external" href="https://arxiv.org/abs/2612.11190">&quot;Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.KumoRelational.html#sdm.models.KumoRelational" title="sdm.models.KumoRelational"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KumoRelational</span></code></a></p></td>
+<td><p>An adapted version of the relational foundation model from the <a class="reference external" href="https://arxiv.org/abs/2604.12596">&quot;KumoRFM-2: Scaling Foundation Models for Relational Learning&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.KumoForecast.html#sdm.models.KumoForecast" title="sdm.models.KumoForecast"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KumoForecast</span></code></a></p></td>
+<td><p>The time series forecasting foundation model from the <a class="reference external" href="https://ieeexplore.ieee.org/abstract/document/11402442">&quot;Memory-Augmented Forecasting: Scalability and Generalization Across Temporal Domains&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.KumoAnomaly.html#sdm.models.KumoAnomaly" title="sdm.models.KumoAnomaly"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KumoAnomaly</span></code></a></p></td>
+<td><p>The time series anomaly detection foundation model from the <a class="reference external" href="https://arxiv.org/abs/2610.12754">&quot;NV-Tesseract-AD: Curriculum-Enhanced Conditional Diffusion for Multivariate Time-Series Anomaly Detection&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/sdm.models.Chronos2.html#sdm.models.Chronos2" title="sdm.models.Chronos2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Chronos2</span></code></a></p></td>
+<td><p>The time series forecasting foundation model from the <a class="reference external" href="https://arxiv.org/abs/2510.15821">&quot;Chronos-2: From Univariate to Universal Forecasting&quot;</a> paper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/sdm.models.TimesFM3.html#sdm.models.TimesFM3" title="sdm.models.TimesFM3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimesFM3</span></code></a></p></td>
+<td><p>The time series forecasting foundation model from <a class="reference external" href="https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting">&quot;TimesFM-3: A Zero-shot Foundation Model for Multivariate Forecasting&quot;</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="generated/sdm.prior.tabular.transform.WarpTargetTails.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">WarpTargetTails</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="generated/sdm.models.Model.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Model</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+
+      <script src="../_static/documentation_options.js?v=8f8e007e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=ccdb6887"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

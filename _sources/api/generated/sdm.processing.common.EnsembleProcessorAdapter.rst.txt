@@ -1,0 +1,20 @@
+﻿EnsembleProcessorAdapter
+========================
+
+.. currentmodule:: sdm.processing.common
+
+.. autoclass:: EnsembleProcessorAdapter
+   :members:
+   :show-inheritance:
+   :exclude-members: handles_stypes, requires_fit
+
+
+Capabilities
+------------
+
+.. list-table::
+
+   * - **Handled Semantic Types**
+     - instance-specific
+   * - **Requires Fitting**
+     - instance-specific

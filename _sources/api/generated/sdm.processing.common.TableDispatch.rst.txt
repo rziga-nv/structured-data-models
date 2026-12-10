@@ -1,0 +1,20 @@
+﻿TableDispatch
+=============
+
+.. currentmodule:: sdm.processing.common
+
+.. autoclass:: TableDispatch
+   :members:
+   :show-inheritance:
+   :exclude-members: handles_stypes, requires_fit
+
+
+Capabilities
+------------
+
+.. list-table::
+
+   * - **Handled Semantic Types**
+     - instance-specific
+   * - **Requires Fitting**
+     - instance-specific

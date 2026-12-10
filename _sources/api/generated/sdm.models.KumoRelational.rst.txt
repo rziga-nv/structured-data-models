@@ -1,0 +1,138 @@
+﻿KumoRelational
+==============
+
+.. currentmodule:: sdm.models
+
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - Release Date
+     - Parameter Count
+     - Code License
+     - Weights License
+   * - 2026-04-14
+     - 29.93M-30.94M
+     - `Apache-2.0 <https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE>`__
+     - `OpenMDW-1.1, with BSD-3-Clause notice <https://huggingface.co/nvidia/Kumo-Relational/blob/main/LICENSE>`__
+
+.. autoclass:: KumoRelational
+   :members:
+   :show-inheritance:
+   :exclude-members: supported_feature_stypes, supported_target_stypes, supported_tasks, supports_multi_target, supports_context_only_columns, supports_related_tables, default_recipe, paper, source, release_date, parameter_count, code_license, weights_license, metadata
+
+Capabilities
+------------
+
+.. list-table::
+
+   * - **Supported Input Semantic Types**
+     - ``datetime``, ``numerical``
+
+   * - **Supported Target Semantic Types**
+     - ``categorical``, ``numerical``
+
+
+   * - **Supported Prediction Tasks**
+     - ``classification``, ``regression``
+
+
+   * - **Multi-Target Support**
+     - ❌
+
+
+   * - **Context-only Column Support**
+     - ❌
+
+
+   * - **Related Table Support**
+     - ✅
+
+
+
+Model Details
+-------------
+
+.. list-table::
+
+
+   * - **Classification Output**
+     - Class probabilities; hierarchical classification for more than 10 classes
+
+   * - **Regression Output**
+     - 999 quantiles named ``"q001"`` through ``"q999"``
+
+   * - **Missing Values**
+     - Mean imputation in the default recipe
+
+   * - **Pretraining Scope**
+     - Up to 10,000 examples
+
+
+
+Default Recipe
+--------------
+
+
+
+
+.. code-block:: python
+
+   Recipe(
+     features=Sequential(
+       TableDispatch(
+         related=StypeDispatch(
+           datetime=AddCalendarFields(
+             fields=[
+               'minute',
+               'hour',
+               'weekday',
+               'day_of_month',
+               'month',
+             ],
+             encoding='raw',
+           ),
+         ),
+       ),
+       StypeDispatch(
+         categorical=Sequential(
+           AlignCategories(sort_by='value'),
+           ToNumerical(),
+         ),
+       ),
+       StypeDispatch(
+         numerical=Sequential(
+           ImputeMean(),
+           DropConstantColumns(),
+           Standardize(eps=1e-06),
+           Clip(-100.0, 100.0),
+           Choice(
+             Identity(),
+             PowerTransform(),
+             method='round_robin',
+           ),
+           ClipSigma(threshold=4.0, method='log'),
+           ShuffleColumns(method='latin'),
+         ),
+       ),
+     ),
+     target=Sequential(
+       StypeDispatch(
+         numerical=Standardize(),
+         categorical=Sequential(
+           AlignCategories(sort_by='value'),
+           ShuffleCategories(method='shift'),
+         ),
+       ),
+     ),
+     output=Sequential(
+       TaskDispatch(
+         regression=SortQuantiles(),
+       ),
+       AverageEstimators(),
+       TaskDispatch(
+         classification=Softmax(temperature=0.9),
+       ),
+     ),
+   )

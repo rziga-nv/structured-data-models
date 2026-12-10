@@ -1,0 +1,154 @@
+﻿KumoTabular
+===========
+
+.. currentmodule:: sdm.models
+
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - Release Date
+     - Parameter Count
+     - Code License
+     - Weights License
+   * - 2026-09-28
+     - 27.46M-215.68M
+     - `Apache-2.0 <https://github.com/NVIDIA/structured-data-models/blob/main/LICENSE>`__
+     - `OpenMDW-1.1 <https://huggingface.co/nvidia/Kumo-Tabular/blob/main/LICENSE>`__
+
+.. autoclass:: KumoTabular
+   :members:
+   :show-inheritance:
+   :exclude-members: supported_feature_stypes, supported_target_stypes, supported_tasks, supports_multi_target, supports_context_only_columns, supports_related_tables, default_recipe, paper, source, release_date, parameter_count, code_license, weights_license, metadata
+
+Capabilities
+------------
+
+.. list-table::
+
+   * - **Supported Input Semantic Types**
+     - ``numerical``
+
+   * - **Supported Target Semantic Types**
+     - ``categorical``, ``numerical``
+
+
+   * - **Supported Prediction Tasks**
+     - ``classification``, ``regression``
+
+
+   * - **Multi-Target Support**
+     - ❌
+
+
+   * - **Context-only Column Support**
+     - ❌
+
+
+   * - **Related Table Support**
+     - ❌
+
+
+
+Model Details
+-------------
+
+.. list-table::
+
+
+   * - **Classification Output**
+     - Class probabilities; ECOC for more than 10 classes
+
+   * - **Regression Output**
+     - 999 quantiles named ``"q001"`` through ``"q999"``
+
+   * - **Missing Values**
+     - Handled natively
+
+   * - **Pretraining Scope**
+     - Up to 60,000 rows and 100 columns
+
+
+
+Default Recipe
+--------------
+
+
+.. warning::
+    Each estimator uses at most 500 columns. For wide tables, some
+    columns may remain unused across the ensemble.
+    Use at least ``ceil(num_columns / 500)`` estimators to make full
+    coverage possible.
+
+.. code-block:: python
+
+   Recipe(
+     features=Sequential(
+       StypeDispatch(
+         numerical=Sequential(
+           Cast(torch.float64),
+           DropConstantColumns(),
+           Standardize(eps=1e-06),
+           Clip(-100.0, 100.0),
+           Choice(
+             Identity(),
+             PowerTransform(),
+             Sequential(
+               RobustScale(quantile_range=(25.0, 75.0)),
+               Clip(-3.0, 3.0, method='saturate'),
+             ),
+             RankGaussian(max_knots=8192),
+             method='round_robin',
+           ),
+           ClipSigma(threshold=4.0, method='log'),
+           FlipSign(probability=0.5),
+         ),
+         categorical=Sequential(
+           AlignCategories(sort_by='value'),
+           AddCategoryCounts(min_cardinality=50),
+           ToNumerical(),
+           Cast(torch.float64),
+           DropConstantColumns(),
+           Standardize(eps=1e-06),
+           Clip(-100.0, 100.0),
+           Choice(
+             Identity(),
+             PowerTransform(),
+             Sequential(
+               RobustScale(quantile_range=(25.0, 75.0)),
+               Clip(-3.0, 3.0, method='saturate'),
+             ),
+             RankGaussian(max_knots=8192),
+             method='round_robin',
+           ),
+           ClipSigma(threshold=4.0, method='log'),
+         ),
+       ),
+       ShuffleColumns(method='latin'),
+       SelectColumns(max_columns=500),
+       Cast(torch.float32),
+     ),
+     target=Sequential(
+       StypeDispatch(
+         numerical=Sequential(
+           Standardize(),
+           FlipSign(probability=0.5),
+         ),
+         categorical=Sequential(
+           AlignCategories(sort_by='value'),
+           ShuffleCategories(method='shift'),
+         ),
+       ),
+     ),
+     output=TaskDispatch(
+       classification=Sequential(
+         AverageEstimators(),
+         Softmax(),
+       ),
+       regression=Sequential(
+         SortQuantiles(),
+         AverageEstimators(trim_fraction=0.2),
+       ),
+     ),
+   )

@@ -1,0 +1,10 @@
+﻿ICLModel
+========
+
+.. currentmodule:: sdm.models
+
+.. autoclass:: ICLModel
+   :members:
+   :show-inheritance:
+   :inherited-members: Module
+   :member-order: groupwise

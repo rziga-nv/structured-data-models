@@ -1,0 +1,9 @@
+﻿ShapleyExplainer
+================
+
+.. currentmodule:: sdm.explain
+
+.. autoclass:: ShapleyExplainer
+   :members:
+   :show-inheritance:
+   :special-members: __call__
