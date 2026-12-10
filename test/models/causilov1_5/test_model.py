@@ -3,6 +3,7 @@
 
 import functools
 import math
+import pickle
 from typing import Literal, cast
 
 import pytest
@@ -344,6 +345,26 @@ def test_forward(
     assert model._cache.size() > 0
     assert model.predict(x_query).allclose(out, atol=1e-4, rtol=1e-4)
     model.clear()
+
+
+@pytest.mark.usefixtures("tiny_core")
+def test_fitted_model_pickle_round_trip(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model = CausiloV1_5(task="classification", pretrained=False)
+    # Pickle resolves the core class by its module-level name.
+    monkeypatch.setattr(causilo_module, "_CausiloV1_5", _CausiloV1_5)
+    x_context = torch.tensor([[1.0], [2.0], [4.0]])
+    y_context = torch.tensor([[7], [20], [7]])
+    x_query = torch.tensor([[2.5], [3.5]])
+    model.fit(x_context, y_context, num_estimators=2)
+    expected = model.predict(x_query)
+
+    restored = pickle.loads(pickle.dumps(model))
+
+    actual = restored.predict(x_query)
+    assert actual.columns == expected.columns
+    torch.testing.assert_close(actual.numerical, expected.numerical)
 
 
 @pytest.mark.usefixtures("tiny_core")

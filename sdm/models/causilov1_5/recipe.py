@@ -16,6 +16,10 @@ def _view_order(num_estimators: int) -> tuple[int, ...]:
     return (0,) * base + (1,) * robust + (2,) * (other - robust)
 
 
+def _identity_first(num_estimators: int) -> tuple[int, ...]:
+    return (0,) + (1,) * (num_estimators - 1)
+
+
 def default_recipe() -> sp.Recipe:  # noqa: D103
     return sp.Recipe(
         features=[
@@ -43,7 +47,7 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
             sp.Choice(
                 sp.Identity(),
                 sp.FlipSign(),
-                method=lambda count: (0,) + (1,) * (count - 1),
+                method=_identity_first,
             ),
         ],
         target=sp.StypeDispatch(
@@ -53,7 +57,7 @@ def default_recipe() -> sp.Recipe:  # noqa: D103
                 sp.Choice(
                     sp.Identity(),
                     sp.ShuffleCategories(method="shift"),
-                    method=lambda count: (0,) + (1,) * (count - 1),
+                    method=_identity_first,
                 ),
             ],
             numerical=[
