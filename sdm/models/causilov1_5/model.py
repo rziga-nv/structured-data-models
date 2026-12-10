@@ -37,6 +37,11 @@ from sdm.models.causilov1_5.recipe import default_recipe
 from sdm.models.causilov1_5.row_embedding import RowEmbedding
 
 _QUANTILE_COLUMNS = tuple(f"q{i:03d}" for i in range(1, 1000))
+_WEIGHTS_REVISION = "4ca2275bae85014a19422e8c18fcf8f24c5c14e1"
+_WEIGHTS_LICENSE_URL = (
+    "https://huggingface.co/nums-ai/causilo-1.5/blob/"
+    f"{_WEIGHTS_REVISION}/LICENSE"
+)
 
 
 class CausiloV1_5(ICLModel):
@@ -52,15 +57,14 @@ class CausiloV1_5(ICLModel):
     transformer then predicts each query row from the labeled context rows,
     giving logits for up to 10 classes or 999 regression quantiles.
 
-    Ported from `Causilo <https://github.com/nums-ai/causilo>`__ at commit
-    ``9507adc`` (v1.5.1), with weights from
-    `nums-ai/causilo-1.5 <https://huggingface.co/nums-ai/causilo-1.5>`__ at
-    revision ``4ca2275``.
+    Ported from `Causilo v1.5.1 (9507adc) <https://github.com/nums-ai/causilo/
+    tree/9507adc1a700b8f39a80355f7e18be3eb232b85c>`__, with weights from
+    `nums-ai/causilo-1.5 (4ca2275) <https://huggingface.co/nums-ai/causilo-1.5/
+    tree/4ca2275bae85014a19422e8c18fcf8f24c5c14e1>`__.
 
     .. note::
         :class:`CausiloV1_5` model weights are distributed under the
-        `Nums AI Model License <https://huggingface.co/nums-ai/causilo-1.5/
-        blob/main/LICENSE>`__.
+        `Nums AI Model License`_.
         Before downloading pretrained weights, users must accept the license
         either interactively when prompted or explicitly via
         ``accept_license=True``.
@@ -69,10 +73,12 @@ class CausiloV1_5(ICLModel):
         task: The tasks to initialize. If ``None``, all tasks supported by this
             model are initialized.
         pretrained: Whether to load the pretrained checkpoints.
-        accept_license: Whether to accept the `Nums AI Model License
-            <https://huggingface.co/nums-ai/causilo-1.5/blob/main/LICENSE>`__
-            without showing the interactive license prompt.
+        accept_license: Whether to accept the `Nums AI Model License`_ without
+            showing the interactive license prompt.
         device: The device.
+
+    .. _Nums AI Model License: https://huggingface.co/nums-ai/causilo-1.5/
+       blob/4ca2275bae85014a19422e8c18fcf8f24c5c14e1/LICENSE
     """
 
     supported_feature_stypes: ClassVar[frozenset[Stype]] = frozenset(
@@ -91,11 +97,12 @@ class CausiloV1_5(ICLModel):
     parameter_count: ClassVar[str] = "275.04M-277.05M"
     code_license: ClassVar[tuple[str, str]] = (
         "Apache-2.0",
-        "https://github.com/nums-ai/causilo/blob/main/LICENSE",
+        "https://github.com/nums-ai/causilo/blob/"
+        "9507adc1a700b8f39a80355f7e18be3eb232b85c/LICENSE",
     )
     weights_license: ClassVar[tuple[str, str]] = (
         "Nums AI Model License",
-        "https://huggingface.co/nums-ai/causilo-1.5/blob/main/LICENSE",
+        _WEIGHTS_LICENSE_URL,
     )
     metadata: ClassVar[Mapping[str, str]] = {
         "Classification Output": (
@@ -146,8 +153,8 @@ class CausiloV1_5(ICLModel):
         CAUSILO_LICENSE_PROMPT = (
             "Causilo 1.5 pretrained weights are distributed under the Nums AI "
             "Model License and may be used only for non-commercial purposes. "
-            "Review the license at 'https://huggingface.co/nums-ai/"
-            "causilo-1.5/blob/main/LICENSE' before downloading."
+            f"Review the license at '{_WEIGHTS_LICENSE_URL}' "
+            "before downloading."
         )
 
         device = torch.get_default_device() if device is None else device
@@ -162,7 +169,7 @@ class CausiloV1_5(ICLModel):
             path = download_checkpoint(
                 repo_id="nums-ai/causilo-1.5",
                 filename=f"{folder}/model.safetensors",
-                revision="4ca2275bae85014a19422e8c18fcf8f24c5c14e1",
+                revision=_WEIGHTS_REVISION,
                 license_prompt=None
                 if accept_license
                 else CAUSILO_LICENSE_PROMPT,

@@ -155,13 +155,13 @@ Pattern to follow: `test/models/kumo/tabular/test_cell_embedding.py` (sets weigh
 
 ## 12. Index: registration, licenses, docs (last)
 > Skill: *Plan reviewable PRs → Index (last)*, and *Which revision* for the license entries.
-- [ ] Register in `sdm/models/__init__.py`: add to `__lazy_modules__`, import the class and add it to `__all__` in the existing order.
-- [ ] Add `sdm/models/causilov1_5/LICENSE` and an upstream copyright header on files derived from upstream (see the top of `sdm/models/tabfm/model.py`).
-- [ ] `pyproject.toml`: add the LICENSE to `license-files`.
-- [ ] `THIRD_PARTY_LICENSES.md`: add a section like the TabFM one, with the source, **pinned SHA**, license terms, weights URL and **pinned revision**, and the weights license.
-- [ ] `README.md`: add a bullet to the model list (~L48) and a derived-code line (~L120).
+- [x] Register in `sdm/models/__init__.py`: add to `__lazy_modules__`, import the class and add it to `__all__` in the existing order.
+- [x] Verify `sdm/models/causilov1_5/LICENSE` and the existing upstream copyright headers against the pinned Causilo source.
+- [x] `pyproject.toml`: add the LICENSE to `license-files`.
+- [x] `THIRD_PARTY_LICENSES.md`: add a section like the TabFM one, with the source, **pinned SHA**, license terms, weights URL and **pinned revision**, and the weights license.
+- [x] `README.md`: add a bullet to the model list (~L48) and a derived-code line (~L120).
 - [ ] Optional: architecture images `docs/source/images/causilov1_5_{light,dark}.png` referenced from the docstring, like TabFM.
-- [ ] Build the docs locally and check the models table row and the API page.
+- [x] Build the docs locally and check the models table row and the API page.
 - [ ] Optional, later: benchmark integration in `benchmark/tabular/` (TabFM did this in #743).
 
 ## 13. Final checks

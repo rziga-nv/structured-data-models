@@ -13,7 +13,7 @@ from torch.nn import Embedding
 
 from sdm import CategoricalTensor, Stype, TableTensor
 from sdm.cache import Cache
-from sdm.models.causilov1_5 import CausiloV1_5
+from sdm.models import CausiloV1_5
 from sdm.models.causilov1_5 import model as causilo_module
 from sdm.models.causilov1_5.model import _CausiloV1_5
 from sdm.testing import withCUDA
